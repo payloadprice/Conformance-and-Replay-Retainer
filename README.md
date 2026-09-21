@@ -1,1 +1,107 @@
 # Instrument Conformance and Replay Harness
+
+The Instrument Conformance and Replay Harness (ICRH) checks whether a retained
+computational-instrument session is internally bound, conforms to a declared
+profile, and agrees with a separately produced fresh replay.
+
+It is a contract and comparison instrument. It does not estimate state, execute
+artifact-selected code, validate a physical model, authenticate a source,
+admit canonical state, release a result, or replace CIW, SET, PPDA, STFE, GSIE,
+CBSR, SCR, CSE or ESM.
+
+```mermaid
+flowchart TD
+    PPDA["PPDA retained source"] --> STFE["STFE feature"]
+    STFE --> GSIE["GSIE estimate"]
+    GSIE --> SET["SET verification"]
+    SET --> CIW["CIW saved session / replay"]
+    CIW --> ICRH["ICRH inspect / compare"]
+    ICRH --> ESM["candidate evidence only"]
+```
+
+The first implemented profile is `icrh.telemetry-to-state.v1` for the proven
+PPDA → STFE → GSIE → SET CIW path. It pins the provider revisions that CIW's
+published telemetry path already uses:
+
+| Provider | Revision |
+|---|---|
+| PPDA | `209985a8c7482aba037021035c2f0b550c9b1ddc` |
+| STFE | `54dd43b657b92d87c2fc263dfd99437c664be353` |
+| GSIE | `de38873db1ba98744d395dfa7df1d3b5b7bb3059` |
+| SET | `1467ec5058b3e7ebd6ba4a45f2d9b49148a2560d` |
+
+## What v1 checks
+
+- exact retained evidence bytes and byte digest;
+- supplied session bytes that decode to exactly the session being checked;
+- raw telemetry to PPDA observation-batch binding;
+- declared identity clock/frame mappings and known cross-covariance policy;
+- ordered PPDA → STFE → GSIE operation graph and input references;
+- request, result and CIW numerical-projection digests;
+- provider-native result identities and a required passed SET verification binding;
+- host-path-free runtime-pin projections;
+- fresh execution/result occurrence identities against a separately produced
+  CIW replay, while numerical projections compare byte-for-byte.
+
+The synthetic reference session has values `2, 4` with covariance
+`[[1, 0.25], [0.25, 1]]`. It verifies:
+
+\[
+\bar y=3,\qquad \operatorname{Var}(\bar y)=0.625,\qquad
+\hat x=\frac{24}{13},\qquad P=\frac{5}{13}.
+\]
+
+The first profile is deliberately scalar: its retained source is exactly one
+regular causal window and its GSIE declaration is a one-state, one-feature
+linear update. A broader instrument needs a new profile and fixtures.
+
+## Use
+
+```sh
+python -m pip install -e '.[dev]'
+
+icrh validate-profile \
+  --profile profiles/telemetry-to-state.v1.json
+
+icrh telemetry inspect \
+  --profile profiles/telemetry-to-state.v1.json \
+  --session fixtures/telemetry/telemetry-session.v1.json
+
+icrh telemetry compare \
+  --profile profiles/telemetry-to-state.v1.json \
+  --session fixtures/telemetry/telemetry-session.v1.json \
+  --replayed-session fixtures/telemetry/telemetry-replayed-session.v1.json
+```
+
+`inspect` is read-only and returns `REPLAY_INDETERMINATE`. `compare` accepts two
+already produced CIW session occurrences and returns `REPLAY_PASSED` or
+`REPLAY_FAILED`; it never launches a provider from a session artifact.
+
+Synthetic faults are allowlisted and produce a new local test artifact only:
+
+```sh
+icrh fault apply \
+  --session fixtures/telemetry/telemetry-session.v1.json \
+  --scenario fixtures/faults/runtime-pin-drift.v1.json \
+  --output results/faulted-session.json
+```
+
+The normal inspect command refuses that output before replay.
+
+## Identity model
+
+| Identity | Owner | ICRH treatment |
+|---|---|---|
+| Evidence bytes | PPDA / source owner | Recompute and bind byte digest |
+| Operation | Provider / CIW | Check fixed profile operation graph |
+| Execution occurrence | CIW | Require fresh replay occurrence IDs |
+| Result | Provider | Recompute native result artifact identity where defined |
+| Numerical content | CIW/provider | Compare the CIW-declared numerical projection exactly |
+| Verification | SET | Check its retained binding; never call it independent |
+| Harness report | ICRH | Create a separate report/replay identity only |
+
+See [the contract](docs/CONTRACT.md), [the telemetry profile](docs/TELEMETRY_PROFILE.md), [stack role](docs/STACK_ROLE.md), and [limits](docs/LIMITS.md).
+
+## License
+
+This repository is licensed under the [Mozilla Public License 2.0](LICENSE).

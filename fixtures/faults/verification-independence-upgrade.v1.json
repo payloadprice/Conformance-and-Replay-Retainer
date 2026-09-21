@@ -1,0 +1,6 @@
+{
+  "schema": "icrh.fault-scenario.v1",
+  "scenario_id": "icrh.verification-independence-upgrade.v1",
+  "mutation": "verification_independence_upgrade",
+  "expected_outcome": "CONTRACT_REFUSED"
+}

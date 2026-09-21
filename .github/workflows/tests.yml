@@ -1,0 +1,35 @@
+name: Contract checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip wheel --no-deps --wheel-dir dist .
+      - run: python -m venv /tmp/icrh-wheel-smoke
+      - run: /tmp/icrh-wheel-smoke/bin/python -m pip install --no-index --find-links dist instrument-conformance-and-replay-harness
+      - run: /tmp/icrh-wheel-smoke/bin/icrh --help

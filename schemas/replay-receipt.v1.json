@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/giasonpooni/Instrument-Conformance-and-Replay-Harness/schemas/replay-receipt.v1.json",
+  "title": "ICRH Replay Receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "profile_id", "profile_digest", "source_subject_ref", "replayed_subject_ref", "source_manifest_id", "replayed_manifest_id", "fresh_session_identity", "fresh_execution_ids", "occurrence_result_identity_match", "numerical_match", "state_occurrence_identity_fresh", "predecessor_state_identity_match", "outcome", "mismatches", "claim_scope", "admission", "replay_id"],
+  "properties": {
+    "schema": {"const": "icrh.replay-receipt.v1"},
+    "profile_id": {"type": "string"},
+    "profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "source_subject_ref": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "replayed_subject_ref": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "source_manifest_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "replayed_manifest_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "fresh_session_identity": {"type": "boolean"},
+    "fresh_execution_ids": {"type": "boolean"},
+    "occurrence_result_identity_match": {"type": "boolean"},
+    "numerical_match": {"type": "boolean"},
+    "state_occurrence_identity_fresh": {"type": "boolean"},
+    "predecessor_state_identity_match": {"type": "boolean"},
+    "outcome": {"enum": ["REPLAY_PASSED", "REPLAY_FAILED"]},
+    "mismatches": {"type": "array", "items": {"type": "string"}},
+    "claim_scope": {"const": "computational-conformance-and-replay-binding-only"},
+    "admission": {"const": "not_performed"},
+    "replay_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

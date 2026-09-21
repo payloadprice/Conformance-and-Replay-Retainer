@@ -1,0 +1,6 @@
+{
+  "schema": "icrh.fault-scenario.v1",
+  "scenario_id": "icrh.raw-evidence-mutation.v1",
+  "mutation": "mutate_raw_evidence_reseal_outer",
+  "expected_outcome": "CONTRACT_REFUSED"
+}

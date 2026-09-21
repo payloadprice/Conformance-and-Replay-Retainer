@@ -1,0 +1,6 @@
+{
+  "schema": "icrh.fault-scenario.v1",
+  "scenario_id": "icrh.unknown-crosscovariance.v1",
+  "mutation": "unknown_crosscovariance",
+  "expected_outcome": "CONTRACT_REFUSED"
+}

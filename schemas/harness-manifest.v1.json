@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/giasonpooni/Instrument-Conformance-and-Replay-Harness/schemas/harness-manifest.v1.json",
+  "title": "ICRH Harness Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "manifest_id", "profile_id", "profile_digest", "subject_schema", "subject_ref", "subject_bytes_sha256", "evidence", "runtime_pins", "operation_graph", "claim_scope"],
+  "properties": {
+    "schema": {"const": "icrh.harness-manifest.v1"},
+    "manifest_id": {"$ref": "#/$defs/digest"},
+    "profile_id": {"type": "string"},
+    "profile_digest": {"$ref": "#/$defs/digest"},
+    "subject_schema": {"type": "string"},
+    "subject_ref": {"$ref": "#/$defs/digest"},
+    "subject_bytes_sha256": {"$ref": "#/$defs/digest"},
+    "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+    "runtime_pins": {"type": "object"},
+    "operation_graph": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/graphStep"}},
+    "claim_scope": {"const": "computational-conformance-and-replay-binding-only"}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "evidence": {"type": "object", "additionalProperties": false, "required": ["artifact_ref", "sha256"], "properties": {"artifact_ref": {"$ref": "#/$defs/digest"}, "sha256": {"$ref": "#/$defs/digest"}}},
+    "graphStep": {"type": "object", "additionalProperties": false, "required": ["runtime_ref", "operation_id", "input_refs", "result_id", "numerical_result_id"], "properties": {"runtime_ref": {"type": "string"}, "operation_id": {"type": "string"}, "input_refs": {"type": "array", "items": {"type": "string"}}, "result_id": {"type": "string"}, "numerical_result_id": {"$ref": "#/$defs/digest"}}}
+  }
+}

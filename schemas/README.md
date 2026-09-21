@@ -1,0 +1,15 @@
+# ICRH schema catalogue
+
+The JSON Schema files provide portable shape constraints. The Python validator
+is normative for v1 because it also performs bounded parsing, canonical digest
+recomputation, profile pin checks, CIW graph checks and identity checks.
+
+`icrh.instrument-profile.v1` is intentionally non-executable. It cannot carry
+commands, provider paths, Python modules selected by artifacts or a generic
+plugin declaration. Provider execution remains with CIW and its pinned adapter
+configuration.
+
+ICRH does not introduce an `execution-record` schema. CIW and the scientific
+provider own their existing execution and result records. ICRH retains only a
+derived manifest, conformance report and replay receipt, each with a separate
+identity domain.

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/giasonpooni/Instrument-Conformance-and-Replay-Harness/schemas/fault-scenario.v1.json",
+  "title": "ICRH Fault Scenario v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "scenario_id", "mutation", "expected_outcome"],
+  "properties": {
+    "schema": {"const": "icrh.fault-scenario.v1"},
+    "scenario_id": {"type": "string", "minLength": 1},
+    "mutation": {"enum": ["mutate_raw_evidence_reseal_outer", "runtime_revision_mismatch_reseal_outer", "verification_independence_upgrade", "unknown_crosscovariance"]},
+    "expected_outcome": {"enum": ["CONTRACT_REFUSED", "REPLAY_FAILED"]}
+  }
+}

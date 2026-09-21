@@ -1,0 +1,6 @@
+{
+  "schema": "icrh.fault-scenario.v1",
+  "scenario_id": "icrh.runtime-pin-drift.v1",
+  "mutation": "runtime_revision_mismatch_reseal_outer",
+  "expected_outcome": "CONTRACT_REFUSED"
+}

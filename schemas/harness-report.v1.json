@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/giasonpooni/Instrument-Conformance-and-Replay-Harness/schemas/harness-report.v1.json",
+  "title": "ICRH Harness Report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "profile_id", "profile_digest", "manifest_id", "subject_ref", "subject_bytes_sha256", "checks", "outcome", "replay_status", "claim_scope", "authority_limits", "report_id"],
+  "properties": {
+    "schema": {"const": "icrh.harness-report.v1"},
+    "profile_id": {"type": "string"},
+    "profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "manifest_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "subject_ref": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "subject_bytes_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "checks": {"type": "array", "items": {"type": "object"}},
+    "outcome": {"enum": ["CONFORMANCE_PASSED", "CONTRACT_REFUSED", "REPLAY_FAILED", "REPLAY_PASSED"]},
+    "replay_status": {"enum": ["REPLAY_INDETERMINATE", "REPLAY_FAILED", "REPLAY_PASSED"]},
+    "claim_scope": {"const": "computational-conformance-and-replay-binding-only"},
+    "authority_limits": {"type": "object"},
+    "report_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

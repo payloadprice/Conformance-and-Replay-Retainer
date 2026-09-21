@@ -1,0 +1,101 @@
+"""Terminal-first CLI for explicit, read-only harness checks."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+from typing import Any
+
+from .canonical import ContractRefusal, MAX_JSON_BYTES, bounded_json, canonical
+from .contracts import validate_profile
+from .faults import apply_fault, validate_fault_scenario
+from .telemetry import compare_telemetry_replay, inspect_telemetry_session
+
+
+def _read(path: str, *, max_bytes: int = MAX_JSON_BYTES) -> bytes:
+    candidate = Path(path)
+    if not candidate.is_file():
+        raise ContractRefusal(f"expected a regular file: {candidate}")
+    raw = candidate.read_bytes()
+    if len(raw) > max_bytes:
+        raise ContractRefusal(f"file exceeds {max_bytes} bytes: {candidate}")
+    return raw
+
+
+def _json(path: str) -> tuple[bytes, Any]:
+    raw = _read(path)
+    return raw, bounded_json(raw)
+
+
+def _emit(value: Any) -> None:
+    sys.stdout.buffer.write(canonical(value) + b"\n")
+
+
+def _write(path: str, value: Any) -> None:
+    target = Path(path)
+    if target.exists():
+        raise ContractRefusal(f"refusing to overwrite existing output: {target}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(canonical(value) + b"\n")
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="icrh", description="Read-only instrument conformance and replay harness")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    profile = subparsers.add_parser("validate-profile", help="validate a non-executable ICRH profile")
+    profile.add_argument("--profile", required=True)
+
+    telemetry = subparsers.add_parser("telemetry", help="inspect or compare CIW telemetry sessions")
+    telemetry_sub = telemetry.add_subparsers(dest="telemetry_command", required=True)
+    inspect = telemetry_sub.add_parser("inspect", help="inspect retained content without executing CIW")
+    inspect.add_argument("--profile", required=True)
+    inspect.add_argument("--session", required=True)
+    compare = telemetry_sub.add_parser("compare", help="compare an original and fresh CIW replay occurrence")
+    compare.add_argument("--profile", required=True)
+    compare.add_argument("--session", required=True)
+    compare.add_argument("--replayed-session", required=True)
+
+    fault = subparsers.add_parser("fault", help="apply a named synthetic test fault")
+    fault_sub = fault.add_subparsers(dest="fault_command", required=True)
+    apply = fault_sub.add_parser("apply", help="write a faulted copy without executing a provider")
+    apply.add_argument("--session", required=True)
+    apply.add_argument("--scenario", required=True)
+    apply.add_argument("--output", required=True)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    try:
+        if args.command == "validate-profile":
+            _, profile = _json(args.profile)
+            _emit({"status": "conformant", "profile": validate_profile(profile)})
+            return 0
+        if args.command == "telemetry":
+            _, profile = _json(args.profile)
+            profile = validate_profile(profile)
+            source_bytes, session = _json(args.session)
+            if args.telemetry_command == "inspect":
+                _emit(inspect_telemetry_session(profile, session, subject_bytes=source_bytes))
+                return 0
+            replay_bytes, replayed = _json(args.replayed_session)
+            _emit(compare_telemetry_replay(profile, session, source_bytes, replayed, replay_bytes))
+            return 0
+        if args.command == "fault" and args.fault_command == "apply":
+            _, session = _json(args.session)
+            _, scenario = _json(args.scenario)
+            _write(args.output, apply_fault(session, validate_fault_scenario(scenario)))
+            return 0
+        raise ContractRefusal("unsupported command")
+    except ContractRefusal as exc:
+        print(json.dumps({"status": "refused", "error": str(exc)}, separators=(",", ":")), file=sys.stderr)
+        return 2
+    except (OSError, UnicodeError, ValueError) as exc:
+        print(json.dumps({"status": "refused", "error": str(exc)}, separators=(",", ":")), file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
