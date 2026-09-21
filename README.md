@@ -9,19 +9,16 @@ artifact-selected code, validate a physical model, authenticate a source,
 admit canonical state, release a result, or replace CIW, SET, PPDA, STFE, GSIE,
 CBSR, SCR, CSE or ESM.
 
-```mermaid
-flowchart TD
-    PPDA["PPDA retained source"] --> STFE["STFE feature"]
-    STFE --> GSIE["GSIE estimate"]
-    GSIE --> SET["SET verification"]
-    SET --> CIW["CIW saved session / replay"]
-    CIW --> ICRH["ICRH inspect / compare"]
-    ICRH --> ESM["candidate evidence only"]
-```
+CIW owns provider execution and saved sessions. ICRH consumes original and
+freshly replayed CIW session bytes. SET's retained record is checked as part of
+conformance, not treated as independent proof. ESM's separate candidate-evidence
+path consumes native CIW bundles; it does not currently consume ICRH reports.
 
-The first implemented profile is `icrh.telemetry-to-state.v1` for the proven
-PPDA → STFE → GSIE → SET CIW path. It pins the provider revisions that CIW's
-published telemetry path already uses:
+Two compiled profiles inspect CIW telemetry sessions. The base
+`icrh.telemetry-to-state.v1` covers PPDA → STFE → GSIE; the separate
+`icrh.telemetry-reconciled.v1` adds CBSR `affine-exact.v1`. Both require the
+retained SET verification over the complete operation graph. They pin the
+provider revisions that CIW's published telemetry path already uses:
 
 | Provider | Revision |
 |---|---|
@@ -29,6 +26,13 @@ published telemetry path already uses:
 | STFE | `54dd43b657b92d87c2fc263dfd99437c664be353` |
 | GSIE | `de38873db1ba98744d395dfa7df1d3b5b7bb3059` |
 | SET | `1467ec5058b3e7ebd6ba4a45f2d9b49148a2560d` |
+| CBSR (reconciled profile only) | `b543969cb80a69a5df1274eee10d22549bcea773` |
+
+The [workload catalog](docs/SCAFFOLDS.md) separates these compiled profiles from
+three non-executable specifications for calibrated balance, circle
+reconciliation and existing ESM candidate-evidence envelopes. The
+[FSRT/GTE cross-cases](docs/CROSS_INSTRUMENT_CASES.md) exercise CBSR's own pinned
+mathematical comparisons; they are not additional CIW replay profiles.
 
 ## What v1 checks
 
@@ -76,6 +80,25 @@ icrh telemetry compare \
 `inspect` is read-only and returns `REPLAY_INDETERMINATE`. `compare` accepts two
 already produced CIW session occurrences and returns `REPLAY_PASSED` or
 `REPLAY_FAILED`; it never launches a provider from a session artifact.
+CLI exit codes are `0` for a successful check, `1` for `REPLAY_FAILED`, and `2`
+for a contract/input refusal. A reproducible CBSR scientific refusal can still
+pass replay; it does not produce an accepted corrected state.
+
+```sh
+icrh telemetry compare \
+  --profile profiles/telemetry-reconciled.v1.json \
+  --session fixtures/telemetry-reconciled/accepted-session.v1.json \
+  --replayed-session fixtures/telemetry-reconciled/accepted-replayed-session.v1.json
+
+icrh catalog
+icrh scaffold --id icrh.circle-reconciliation.v1
+icrh validate-scaffold --spec scaffolds/circle-reconciliation.v1.json
+```
+
+The same reconciled comparison is covered by `held-*` and `refused-*` fixture
+pairs. See [reconciliation semantics](docs/RECONCILIATION_PROFILE.md). Scaffold
+inspection reports `NOT_IMPLEMENTED`; scaffold validation is `METADATA_VALID`,
+never instrument conformance or permission to execute.
 
 Synthetic faults are allowlisted and produce a new local test artifact only:
 
@@ -98,9 +121,25 @@ The normal inspect command refuses that output before replay.
 | Result | Provider | Recompute native result artifact identity where defined |
 | Numerical content | CIW/provider | Compare the CIW-declared numerical projection exactly |
 | Verification | SET | Check its retained binding; never call it independent |
+| Reconciliation | CBSR | Bind candidate, declared law, native status, numerical ID and optional output-state ID |
 | Harness report | ICRH | Create a separate report/replay identity only |
 
 See [the contract](docs/CONTRACT.md), [the telemetry profile](docs/TELEMETRY_PROFILE.md), [stack role](docs/STACK_ROLE.md), and [limits](docs/LIMITS.md).
+
+## Verification
+
+```sh
+python -m pytest -q
+python scripts/check_pinned_telemetry.py
+python scripts/check_pinned_reconciliation.py
+python scripts/check_pinned_cross_instrument.py
+```
+
+The integration scripts are explicitly invoked, reviewed test programs; they
+are not selected by a profile or saved session. The cross-case gate requires
+Python 3.12+ for its pinned FSRT source. These gates establish computational
+properties only, not instrument calibration, independent attestation or
+operational qualification.
 
 ## License
 

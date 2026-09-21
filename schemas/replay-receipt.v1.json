@@ -19,10 +19,26 @@
     "numerical_match": {"type": "boolean"},
     "state_occurrence_identity_fresh": {"type": "boolean"},
     "predecessor_state_identity_match": {"type": "boolean"},
+    "reconciliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_status", "replayed_status", "status_match", "state_identity_match"],
+      "properties": {
+        "source_status": {"enum": ["accepted", "held", "refused"]},
+        "replayed_status": {"enum": ["accepted", "held", "refused"]},
+        "status_match": {"type": "boolean"},
+        "state_identity_match": {"type": "boolean"}
+      }
+    },
     "outcome": {"enum": ["REPLAY_PASSED", "REPLAY_FAILED"]},
     "mismatches": {"type": "array", "items": {"type": "string"}},
     "claim_scope": {"const": "computational-conformance-and-replay-binding-only"},
     "admission": {"const": "not_performed"},
     "replay_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
-  }
+  },
+  "allOf": [{
+    "if": {"properties": {"profile_id": {"const": "icrh.telemetry-reconciled.v1"}}},
+    "then": {"required": ["reconciliation"]},
+    "else": {"not": {"required": ["reconciliation"]}}
+  }]
 }

@@ -26,10 +26,18 @@ from .contracts import (
     REPLAY_SCHEMA,
     build_manifest,
     build_report,
+    is_reconciled_profile,
     profile_digest,
     runtime_projection,
     validate_manifest,
     validate_profile,
+)
+from .reconciliation import (
+    cbsr_numerical_projection,
+    compare_cbsr_states,
+    validate_cbsr_step,
+    validate_declaration,
+    validate_native_identity as validate_cbsr_native_identity,
 )
 
 
@@ -310,9 +318,13 @@ def _string_vector(value: Any, name: str, *, count: int) -> list[str]:
     return value
 
 
-def _validate_configuration(configuration: Any) -> dict[str, Any]:
+def _validate_configuration(configuration: Any, *, reconciled: bool = False) -> dict[str, Any]:
     """Validate the scalar fixed CIW configuration before following its links."""
-    configuration = require_exact_keys(configuration, {"window", "gsie"}, name="telemetry configuration")
+    configuration = require_exact_keys(
+        configuration, {"window", "gsie"} | ({"cbsr"} if reconciled else set()), name="telemetry configuration"
+    )
+    if reconciled:
+        validate_declaration(configuration["cbsr"])
     window = require_exact_keys(
         configuration["window"],
         {"start", "end", "received_by", "decision_time", "sample_period", "max_lateness"},
@@ -601,6 +613,17 @@ def _validate_stfe_receipt(step: dict[str, Any], batch: dict[str, Any], runtime:
     artifact = result["result_artifact"]
     if not isinstance(artifact, dict):
         raise ContractRefusal("STFE result lacks a native artifact")
+    if canonical(artifact.get("authority")) != canonical({
+        "independent_verification": "not_performed", "may_authorize": False,
+    }):
+        raise ContractRefusal("STFE artifact authority declaration differs from the fixed telemetry operation")
+    if artifact.get("applicability") != "Scalar regular-grid causal window mean; no estimator or physical truth claim":
+        raise ContractRefusal("STFE artifact applicability differs from the fixed telemetry operation")
+    if canonical(artifact.get("source_binding")) != canonical({
+        "batch_ref": batch["batch_id"], "canonical_json_digest": content_digest(batch),
+        "status": "caller_supplied_digest_not_source_authentication",
+    }):
+        raise ContractRefusal("STFE artifact source binding cannot claim source authentication or admission")
     feature_name = request["channel_id"] + ".mean"
     expected_feature_covariance = {
         "status": "propagated",
@@ -622,9 +645,11 @@ def _validate_stfe_receipt(step: dict[str, Any], batch: dict[str, Any], runtime:
         raise ContractRefusal("STFE artifact values or covariance differ from its native numerical record")
     expected_inputs = [batch["batch_id"], window["window_id"], *references]
     expected_models = [request["operation_id"], config_ref, request["clock_mapping_ref"], request["frame_mapping_ref"]]
-    required = {"input_refs", "model_refs", "calibration_refs", "created_at", "window_ref", "quality_ref", "numerical_result_id"}
-    if not required <= set(artifact):
-        raise ContractRefusal("STFE artifact lacks retained provenance fields")
+    require_exact_keys(artifact, {
+        "schema", "result_id", "execution_ref", "input_refs", "model_refs", "calibration_refs",
+        "created_at", "window_ref", "quality_ref", "numerical_result_id", "components", "covariance",
+        "authority", "applicability", "execution_binding", "source_binding",
+    }, name="STFE native artifact")
     if (artifact["input_refs"] != expected_inputs or artifact["model_refs"] != expected_models
             or artifact["calibration_refs"] != request["calibration_refs"]
             or artifact["created_at"] != request["created_at"] or artifact["window_ref"] != window["window_id"]
@@ -644,9 +669,9 @@ def _validate_gsie_artifact(step: dict[str, Any], feature_batch: dict[str, Any],
         "state_id", "predecessor_state_id", "numerical_result_id", "input_refs", "model_refs", "calibration_refs",
         "components", "covariance", "created_at", "adapter_version", "observation_binding", "replay_binding",
         "diagnostics", "execution_binding", "authority", "applicability",
+        "schema", "result_id", "execution_ref", "operation_ref",
     }
-    if not required <= set(artifact):
-        raise ContractRefusal("GSIE artifact lacks typed export fields")
+    require_exact_keys(artifact, required, name="GSIE native artifact")
     component = artifact["components"]
     if not isinstance(component, list) or len(component) != 1:
         raise ContractRefusal("telemetry v1 GSIE artifact must contain one state component")
@@ -683,11 +708,11 @@ def _validate_gsie_artifact(step: dict[str, Any], feature_batch: dict[str, Any],
         "components_status": "caller_declared_interpretation",
     }:
         raise ContractRefusal("GSIE artifact execution binding differs from the fixed telemetry operation")
-    if artifact["authority"] != {
+    if canonical(artifact["authority"]) != canonical({
         "may_authorize": False,
         "source_admission": "not_assessed",
         "independent_verification": "not_performed",
-    }:
+    }):
         raise ContractRefusal("GSIE artifact authority declaration differs from the fixed telemetry operation")
 
     observation_binding = require_exact_keys(
@@ -853,9 +878,9 @@ def _validate_gsie_artifact(step: dict[str, Any], feature_batch: dict[str, Any],
 
 
 def _validate_configuration_links(session: dict[str, Any], source: dict[str, Any], batch: dict[str, Any],
-                                  steps: list[dict[str, Any]], evidence_ref: str) -> None:
+                                  steps: list[dict[str, Any]], evidence_ref: str, *, reconciled: bool = False) -> None:
     """Bind declared configuration to the fixed CIW requests and result provenance."""
-    configuration = _validate_configuration(session["configuration"])
+    configuration = _validate_configuration(session["configuration"], reconciled=reconciled)
     if not isinstance(session["created_at"], str) or not session["created_at"]:
         raise ContractRefusal("telemetry session created_at is invalid")
     selected = _selected_sample_indexes(source, configuration["window"])
@@ -911,10 +936,14 @@ def _validate_configuration_links(session: dict[str, Any], source: dict[str, Any
     if model_refs != expected_models:
         raise ContractRefusal("GSIE artifact model references differ from its declaration")
     _validate_gsie_artifact(gsie, feature_batch, feature_artifact, configuration)
+    if reconciled:
+        validate_cbsr_step(steps[3], configuration["cbsr"], gsie)
 
 
 def _native_result_identity(result: dict[str, Any], *, role: str, operation: str,
                             execution_id: str, runtime: dict[str, Any]) -> str:
+    if role == "cbsr":
+        return validate_cbsr_native_identity(result, operation=operation, execution_id=execution_id)
     artifact = result.get("result_artifact")
     if not isinstance(artifact, dict) or artifact.get("schema") != RESULT_SCHEMA:
         raise ContractRefusal(f"{operation} does not retain a native result artifact")
@@ -962,6 +991,8 @@ def _numerical_projection(step: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(result, dict) or "numerical_result" not in result:
             raise ContractRefusal("STFE result lacks its declared numerical projection")
         return deepcopy(result["numerical_result"])
+    if role == "cbsr":
+        return cbsr_numerical_projection(result)
     if role == "gsie":
         artifact = result.get("result_artifact") if isinstance(result, dict) else None
         if not isinstance(artifact, dict):
@@ -1120,8 +1151,13 @@ def _validate_session(session: Any, profile: dict[str, Any], *, subject_bytes: b
     if not isinstance(session["session_id"], str) or not session["session_id"]:
         raise ContractRefusal("telemetry session_id is invalid")
     _utc(session["created_at"], "telemetry session created_at")
-    if "cbsr" in session["configuration"]:
+    reconciled = is_reconciled_profile(profile)
+    if not isinstance(session["configuration"], dict):
+        raise ContractRefusal("telemetry configuration must be an object")
+    if "cbsr" in session["configuration"] and not reconciled:
         raise ContractRefusal("base telemetry-to-state profile does not include a reconciliation stage")
+    if reconciled and "cbsr" not in session["configuration"]:
+        raise ContractRefusal("reconciled telemetry profile requires its CBSR declaration")
     expected_bundle_digest = content_digest({
         key: value for key, value in session.items() if key not in {"bundle_digest", "verification", "replay_receipts"}
     })
@@ -1146,7 +1182,7 @@ def _validate_session(session: Any, profile: dict[str, Any], *, subject_bytes: b
         raise ContractRefusal("retained PPDA batch bytes must use CIW canonical encoding")
     batch = _validate_source_batch(source, batch, evidence["artifact_ref"])
     steps = _validate_steps(session, profile, evidence["artifact_ref"], batch)
-    _validate_configuration_links(session, source, batch, steps, evidence["artifact_ref"])
+    _validate_configuration_links(session, source, batch, steps, evidence["artifact_ref"], reconciled=reconciled)
     _validate_set_verification(session, steps, evidence["artifact_ref"])
     return session, steps, evidence["artifact_ref"]
 
@@ -1170,6 +1206,12 @@ def inspect_telemetry_session(profile: dict[str, Any], session: dict[str, Any], 
         {"name": "retained-set-verification", "outcome": "passed" if "verification" in session else "indeterminate", "basis": "Retained SET identity/bindings are checked; no verifier is rerun."},
         {"name": "fresh-replay", "outcome": "indeterminate", "basis": "Inspection does not execute CIW or providers."},
     ]
+    if is_reconciled_profile(profile):
+        checks.append({
+            "name": "reconciliation-status-and-binding", "outcome": "passed",
+            "basis": (f"Retained CBSR status is {steps[3]['result']['status']}; candidate, declared law, source, "
+                      "native identities and state-promotion semantics are bound. No reconciliation is recomputed."),
+        })
     report = build_report(
         profile=profile,
         manifest=manifest,
@@ -1205,10 +1247,11 @@ def compare_telemetry_replay(profile: dict[str, Any], original: dict[str, Any], 
     occurrence_result_match = True
     state_occurrence_identity_fresh = True
     predecessor_state_identity_match = True
+    original_execution_ids = {step["execution_id"] for step in original_steps}
     for index, (old, new, declaration) in enumerate(zip(original_steps, replayed_steps, profile["ordered_steps"])):
-        if old["execution_id"] == new["execution_id"]:
+        if new["execution_id"] in original_execution_ids:
             fresh_execution_ids = False
-            mismatch.append(f"{declaration['runtime_ref']} execution identity was reused")
+            mismatch.append(f"{declaration['runtime_ref']} execution identity was reused from the source session")
         if old["numerical_result_id"] != new["numerical_result_id"]:
             numerical_match = False
             mismatch.append(f"{declaration['runtime_ref']} numerical projection differs")
@@ -1227,6 +1270,14 @@ def compare_telemetry_replay(profile: dict[str, Any], original: dict[str, Any], 
             if old_artifact.get("predecessor_state_id") != new_artifact.get("predecessor_state_id"):
                 predecessor_state_identity_match = False
                 mismatch.append("GSIE predecessor state identity differs")
+
+    reconciliation = None
+    if is_reconciled_profile(profile):
+        reconciliation = compare_cbsr_states(original_steps[3], replayed_steps[3])
+        if not reconciliation["status_match"]:
+            mismatch.append("CBSR scientific status differs")
+        if not reconciliation["state_identity_match"]:
+            mismatch.append("CBSR accepted state identity was reused or nonaccepted state was promoted")
 
     outcome = "REPLAY_PASSED" if not mismatch else "REPLAY_FAILED"
     receipt = {
@@ -1248,13 +1299,15 @@ def compare_telemetry_replay(profile: dict[str, Any], original: dict[str, Any], 
         "claim_scope": CLAIM_SCOPE,
         "admission": "not_performed",
     }
+    if reconciliation is not None:
+        receipt["reconciliation"] = reconciliation
     receipt["replay_id"] = identity_digest(REPLAY_SCHEMA, receipt | {"replay_id": ""}, "replay_id")
     report = build_report(
         profile=profile,
         manifest=original_view["manifest"],
         checks=[
             {"name": "fresh-occurrence-identities", "outcome": "passed" if fresh_session_identity and fresh_execution_ids else "failed", "basis": "Replay must use a new session and step occurrences."},
-            {"name": "occurrence-result-identities", "outcome": "passed" if occurrence_result_match else "failed", "basis": "Profile declares stable PPDA and fresh STFE/GSIE identities."},
+            {"name": "occurrence-result-identities", "outcome": "passed" if occurrence_result_match else "failed", "basis": "Profile declares stable PPDA and fresh downstream result identities."},
             {"name": "numerical-projection", "outcome": "passed" if numerical_match else "failed", "basis": "CIW owner-defined numerical projections compare byte-for-byte."},
             {"name": "GSIE-state-identity", "outcome": "passed" if state_occurrence_identity_fresh and predecessor_state_identity_match else "failed", "basis": "Fresh observation output produces a new state identity while retaining the declared predecessor."},
         ],

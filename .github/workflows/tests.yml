@@ -33,3 +33,14 @@ jobs:
       - run: python -m venv /tmp/icrh-wheel-smoke
       - run: /tmp/icrh-wheel-smoke/bin/python -m pip install --no-index --find-links dist instrument-conformance-and-replay-harness
       - run: /tmp/icrh-wheel-smoke/bin/icrh --help
+      - name: Check installed metadata and both replay profiles outside the source tree
+        working-directory: /tmp
+        env:
+          ICRH_REPOSITORY: ${{ github.workspace }}
+        run: |
+          /tmp/icrh-wheel-smoke/bin/icrh catalog
+          /tmp/icrh-wheel-smoke/bin/icrh validate-scaffold --spec "$ICRH_REPOSITORY/scaffolds/circle-reconciliation.v1.json"
+          /tmp/icrh-wheel-smoke/bin/icrh telemetry compare --profile "$ICRH_REPOSITORY/profiles/telemetry-to-state.v1.json" --session "$ICRH_REPOSITORY/fixtures/telemetry/telemetry-session.v1.json" --replayed-session "$ICRH_REPOSITORY/fixtures/telemetry/telemetry-replayed-session.v1.json"
+          for status in accepted held refused; do
+            /tmp/icrh-wheel-smoke/bin/icrh telemetry compare --profile "$ICRH_REPOSITORY/profiles/telemetry-reconciled.v1.json" --session "$ICRH_REPOSITORY/fixtures/telemetry-reconciled/$status-session.v1.json" --replayed-session "$ICRH_REPOSITORY/fixtures/telemetry-reconciled/$status-replayed-session.v1.json"
+          done

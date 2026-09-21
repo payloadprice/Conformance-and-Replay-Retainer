@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
+
 from .conftest import ROOT
 
 
@@ -55,3 +57,54 @@ def test_cli_refuses_pathological_integer_json_without_a_traceback(tmp_path):
     payload = json.loads(result.stderr)
     assert payload["status"] == "refused"
     assert "Traceback" not in result.stderr
+
+
+def test_cli_catalog_and_scaffold_make_no_conformance_claim():
+    result = _run("catalog")
+    assert result.returncode == 0, result.stderr
+    catalog = json.loads(result.stdout)
+    assert len(catalog["profiles"]) == 2
+    assert all(item["status"] == "NOT_IMPLEMENTED" for item in catalog["scaffolds"])
+    result = _run("scaffold", "--id", "icrh.circle-reconciliation.v1")
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["profile_available"] is False
+    result = _run("validate-scaffold", "--spec", str(ROOT / "scaffolds/circle-reconciliation.v1.json"))
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["status"] == "METADATA_VALID"
+    assert json.loads(result.stdout)["conformance"] == "not_evaluated"
+
+
+def test_cli_cannot_run_a_scaffold_as_a_telemetry_profile():
+    result = _run("telemetry", "inspect", "--profile", str(ROOT / "scaffolds/circle-reconciliation.v1.json"),
+                  "--session", str(ROOT / "fixtures/telemetry/telemetry-session.v1.json"))
+    assert result.returncode == 2
+    assert json.loads(result.stderr)["status"] == "refused"
+
+
+def test_cli_replay_mismatch_is_not_a_success_exit(tmp_path):
+    profile = str(ROOT / "profiles/telemetry-to-state.v1.json")
+    source = str(ROOT / "fixtures/telemetry/telemetry-session.v1.json")
+    result = _run("telemetry", "compare", "--profile", profile, "--session", source, "--replayed-session", source)
+    assert result.returncode == 1
+    assert json.loads(result.stdout)["replay_receipt"]["outcome"] == "REPLAY_FAILED"
+
+
+def test_cli_malformed_profile_id_is_a_structured_refusal(tmp_path):
+    profile = json.loads((ROOT / "profiles/telemetry-reconciled.v1.json").read_text())
+    profile["profile_id"] = []
+    path = tmp_path / "malformed-profile.json"
+    path.write_text(json.dumps(profile))
+    result = _run("validate-profile", "--profile", str(path))
+    assert result.returncode == 2
+    assert json.loads(result.stderr)["status"] == "refused"
+
+
+@pytest.mark.parametrize("status", ["accepted", "held", "refused"])
+def test_cli_reconciled_fixture_branches(status):
+    result = _run("telemetry", "compare", "--profile", str(ROOT / "profiles/telemetry-reconciled.v1.json"),
+                  "--session", str(ROOT / f"fixtures/telemetry-reconciled/{status}-session.v1.json"),
+                  "--replayed-session", str(ROOT / f"fixtures/telemetry-reconciled/{status}-replayed-session.v1.json"))
+    assert result.returncode == 0, result.stderr
+    receipt = json.loads(result.stdout)["replay_receipt"]
+    assert receipt["outcome"] == "REPLAY_PASSED"
+    assert receipt["reconciliation"]["source_status"] == status

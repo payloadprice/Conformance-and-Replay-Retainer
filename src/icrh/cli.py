@@ -11,6 +11,7 @@ from typing import Any
 from .canonical import ContractRefusal, MAX_JSON_BYTES, bounded_json, canonical
 from .contracts import validate_profile
 from .faults import apply_fault, validate_fault_scenario
+from .scaffolds import scaffold_spec, validate_scaffold, workload_catalog
 from .telemetry import compare_telemetry_replay, inspect_telemetry_session
 
 
@@ -47,6 +48,12 @@ def _parser() -> argparse.ArgumentParser:
     profile = subparsers.add_parser("validate-profile", help="validate a non-executable ICRH profile")
     profile.add_argument("--profile", required=True)
 
+    subparsers.add_parser("catalog", help="list implemented profiles and explicitly unavailable scaffolds")
+    scaffold = subparsers.add_parser("scaffold", help="inspect a non-executable workload specification")
+    scaffold.add_argument("--id", required=True, dest="workload_id")
+    scaffold_check = subparsers.add_parser("validate-scaffold", help="validate scaffold metadata, not instrument conformance")
+    scaffold_check.add_argument("--spec", required=True)
+
     telemetry = subparsers.add_parser("telemetry", help="inspect or compare CIW telemetry sessions")
     telemetry_sub = telemetry.add_subparsers(dest="telemetry_command", required=True)
     inspect = telemetry_sub.add_parser("inspect", help="inspect retained content without executing CIW")
@@ -69,6 +76,16 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "catalog":
+            _emit(workload_catalog())
+            return 0
+        if args.command == "scaffold":
+            _emit(scaffold_spec(args.workload_id))
+            return 0
+        if args.command == "validate-scaffold":
+            _, specification = _json(args.spec)
+            _emit({"status": "METADATA_VALID", "specification": validate_scaffold(specification), "conformance": "not_evaluated"})
+            return 0
         if args.command == "validate-profile":
             _, profile = _json(args.profile)
             _emit({"status": "conformant", "profile": validate_profile(profile)})
@@ -81,8 +98,9 @@ def main(argv: list[str] | None = None) -> int:
                 _emit(inspect_telemetry_session(profile, session, subject_bytes=source_bytes))
                 return 0
             replay_bytes, replayed = _json(args.replayed_session)
-            _emit(compare_telemetry_replay(profile, session, source_bytes, replayed, replay_bytes))
-            return 0
+            comparison = compare_telemetry_replay(profile, session, source_bytes, replayed, replay_bytes)
+            _emit(comparison)
+            return 0 if comparison["replay_receipt"]["outcome"] == "REPLAY_PASSED" else 1
         if args.command == "fault" and args.fault_command == "apply":
             _, session = _json(args.session)
             _, scenario = _json(args.scenario)

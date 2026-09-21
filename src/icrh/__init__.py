@@ -15,6 +15,7 @@ from .telemetry import (
     compare_telemetry_replay,
     inspect_telemetry_session,
 )
+from .scaffolds import scaffold_spec, validate_scaffold, workload_catalog
 
 __all__ = [
     "ContractRefusal",
@@ -23,6 +24,9 @@ __all__ = [
     "inspect_telemetry_session",
     "validate_manifest",
     "validate_profile",
+    "scaffold_spec",
+    "validate_scaffold",
+    "workload_catalog",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

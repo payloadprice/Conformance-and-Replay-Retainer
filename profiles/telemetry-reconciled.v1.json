@@ -1,0 +1,40 @@
+{
+  "schema": "icrh.instrument-profile.v1",
+  "profile_id": "icrh.telemetry-reconciled.v1",
+  "profile_revision": "1.0.0",
+  "subject_schema": "ciw.telemetry-session.v1",
+  "engine_id": "ciw.telemetry.v1",
+  "required_runtime_roles": ["ppda", "stfe", "gsie", "cbsr", "set"],
+  "runtime_requirements": {
+    "ppda": {"revision": "209985a8c7482aba037021035c2f0b550c9b1ddc", "module": "instrumentation", "source_root": "bridge"},
+    "stfe": {"revision": "54dd43b657b92d87c2fc263dfd99437c664be353", "module": "stfe", "source_root": "."},
+    "gsie": {"revision": "de38873db1ba98744d395dfa7df1d3b5b7bb3059", "module": "geometric_state_inference.contracts", "source_root": "src"},
+    "cbsr": {"revision": "b543969cb80a69a5df1274eee10d22549bcea773", "module": "cbsr", "source_root": "src"},
+    "set": {"revision": "1467ec5058b3e7ebd6ba4a45f2d9b49148a2560d", "module": "state_estimation_testbed.replay", "source_root": "."}
+  },
+  "ordered_steps": [
+    {"runtime_ref": "ppda", "operation_id": "ppda.observation-batch.v1", "output_identity_field": "batch_id", "input_from": "evidence[0]", "occurrence_result_identity": "evidence_derived_stable"},
+    {"runtime_ref": "stfe", "operation_id": "stfe.window-mean.v1", "output_identity_field": "result_id", "input_from": "ppda.result_id", "occurrence_result_identity": "occurrence_bound_fresh"},
+    {"runtime_ref": "gsie", "operation_id": "ciw.gsie-predict-update.v1", "output_identity_field": "result_id", "input_from": "stfe.result_id", "occurrence_result_identity": "occurrence_bound_fresh"},
+    {"runtime_ref": "cbsr", "operation_id": "cbsr.affine-exact.v1", "output_identity_field": "result_id", "input_from": "gsie.result_id", "occurrence_result_identity": "occurrence_bound_fresh"}
+  ],
+  "required_exchange_schemas": [
+    "notation.instrument.observation-batch.v1",
+    "notation.instrument.result-artifact.v1",
+    "notation.instrument.verification-artifact.v1",
+    "cbsr.affine-exact-result.v1"
+  ],
+  "required_checks": [
+    "evidence-byte-binding", "raw-to-ppda-projection", "ordered-operation-graph", "native-result-identity",
+    "runtime-pin-projection", "set-verification-binding", "fresh-occurrence-replay",
+    "gsie-to-cbsr-candidate-binding", "cbsr-status-state-separation", "cbsr-native-numerical-identity"
+  ],
+  "refusal_cases": [
+    "duplicate-or-lossy-json", "undeclared-crosscovariance", "nonidentity-clock-or-frame-mapping",
+    "unbound-operation-input", "runtime-pin-mismatch", "native-result-identity-mismatch",
+    "false-independent-verification", "replay-numerical-mismatch", "unbound-reconciliation-source",
+    "reconciliation-coordinate-relabeling", "held-or-refused-state-promotion", "reconciliation-policy-mismatch"
+  ],
+  "limits": {"max_session_bytes": 4194304, "max_steps": 4, "max_evidence": 1},
+  "claim_scope": "computational-conformance-and-replay-binding-only"
+}

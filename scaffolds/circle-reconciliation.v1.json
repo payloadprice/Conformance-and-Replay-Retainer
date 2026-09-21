@@ -1,0 +1,67 @@
+{
+  "schema": "icrh.workload-scaffold.v1",
+  "workload_id": "icrh.circle-reconciliation.v1",
+  "revision": "1.0.0",
+  "status": "NOT_IMPLEMENTED",
+  "profile_available": false,
+  "authority_limits": {
+    "execution": "not_performed",
+    "conformance": "not_evaluated",
+    "canonical_admission": "not_performed",
+    "release": "not_performed"
+  },
+  "owners": [
+    "CIW",
+    "GTE"
+  ],
+  "upstream_status": "implemented_pinned_workspace_path",
+  "subject_contract": {
+    "workspace_version": 2,
+    "run_schema": "run.v1",
+    "source_schema": "ciw.gte-source.v1"
+  },
+  "operation_ids": [
+    "gte.project-circle.v1"
+  ],
+  "source_references": [
+    {
+      "repository": "giasonpooni/Computational-Instrumentation-Workbench",
+      "revision": "eabb45d3255766d052938bd3033b1dc7027b3844",
+      "path": "docs/GTE.md"
+    },
+    {
+      "repository": "giasonpooni/Geometric-Telemetry-Engine",
+      "revision": "e55b8be2b3ba05f7e6c6a31807c77b3e42700f07",
+      "path": "docs/CONTRACT.md"
+    }
+  ],
+  "required_bindings": [
+    "exact full observation batch to immutable run channels",
+    "sample-major 2N by 2N covariance with cross-sample terms retained",
+    "frame, acquisition time, constraint validity and full selection support",
+    "only explicit constraint/policy overrides, retained with each occurrence",
+    "separate tangent covariance and rank-deficient ambient covariance",
+    "eligible and held results versus refused executions without new results"
+  ],
+  "required_cases": [
+    "eligible circle candidate",
+    "held candidate retains observations",
+    "singular or stale-constraint refusal",
+    "narrowed-selection refusal",
+    "covariance-order or frame tamper",
+    "fresh replay appends identities"
+  ],
+  "blocking_requirements": [
+    "bounded workspace-v2 parser",
+    "native GTE source/result and execution-history validators",
+    "pinned eligible/held/refused workspace pairs",
+    "adversarial full-batch and replay tests"
+  ],
+  "non_claims": [
+    "not GNSS or Earth-coordinate conversion",
+    "tangent law is not global circle reconciliation",
+    "no passed SET verification is present in the existing workspace",
+    "no native shared covariance-artifact/JSPT connection"
+  ],
+  "scaffold_id": "sha256:2a98282a0d15aeaf7838b6fac5e101f1642780c5d05287eece515dea7f9b0736"
+}

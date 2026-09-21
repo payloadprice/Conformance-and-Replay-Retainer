@@ -92,6 +92,35 @@ V1_REFUSAL_CASES = [
 ]
 V1_LIMITS = {"max_session_bytes": 4_194_304, "max_steps": 3, "max_evidence": 1}
 
+RECONCILED_PROFILE_ID = "icrh.telemetry-reconciled.v1"
+RECONCILED_RUNTIME_ROLES = ["ppda", "stfe", "gsie", "cbsr", "set"]
+RECONCILED_RUNTIME_REQUIREMENTS = {
+    **V1_RUNTIME_REQUIREMENTS,
+    "cbsr": {
+        "revision": "b543969cb80a69a5df1274eee10d22549bcea773",
+        "module": "cbsr",
+        "source_root": "src",
+    },
+}
+RECONCILED_STEPS = V1_STEPS + [{
+    "runtime_ref": "cbsr", "operation_id": "cbsr.affine-exact.v1", "output_identity_field": "result_id",
+    "input_from": "gsie.result_id", "occurrence_result_identity": "occurrence_bound_fresh",
+}]
+RECONCILED_EXCHANGE_SCHEMAS = V1_EXCHANGE_SCHEMAS + ["cbsr.affine-exact-result.v1"]
+RECONCILED_REQUIRED_CHECKS = V1_REQUIRED_CHECKS + [
+    "gsie-to-cbsr-candidate-binding", "cbsr-status-state-separation", "cbsr-native-numerical-identity",
+]
+RECONCILED_REFUSAL_CASES = V1_REFUSAL_CASES + [
+    "unbound-reconciliation-source", "reconciliation-coordinate-relabeling",
+    "held-or-refused-state-promotion", "reconciliation-policy-mismatch",
+]
+RECONCILED_LIMITS = {**V1_LIMITS, "max_steps": 4}
+
+
+def is_reconciled_profile(profile: dict[str, Any]) -> bool:
+    """Name a reviewed compiled variant, never an artifact-selected validator."""
+    return profile.get("profile_id") == RECONCILED_PROFILE_ID
+
 
 def _nonempty(value: Any, name: str) -> str:
     if not isinstance(value, str) or not value:
@@ -125,8 +154,18 @@ def validate_profile(profile: Any) -> dict[str, Any]:
     )
     if profile["schema"] != PROFILE_SCHEMA:
         raise ContractRefusal("unsupported instrument profile schema")
-    if profile["profile_id"] != V1_PROFILE_ID or profile["profile_revision"] != V1_PROFILE_REVISION:
+    if (not isinstance(profile["profile_id"], str)
+            or profile["profile_id"] not in {V1_PROFILE_ID, RECONCILED_PROFILE_ID}
+            or profile["profile_revision"] != V1_PROFILE_REVISION):
         raise ContractRefusal("unsupported fixed telemetry profile identity or revision")
+    reconciled = is_reconciled_profile(profile)
+    expected_roles = RECONCILED_RUNTIME_ROLES if reconciled else V1_RUNTIME_ROLES
+    expected_requirements = RECONCILED_RUNTIME_REQUIREMENTS if reconciled else V1_RUNTIME_REQUIREMENTS
+    expected_steps = RECONCILED_STEPS if reconciled else V1_STEPS
+    expected_schemas = RECONCILED_EXCHANGE_SCHEMAS if reconciled else V1_EXCHANGE_SCHEMAS
+    expected_checks = RECONCILED_REQUIRED_CHECKS if reconciled else V1_REQUIRED_CHECKS
+    expected_refusals = RECONCILED_REFUSAL_CASES if reconciled else V1_REFUSAL_CASES
+    expected_limits = RECONCILED_LIMITS if reconciled else V1_LIMITS
     if profile["subject_schema"] != V1_SUBJECT_SCHEMA:
         raise ContractRefusal("v1 telemetry profile has an unsupported subject schema")
     if profile["engine_id"] != "ciw.telemetry.v1":
@@ -135,8 +174,8 @@ def validate_profile(profile: Any) -> dict[str, Any]:
         raise ContractRefusal("profile claim scope would exceed harness authority")
 
     runtime_roles = _string_list(profile["required_runtime_roles"], "required_runtime_roles", max_items=8)
-    if runtime_roles != V1_RUNTIME_ROLES:
-        raise ContractRefusal("v1 telemetry profile requires ppda, stfe, gsie, set in order")
+    if runtime_roles != expected_roles:
+        raise ContractRefusal("telemetry runtime roles differ from the fixed profile order")
     requirements = profile["runtime_requirements"]
     if not isinstance(requirements, dict) or set(requirements) != set(runtime_roles):
         raise ContractRefusal("runtime_requirements must bind every required role exactly once")
@@ -146,32 +185,32 @@ def validate_profile(profile: Any) -> dict[str, Any]:
             raise ContractRefusal(f"runtime requirement {role} must use a full lowercase Git revision")
         _nonempty(requirement["module"], f"runtime requirement {role} module")
         _nonempty(requirement["source_root"], f"runtime requirement {role} source_root")
-    if requirements != V1_RUNTIME_REQUIREMENTS:
+    if requirements != expected_requirements:
         raise ContractRefusal("v1 telemetry profile runtime requirements differ from reviewed immutable pins")
 
     steps = profile["ordered_steps"]
-    if not isinstance(steps, list) or len(steps) != 3:
-        raise ContractRefusal("v1 ordered_steps must declare exactly PPDA, STFE and GSIE")
-    for step, expected in zip(steps, V1_STEPS):
+    if not isinstance(steps, list) or len(steps) != len(expected_steps):
+        raise ContractRefusal("ordered_steps must declare the exact compiled telemetry graph")
+    for step, expected in zip(steps, expected_steps):
         step = require_exact_keys(
             step,
             {"runtime_ref", "operation_id", "output_identity_field", "input_from", "occurrence_result_identity"},
             name="profile step",
         )
         if step != expected:
-            raise ContractRefusal("profile ordered_steps differ from the fixed telemetry-to-state graph")
+            raise ContractRefusal("profile ordered_steps differ from the fixed telemetry graph")
     if len({step["runtime_ref"] for step in steps}) != len(steps):
         raise ContractRefusal("profile contains duplicate runtime steps")
 
-    if _string_list(profile["required_exchange_schemas"], "required_exchange_schemas", max_items=8) != V1_EXCHANGE_SCHEMAS:
+    if _string_list(profile["required_exchange_schemas"], "required_exchange_schemas", max_items=8) != expected_schemas:
         raise ContractRefusal("profile exchange schemas differ from the fixed telemetry profile")
-    if _string_list(profile["required_checks"], "required_checks", max_items=32) != V1_REQUIRED_CHECKS:
+    if _string_list(profile["required_checks"], "required_checks", max_items=32) != expected_checks:
         raise ContractRefusal("profile required checks differ from the fixed telemetry profile")
-    if _string_list(profile["refusal_cases"], "refusal_cases", max_items=32) != V1_REFUSAL_CASES:
+    if _string_list(profile["refusal_cases"], "refusal_cases", max_items=32) != expected_refusals:
         raise ContractRefusal("profile refusal cases differ from the fixed telemetry profile")
     limits = require_exact_keys(profile["limits"], {"max_session_bytes", "max_steps", "max_evidence"}, name="profile limits")
     if (not all(type(limits[key]) is int and limits[key] > 0 for key in limits)
-            or limits != V1_LIMITS):
+            or limits != expected_limits):
         raise ContractRefusal("profile limits are unsupported")
     return profile
 
@@ -226,7 +265,7 @@ def build_manifest(profile: dict[str, Any], *, subject: dict[str, Any], subject_
     require_digest(subject_ref, field="subject bundle_digest")
     if not isinstance(evidence, list) or len(evidence) != 1:
         raise ContractRefusal("v1 manifest requires exactly one retained evidence record")
-    if set(runtimes) != {"ppda", "stfe", "gsie", "set"}:
+    if set(runtimes) != set(profile["required_runtime_roles"]):
         raise ContractRefusal("manifest runtime set does not match the telemetry profile")
     projected = {role: runtime_projection(runtime, role=role, profile=profile)
                  for role, runtime in sorted(runtimes.items())}

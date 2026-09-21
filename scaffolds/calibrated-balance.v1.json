@@ -1,0 +1,72 @@
+{
+  "schema": "icrh.workload-scaffold.v1",
+  "workload_id": "icrh.calibrated-balance.v1",
+  "revision": "1.0.0",
+  "status": "NOT_IMPLEMENTED",
+  "profile_available": false,
+  "authority_limits": {
+    "execution": "not_performed",
+    "conformance": "not_evaluated",
+    "canonical_admission": "not_performed",
+    "release": "not_performed"
+  },
+  "owners": [
+    "CIW",
+    "RCI",
+    "FSRT"
+  ],
+  "upstream_status": "implemented_pinned_workspace_path",
+  "subject_contract": {
+    "workspace_version": 2,
+    "run_schema": "run.v1",
+    "source_schema": "ciw.rci-source.v2"
+  },
+  "operation_ids": [
+    "rci.calibrate.v2",
+    "fsrt.tank-reconstruct.v2"
+  ],
+  "source_references": [
+    {
+      "repository": "giasonpooni/Computational-Instrumentation-Workbench",
+      "revision": "eabb45d3255766d052938bd3033b1dc7027b3844",
+      "path": "docs/ADAPTERS.md"
+    },
+    {
+      "repository": "giasonpooni/Retrofitted-Computational-Instrumentation",
+      "revision": "f863bdd69d49224e0cdc871943bbb052e5b0a975",
+      "path": "src/instrument_chain/ciw_adapter.py"
+    },
+    {
+      "repository": "giasonpooni/Fluid-State-Reconstruction-Testbed",
+      "revision": "09a756dd9cdd3a9bb6cb14b5cd498f6259937ac2",
+      "path": "src/set_lcm/bridge/ciw.py"
+    }
+  ],
+  "required_bindings": [
+    "exact source bytes to RCI assemblies and calibration declarations",
+    "two calibration occurrences to calibrated evidence and FSRT request",
+    "ordered variables, units, raw and indicated values, covariance and residuals",
+    "explicit cross-assembly independence; never inferred from absent cross terms",
+    "append-only CIW execution and result history with unchanged source evidence"
+  ],
+  "required_cases": [
+    "nominal two-reservoir snapshot",
+    "held or refused operation",
+    "unknown cross-assembly dependence",
+    "reused or relabelled calibration",
+    "fresh replay preserves historical results"
+  ],
+  "blocking_requirements": [
+    "bounded workspace-v2 parser",
+    "RCI-v2 and FSRT-v2 retained identity validators",
+    "pinned original/replayed workspace fixtures",
+    "adversarial binding tests and CIW replay integration"
+  ],
+  "non_claims": [
+    "not a camera-and-gauge CIW path",
+    "no shared cross-assembly calibration model",
+    "no passed SET verification is present in the existing workspace",
+    "no automatic JSPT mapping"
+  ],
+  "scaffold_id": "sha256:fbcd14c48ee7dc5516765d286ee2875cd0d21631f230673213640a6d1ba26adb"
+}

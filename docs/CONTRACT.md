@@ -18,6 +18,8 @@ occurrences satisfy the declared replay relation.
 | Harness report | `icrh.harness-report.v1` | Static conformance result and explicit replay status |
 | Replay receipt | `icrh.replay-receipt.v1` | Comparison of two separately produced CIW occurrences |
 | Fault scenario | `icrh.fault-scenario.v1` | One allowlisted synthetic mutation for regression testing |
+| Workload scaffold | `icrh.workload-scaffold.v1` | Fixed missing-validator specification, always `NOT_IMPLEMENTED` |
+| Workload catalog | `icrh.workload-catalog.v1` | Package capabilities and explicitly unavailable scaffolds; not a conformance report |
 
 JSON Schema shape files live in [`schemas/`](../schemas). The Python validator is
 normative for v1 because it performs bounded parsing and semantic identity
@@ -41,10 +43,17 @@ checks that JSON Schema cannot express.
 7. ICRH report and replay IDs occupy a separate domain. They cannot satisfy a
    provider result identity, SET verification identity or ESM admission rule.
 
-Every content identity in ICRH uses UTF-8 JSON with sorted keys, compact
+ICRH-owned content identities use UTF-8 JSON with sorted keys, compact
 separators, `allow_nan=False`, and `sha256(schema + NUL + canonical-body)` when
 the schema owns an identity. This establishes content consistency, not a
 signature or cross-platform JCS conformance claim.
+
+Native provider conventions are preserved. In particular, CBSR hashes sorted
+ASCII-escaped JSON, normalizes accepted numeric spellings for its native
+numerical ID, and excludes occurrence/evidence fields from that numerical
+identity. Its receipt, numerical content, output state and CIW wrapper therefore
+have different identities. ICRH checks these formulas; it does not replace them
+with its own canonicalization or recalculate the projection.
 
 ## Outcomes
 
@@ -65,6 +74,12 @@ ICRH intentionally does **not** define a generic execution-record schema. CIW
 and each provider already retain execution and result records. A duplicate
 generic record would risk merging the identities that the stack keeps distinct.
 
-The v1 profile does not accept an optional CBSR stage. A later reconciliation
-profile will name the CBSR operation and its own accepted/held/refused semantics
-after a pinned CIW integration fixture exists.
+The base telemetry profile still refuses any CBSR stage. The separately
+compiled `icrh.telemetry-reconciled.v1` requires exactly one CBSR step after
+GSIE and binds SET to all four steps. Its accepted/held/refused semantics and
+six real pinned CIW fixture occurrences are described in
+[the reconciliation profile](RECONCILIATION_PROFILE.md).
+
+Scaffold specifications are a different schema. Exact metadata checks reject
+edited/resealed maturity or authority claims. They cannot pass profile
+validation, register a provider, select an import or trigger execution.

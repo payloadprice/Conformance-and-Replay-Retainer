@@ -13,3 +13,14 @@ ICRH does not introduce an `execution-record` schema. CIW and the scientific
 provider own their existing execution and result records. ICRH retains only a
 derived manifest, conformance report and replay receipt, each with a separate
 identity domain.
+
+`icrh.workload-scaffold.v1` is metadata for an unavailable validator, not a
+profile. Its status is always `NOT_IMPLEMENTED`; validation means only
+`METADATA_VALID`. The compiled metadata validator also compares the entire
+record to its reviewed specification, so resealing a maturity edit cannot
+register or promote an engine. The catalog emitted by `icrh catalog` lists
+package capabilities, not current test results or conformance of a subject.
+
+The replay-receipt schema requires a `reconciliation` status/identity relation
+only for `icrh.telemetry-reconciled.v1`; the base profile keeps its existing
+receipt shape.

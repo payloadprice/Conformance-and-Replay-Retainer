@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "instrument-conformance-and-replay-harness"
-version = "0.1.0"
+version = "0.2.0"
 description = "Bounded conformance, identity-binding, and replay comparison for computational instruments."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -21,7 +21,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10"]
+dev = ["pytest>=8,<10", "jsonschema>=4,<5"]
 
 [project.scripts]
 icrh = "icrh.cli:main"

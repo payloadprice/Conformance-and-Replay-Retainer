@@ -1,0 +1,68 @@
+{
+  "schema": "icrh.workload-scaffold.v1",
+  "workload_id": "icrh.candidate-evidence-binding.v1",
+  "revision": "1.0.0",
+  "status": "NOT_IMPLEMENTED",
+  "profile_available": false,
+  "authority_limits": {
+    "execution": "not_performed",
+    "conformance": "not_evaluated",
+    "canonical_admission": "not_performed",
+    "release": "not_performed"
+  },
+  "owners": [
+    "ESM",
+    "CIW",
+    "SET"
+  ],
+  "upstream_status": "implemented_candidate_evidence_seam",
+  "subject_contract": {
+    "schema": "payload.instrument-candidate-evidence.v1",
+    "inspection_schema": "payload.instrument-candidate-inspection.v1"
+  },
+  "operation_ids": [
+    "inspectInstrumentResult",
+    "captureInstrumentResult"
+  ],
+  "source_references": [
+    {
+      "repository": "giasonpooni/Evidence-and-State-Management",
+      "revision": "975a12711198ccb4cae01e6d00caf6753c325a85",
+      "path": "docs/INSTRUMENT_CANDIDATE_EVIDENCE.md"
+    },
+    {
+      "repository": "giasonpooni/Computational-Instrumentation-Workbench",
+      "revision": "eabb45d3255766d052938bd3033b1dc7027b3844",
+      "path": "docs/TELEMETRY.md"
+    }
+  ],
+  "required_bindings": [
+    "original CIW transport bytes and semantic bundle digest remain distinct",
+    "fresh ESM-controlled numerical replay and SET verification provenance",
+    "exact source/evidence policy mapping, purpose and RETRIEVE/DERIVE/INGEST decisions",
+    "supplied knowledge-time retractions without claiming a complete live history",
+    "capture request, retained envelope bytes and storage readback receipt",
+    "UNADMITTED candidate with canonicalAdmission REFUSED in every outcome"
+  ],
+  "required_cases": [
+    "candidate-review eligible without admission",
+    "held/refused CBSR remains diagnostic evidence",
+    "withdrawn evidence or numerical result",
+    "purpose/retention-policy mismatch",
+    "refusal performs no write",
+    "storage readback mismatch"
+  ],
+  "blocking_requirements": [
+    "pinned ESM envelope and refusal fixtures",
+    "ICRH envelope-to-session and policy/receipt validators",
+    "fresh candidate-capture comparison with ESM-owned replay",
+    "explicit domain projection before any separate canonical admission work"
+  ],
+  "non_claims": [
+    "ESM candidate inspection/capture already exists",
+    "ICRH does not replace ESM policy, replay, storage or admission",
+    "synthetic telemetry is not admissible physical evidence",
+    "no release or CSE ACCEPT"
+  ],
+  "scaffold_id": "sha256:23761b2812b3967e04c2602a8bd2804089b1a77f1df2560818e61a75b0c4b3a5"
+}
