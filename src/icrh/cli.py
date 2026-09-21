@@ -10,6 +10,8 @@ from typing import Any
 
 from .canonical import ContractRefusal, MAX_JSON_BYTES, bounded_json, canonical
 from .contracts import validate_profile
+from .calibrated import compare_calibrated_replay, inspect_calibrated_session
+from .calibrated_profile import PROFILE_ID as CALIBRATED_PROFILE_ID
 from .faults import apply_fault, validate_fault_scenario
 from .scaffolds import scaffold_spec, validate_scaffold, workload_catalog
 from .telemetry import compare_telemetry_replay, inspect_telemetry_session
@@ -94,11 +96,14 @@ def main(argv: list[str] | None = None) -> int:
             _, profile = _json(args.profile)
             profile = validate_profile(profile)
             source_bytes, session = _json(args.session)
+            calibrated = profile["profile_id"] == CALIBRATED_PROFILE_ID
             if args.telemetry_command == "inspect":
-                _emit(inspect_telemetry_session(profile, session, subject_bytes=source_bytes))
+                inspect = inspect_calibrated_session if calibrated else inspect_telemetry_session
+                _emit(inspect(profile, session, subject_bytes=source_bytes))
                 return 0
             replay_bytes, replayed = _json(args.replayed_session)
-            comparison = compare_telemetry_replay(profile, session, source_bytes, replayed, replay_bytes)
+            compare = compare_calibrated_replay if calibrated else compare_telemetry_replay
+            comparison = compare(profile, session, source_bytes, replayed, replay_bytes)
             _emit(comparison)
             return 0 if comparison["replay_receipt"]["outcome"] == "REPLAY_PASSED" else 1
         if args.command == "fault" and args.fault_command == "apply":

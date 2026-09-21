@@ -2,7 +2,7 @@
 
 The catalog is package-capability metadata. It is neither a live CI status nor
 evidence that a supplied instrument result conforms. `icrh catalog` lists the
-two compiled telemetry profiles, the provider-owned cross-case validation suite,
+three compiled telemetry profiles, the provider-owned cross-case validation suite,
 and three explicitly unavailable harness specifications.
 
 | Scaffold | Existing upstream capability | Missing ICRH work |
@@ -34,6 +34,10 @@ FSRT and GTE currently use `workspace_version: 2` with `run.v1`,
 records, do not carry the telemetry profile's passed SET receipt, and append
 replay occurrences to a history. Their harness cannot be implemented by
 relabelling a telemetry bundle.
+
+The separate [calibrated-observable process profile](CALIBRATED_OBSERVABLE_PROFILE.md)
+has its own `ciw.calibrated-observable-session.v1` format and a retained SET
+binding. It does not implement the older RCI/FSRT workspace scaffold.
 
 The scaffold references CIW's adapter pins: RCI `f863bdd69d49224e0cdc871943bbb052e5b0a975`,
 FSRT `09a756dd9cdd3a9bb6cb14b5cd498f6259937ac2`, and GTE

@@ -14,7 +14,7 @@ freshly replayed CIW session bytes. SET's retained record is checked as part of
 conformance, not treated as independent proof. ESM's separate candidate-evidence
 path consumes native CIW bundles; it does not currently consume ICRH reports.
 
-Two compiled profiles inspect CIW telemetry sessions. The base
+Three compiled profiles inspect CIW telemetry sessions. The base
 `icrh.telemetry-to-state.v1` covers PPDA → STFE → GSIE; the separate
 `icrh.telemetry-reconciled.v1` adds CBSR `affine-exact.v1`. Both require the
 retained SET verification over the complete operation graph. They pin the
@@ -27,6 +27,14 @@ provider revisions that CIW's published telemetry path already uses:
 | GSIE | `de38873db1ba98744d395dfa7df1d3b5b7bb3059` |
 | SET | `1467ec5058b3e7ebd6ba4a45f2d9b49148a2560d` |
 | CBSR (reconciled profile only) | `b543969cb80a69a5df1274eee10d22549bcea773` |
+
+The [calibrated observable profile](docs/CALIBRATED_OBSERVABLE_PROFILE.md),
+`icrh.calibrated-observable-telemetry.v1`, adds a separate two-channel process
+experiment: FSRT declaration → TBRT clock mapping → MCUR calibration → OIT
+observability → GSIE → CBSR → FDIR, with SET verification. Its reviewed provider
+pins are recorded in [the profile](profiles/calibrated-observable-telemetry.v1.json).
+Unknown covariance cannot silently become independence, and full rank alone
+does not pass the observability gate.
 
 The [workload catalog](docs/SCAFFOLDS.md) separates these compiled profiles from
 three non-executable specifications for calibrated balance, circle
@@ -90,6 +98,11 @@ icrh telemetry compare \
   --session fixtures/telemetry-reconciled/accepted-session.v1.json \
   --replayed-session fixtures/telemetry-reconciled/accepted-replayed-session.v1.json
 
+icrh telemetry compare \
+  --profile profiles/calibrated-observable-telemetry.v1.json \
+  --session fixtures/calibrated-observable/original-session.v1.json \
+  --replayed-session fixtures/calibrated-observable/replayed-session.v1.json
+
 icrh catalog
 icrh scaffold --id icrh.circle-reconciliation.v1
 icrh validate-scaffold --spec scaffolds/circle-reconciliation.v1.json
@@ -133,6 +146,7 @@ python -m pytest -q
 python scripts/check_pinned_telemetry.py
 python scripts/check_pinned_reconciliation.py
 python scripts/check_pinned_cross_instrument.py
+python scripts/check_pinned_calibrated_observable.py
 ```
 
 The integration scripts are explicitly invoked, reviewed test programs; they

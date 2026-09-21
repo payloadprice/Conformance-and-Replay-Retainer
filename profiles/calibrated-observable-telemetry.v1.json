@@ -1,0 +1,150 @@
+{
+  "schema": "icrh.instrument-profile.v1",
+  "profile_id": "icrh.calibrated-observable-telemetry.v1",
+  "profile_revision": "1.0.0",
+  "subject_schema": "ciw.calibrated-observable-session.v1",
+  "engine_id": "ciw.calibrated-observable.v1",
+  "required_runtime_roles": [
+    "fsrt",
+    "tbrt",
+    "mcur",
+    "oit",
+    "gsie",
+    "cbsr",
+    "fdir",
+    "set"
+  ],
+  "runtime_requirements": {
+    "fsrt": {
+      "revision": "d7c181fb9967883e085b3728d38096f59e54efbd",
+      "module": "set_lcm.bridge.calibrated_observable",
+      "source_root": "src"
+    },
+    "tbrt": {
+      "revision": "40507060ca7a9126a9d641999b994a757eef3bfd",
+      "module": "tbrt.clock",
+      "source_root": "src"
+    },
+    "mcur": {
+      "revision": "49405ecd623474ddf601989b0a8195be401544e0",
+      "module": "mcur.core",
+      "source_root": "src"
+    },
+    "oit": {
+      "revision": "db4c564bddbe1911f96585bd18f58659a0026fb7",
+      "module": "oit.diagnostics",
+      "source_root": "src"
+    },
+    "gsie": {
+      "revision": "5241eee6dab434533bdf0cf0e824bc43b4a79831",
+      "module": "geometric_state_inference.contracts",
+      "source_root": "src"
+    },
+    "cbsr": {
+      "revision": "daf43fc870ba926289c3bc4908db784691c7addd",
+      "module": "cbsr",
+      "source_root": "src"
+    },
+    "fdir": {
+      "revision": "29e4b306492b793487d47a96b97a56548217aa12",
+      "module": "fdir.diagnostics",
+      "source_root": "src"
+    },
+    "set": {
+      "revision": "5e7bda36f521a5c1b0082b512f35e29803bffafc",
+      "module": "state_estimation_testbed.replay",
+      "source_root": "."
+    }
+  },
+  "ordered_steps": [
+    {
+      "runtime_ref": "fsrt",
+      "operation_id": "fsrt.declare-calibrated-two-channel.v1",
+      "output_identity_field": "result_id",
+      "input_from": "evidence[0]",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    },
+    {
+      "runtime_ref": "tbrt",
+      "operation_id": "ciw.tbrt-two-channel.v1",
+      "output_identity_field": "result_id",
+      "input_from": "fsrt.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    },
+    {
+      "runtime_ref": "mcur",
+      "operation_id": "ciw.mcur-two-channel.v1",
+      "output_identity_field": "result_id",
+      "input_from": "fsrt.result_id,tbrt.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    },
+    {
+      "runtime_ref": "oit",
+      "operation_id": "oit.finite-horizon-linear.v1",
+      "output_identity_field": "result_id",
+      "input_from": "fsrt.result_id,mcur.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    },
+    {
+      "runtime_ref": "gsie",
+      "operation_id": "ciw.gsie-observable-predict-update.v1",
+      "output_identity_field": "result_id",
+      "input_from": "tbrt.result_id,mcur.result_id,oit.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    },
+    {
+      "runtime_ref": "cbsr",
+      "operation_id": "cbsr.affine-exact.v1",
+      "output_identity_field": "result_id",
+      "input_from": "gsie.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    },
+    {
+      "runtime_ref": "fdir",
+      "operation_id": "fdir.residual-isolability.v1",
+      "output_identity_field": "result_id",
+      "input_from": "gsie.result_id,cbsr.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    }
+  ],
+  "required_exchange_schemas": [
+    "fsrt.calibrated-observable-two-channel.v1",
+    "fsrt.calibrated-observable-declaration.v1",
+    "ciw.calibrated-operation-result.v1",
+    "cbsr.affine-exact-result.v1",
+    "notation.instrument.verification-artifact.v1"
+  ],
+  "required_checks": [
+    "evidence-byte-binding",
+    "raw-experiment-projection",
+    "ordered-operation-graph",
+    "native-result-identity",
+    "runtime-pin-projection",
+    "set-verification-binding",
+    "fresh-occurrence-replay",
+    "clock-and-calibration-binding",
+    "observability-gate",
+    "retained-residual-covariance",
+    "declared-fault-isolability"
+  ],
+  "refusal_cases": [
+    "duplicate-or-lossy-json",
+    "unknown-calibration-crosscovariance",
+    "missing-clock-map",
+    "invalid-calibration-period",
+    "unobservable-or-ill-conditioned-model",
+    "unbound-operation-input",
+    "runtime-pin-mismatch",
+    "native-result-identity-mismatch",
+    "false-independent-verification",
+    "replay-numerical-mismatch",
+    "residual-covariance-replacement",
+    "unknown-crosscovariance-unique-fault"
+  ],
+  "limits": {
+    "max_session_bytes": 4194304,
+    "max_steps": 7,
+    "max_evidence": 1
+  },
+  "claim_scope": "computational-conformance-and-replay-binding-only"
+}

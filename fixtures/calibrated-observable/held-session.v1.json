@@ -1,0 +1,3542 @@
+{
+  "schema": "ciw.calibrated-observable-session.v1",
+  "session_id": "session-ee32e0bd0aaa4667b52942efbbdee3a3",
+  "created_at": "2026-09-21T16:52:40.965626Z",
+  "source": {
+    "experiment_id": "fsrt:synthetic:calibrated-observable-two-reservoir:1",
+    "experiment_digest": "sha256:2ba218949f98a104a0cd4a6ab3b38c773e96f69259bacf3907e672db96dbfd4c",
+    "evidence": [
+      {
+        "artifact_ref": "sha256:2ba218949f98a104a0cd4a6ab3b38c773e96f69259bacf3907e672db96dbfd4c",
+        "sha256": "sha256:2ba218949f98a104a0cd4a6ab3b38c773e96f69259bacf3907e672db96dbfd4c",
+        "bytes_b64": "eyJjYWxpYnJhdGVkX2NvdmFyaWFuY2UiOnsiY3Jvc3NfY292YXJpYW5jZV9wb2xpY3kiOiJkZWNsYXJlZCIsImV2aWRlbmNlX2lkcyI6WyJjb3ZhcmlhbmNlOnN5bnRoZXRpYzpzaGFyZWQtbWFzcy1yZWZlcmVuY2U6MSJdLCJtYXRyaXgiOltbMS4wLDAuMjVdLFswLjI1LDEuMF1dfSwiY2hhbm5lbHMiOlt7ImNhbGlicmF0aW9uX2pvaW50X2NvdmFyaWFuY2UiOnsiY3Jvc3NfY292YXJpYW5jZV9wb2xpY3kiOiJkZWNsYXJlZF96ZXJvIiwiZXZpZGVuY2VfaWRzIjpbImluZGVwZW5kZW5jZTpzeW50aGV0aWM6dGFuay0xOmNhbGlicmF0aW9uOjEiXSwidmFsdWVzIjpbWzEuMCwwLjAsMC4wXSxbMC4wLDAuMCwwLjBdLFswLjAsMC4wLDAuMF1dfSwiY2FsaWJyYXRpb25fcHJvZmlsZSI6eyJhcnRpZmFjdF9pZCI6ImFydGlmYWN0OnN5bnRoZXRpYzpjYWxpYnJhdGlvbjp0YW5rLTE6MSIsImNvZWZmaWNpZW50X2NvdmFyaWFuY2UiOltbMC4wLDAuMF0sWzAuMCwwLjBdXSwiZ2FpbiI6MS4wLCJpbnB1dF9yYW5nZSI6WzAuMCwxMDAuMF0sImlucHV0X3VuaXQiOiJrZyIsIm9mZnNldCI6MS4wLCJvdXRwdXRfdW5pdCI6ImtnIiwicHJvZmlsZV9pZCI6ImNhbGlicmF0aW9uOnN5bnRoZXRpYzp0YW5rLTE6MSIsInF1YW50aXR5X2lkIjoibWFzcyIsInJlZmVyZW5jZV9pZHMiOlsicmVmZXJlbmNlOnN5bnRoZXRpYzptYXNzLXN0YW5kYXJkOjEiXSwic2Vuc29yX2lkIjoic2Vuc29yOnN5bnRoZXRpYzp0YW5rLTEiLCJ2YWxpZF9mcm9tIjoiMjAyNS0xMi0wMVQwMDowMDowMFoiLCJ2YWxpZF91bnRpbCI6IjIwMjYtMTItMDFUMDA6MDA6MDBaIn0sImNoYW5uZWxfaWQiOiJ0YW5rLTEubWFzcyIsImNsb2NrX2pvaW50X2NvdmFyaWFuY2UiOltbMC4wMDAxLDAuMCwwLjBdLFswLjAsMC4wLDAuMF0sWzAuMCwwLjAsMC4wXV0sImNsb2NrX21vZGVsIjp7ImRldmljZV9vcmlnaW4iOjEwMDAuMCwibW9kZWxfaWQiOiJjbG9jay1tYXA6c3ludGhldGljOnRhbmstMToxIiwib2Zmc2V0IjowLjAsInJlZmVyZW5jZV9mcmFtZSI6eyJjbG9ja19pZCI6ImNsb2NrOnN5bnRoZXRpYzpwcm9jZXNzIiwidGltZV9zY2FsZSI6InJlZmVyZW5jZS1tb25vdG9uaWMiLCJ1bml0IjoicyJ9LCJyZWZlcmVuY2Vfb3JpZ2luIjowLjAsInNrZXciOjEuMCwic291cmNlX2ZyYW1lIjp7ImNsb2NrX2lkIjoiY2xvY2s6c3ludGhldGljOnRhbmstMSIsInRpbWVfc2NhbGUiOiJkZXZpY2UtbW9ub3RvbmljIiwidW5pdCI6InMifSwic3luY2hyb25pemF0aW9uX2V2aWRlbmNlX2lkcyI6WyJzeW5jLWV2aWRlbmNlOnN5bnRoZXRpYzp0YW5rLTE6MSJdLCJ2YWxpZF9kZXZpY2VfaW50ZXJ2YWwiOlsxMDAwLjAsMTAxMC4wXX0sIm9ic2VydmF0aW9uIjp7ImFydGlmYWN0X2lkIjoiYXJ0aWZhY3Q6c3ludGhldGljOnJhdzp0YW5rLTE6MSIsImNsb2NrX2ZyYW1lIjp7ImNsb2NrX2lkIjoiY2xvY2s6c3ludGhldGljOnRhbmstMSIsInRpbWVfc2NhbGUiOiJkZXZpY2UtbW9ub3RvbmljIiwidW5pdCI6InMifSwiZGV2aWNlX3RpbWUiOjEwMDUuMCwiaW5kaWNhdGVkX3ZhbHVlIjo1MS4wLCJvYnNlcnZhdGlvbl9pZCI6Im9ic2VydmF0aW9uOnN5bnRoZXRpYzp0YW5rLTE6MSIsInF1YW50aXR5X2lkIjoibWFzcyIsInJhd192YWx1ZSI6NTEwMDAuMCwic2Vuc29yX2lkIjoic2Vuc29yOnN5bnRoZXRpYzp0YW5rLTEiLCJ1bml0Ijoia2cifX0seyJjYWxpYnJhdGlvbl9qb2ludF9jb3ZhcmlhbmNlIjp7ImNyb3NzX2NvdmFyaWFuY2VfcG9saWN5IjoiZGVjbGFyZWRfemVybyIsImV2aWRlbmNlX2lkcyI6WyJpbmRlcGVuZGVuY2U6c3ludGhldGljOnRhbmstMjpjYWxpYnJhdGlvbjoxIl0sInZhbHVlcyI6W1sxLjAsMC4wLDAuMF0sWzAuMCwwLjAsMC4wXSxbMC4wLDAuMCwwLjBdXX0sImNhbGlicmF0aW9uX3Byb2ZpbGUiOnsiYXJ0aWZhY3RfaWQiOiJhcnRpZmFjdDpzeW50aGV0aWM6Y2FsaWJyYXRpb246dGFuay0yOjEiLCJjb2VmZmljaWVudF9jb3ZhcmlhbmNlIjpbWzAuMCwwLjBdLFswLjAsMC4wXV0sImdhaW4iOjEuMCwiaW5wdXRfcmFuZ2UiOlswLjAsMTAwLjBdLCJpbnB1dF91bml0Ijoia2ciLCJvZmZzZXQiOjEuMCwib3V0cHV0X3VuaXQiOiJrZyIsInByb2ZpbGVfaWQiOiJjYWxpYnJhdGlvbjpzeW50aGV0aWM6dGFuay0yOjEiLCJxdWFudGl0eV9pZCI6Im1hc3MiLCJyZWZlcmVuY2VfaWRzIjpbInJlZmVyZW5jZTpzeW50aGV0aWM6bWFzcy1zdGFuZGFyZDoxIl0sInNlbnNvcl9pZCI6InNlbnNvcjpzeW50aGV0aWM6dGFuay0yIiwidmFsaWRfZnJvbSI6IjIwMjUtMTItMDFUMDA6MDA6MDBaIiwidmFsaWRfdW50aWwiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiJ9LCJjaGFubmVsX2lkIjoidGFuay0yLm1hc3MiLCJjbG9ja19qb2ludF9jb3ZhcmlhbmNlIjpbWzYuNGUtMDUsMC4wLDAuMF0sWzAuMCwwLjAsMC4wXSxbMC4wLDAuMCwwLjBdXSwiY2xvY2tfbW9kZWwiOnsiZGV2aWNlX29yaWdpbiI6MjAwMC4wLCJtb2RlbF9pZCI6ImNsb2NrLW1hcDpzeW50aGV0aWM6dGFuay0yOjEiLCJvZmZzZXQiOjAuMCwicmVmZXJlbmNlX2ZyYW1lIjp7ImNsb2NrX2lkIjoiY2xvY2s6c3ludGhldGljOnByb2Nlc3MiLCJ0aW1lX3NjYWxlIjoicmVmZXJlbmNlLW1vbm90b25pYyIsInVuaXQiOiJzIn0sInJlZmVyZW5jZV9vcmlnaW4iOjAuMCwic2tldyI6MS4yNSwic291cmNlX2ZyYW1lIjp7ImNsb2NrX2lkIjoiY2xvY2s6c3ludGhldGljOnRhbmstMiIsInRpbWVfc2NhbGUiOiJkZXZpY2UtbW9ub3RvbmljIiwidW5pdCI6InMifSwic3luY2hyb25pemF0aW9uX2V2aWRlbmNlX2lkcyI6WyJzeW5jLWV2aWRlbmNlOnN5bnRoZXRpYzp0YW5rLTI6MSJdLCJ2YWxpZF9kZXZpY2VfaW50ZXJ2YWwiOlsyMDAwLjAsMjAxMC4wXX0sIm9ic2VydmF0aW9uIjp7ImFydGlmYWN0X2lkIjoiYXJ0aWZhY3Q6c3ludGhldGljOnJhdzp0YW5rLTI6MSIsImNsb2NrX2ZyYW1lIjp7ImNsb2NrX2lkIjoiY2xvY2s6c3ludGhldGljOnRhbmstMiIsInRpbWVfc2NhbGUiOiJkZXZpY2UtbW9ub3RvbmljIiwidW5pdCI6InMifSwiZGV2aWNlX3RpbWUiOjIwMDQuMCwiaW5kaWNhdGVkX3ZhbHVlIjo0NS4wLCJvYnNlcnZhdGlvbl9pZCI6Im9ic2VydmF0aW9uOnN5bnRoZXRpYzp0YW5rLTI6MSIsInF1YW50aXR5X2lkIjoibWFzcyIsInJhd192YWx1ZSI6NDUwMDAuMCwic2Vuc29yX2lkIjoic2Vuc29yOnN5bnRoZXRpYzp0YW5rLTIiLCJ1bml0Ijoia2cifX1dLCJjbGFpbV9zY29wZSI6InN5bnRoZXRpYyBjb21wdXRhdGlvbmFsIGludGVyb3BlcmFiaWxpdHkgb25seTsgbm8gcGh5c2ljYWwgY2FsaWJyYXRpb24sIHZhbGlkYXRpb24sIG9yIHVuaXF1ZSBjYXVzYWwgZmF1bHQgY2xhaW0iLCJjb25maWd1cmF0aW9uIjp7ImFsaWdubWVudCI6eyJtYXhpbXVtX25vbWluYWxfc2VwYXJhdGlvbl9zIjowLjAwMSwibWVhc3VyZW1lbnRfdGltZV9wb2xpY3kiOiJub21pbmFsX2FsaWdubWVudF93aXRoX3JldGFpbmVkX3RpbWVfdW5jZXJ0YWludHkifSwiY2JzciI6eyJjb25zdHJhaW50cyI6eyJjb2VmZmljaWVudF9wb2xpY3kiOiJkZWNsYXJlZF9leGFjdCIsImNvZWZmaWNpZW50cyI6W1sxLjAsMS4wXV0sImNvbnN0cmFpbnRfaWQiOiJjb25zdHJhaW50OnN5bnRoZXRpYzp0d28tcmVzZXJ2b2lyLXRvdGFsOjEwMGtnIiwicmhzIjpbMTAwLjBdLCJyb3dfdW5pdHMiOlsia2ciXX0sImNyb3NzY292X3BvbGljeSI6ImRlY2xhcmVkIiwiZnJhbWVfcmVmIjoicmVzZXJ2b2lyMi5tYXNzIiwibWF4X25vcm1hbGl6ZWRfcmVzaWR1YWwiOjAuMDEsInN0YXRlX2xhYmVscyI6WyJ0YW5rLTEubWFzcyIsInRhbmstMi5tYXNzIl0sInN0YXRlX3VuaXRzIjpbImtnIiwia2ciXX0sImZkaXIiOnsiY3Jvc3NfY292YXJpYW5jZV9wb2xpY3kiOiJkZWNsYXJlZCIsImRldGVjdGlvbl90aHJlc2hvbGQiOjkuMjEsImZhdWx0X3NpZ25hdHVyZXMiOnsic2Vuc29yOnRhbmstMTpiaWFzIjpbMS4wLDAuMF0sInNlbnNvcjp0YW5rLTI6YmlhcyI6WzAuMCwtMS4wXX0sIm1heF91bmV4cGxhaW5lZF9uaXMiOjQuMCwidmFyaWFibGVfb3JkZXIiOlsidGFuay0xLm1hc3MiLCJ0YW5rLTIubWFzcyJdfSwiZ3NpZSI6eyJkeW5hbWljcyI6eyJtYXRyaXgiOltbMS4wLDAuMF0sWzAuMCwxLjBdXSwibW9kZWxfaWQiOiJtb2RlbDp0d28tcmVzZXJ2b2lyLWhvbGQudjEiLCJwcm9jZXNzX2NvdmFyaWFuY2UiOltbMC4wLDAuMF0sWzAuMCwwLjBdXX0sIm9ic2VydmF0aW9uX21vZGVsIjp7Im1hdHJpeCI6W1sxLjAsMC4wXSxbMC4wLDEuMF1dLCJtZWFzdXJlbWVudF9mcmFtZV9pZCI6InJlc2Vydm9pcjIubWFzcyIsIm1lYXN1cmVtZW50X3VuaXRzIjpbImtnIiwia2ciXSwibW9kZWxfaWQiOiJtb2RlbDp0d28tcmVzZXJ2b2lyLWRpcmVjdC1vYnNlcnZhdGlvbi52MSJ9LCJwcmlvciI6eyJjb3ZhcmlhbmNlIjpbWzAuMjUsMC4wXSxbMC4wLDAuMjVdXSwiZnJhbWVfaWQiOiJyZXNlcnZvaXIyLm1hc3MiLCJtZWFuIjpbNTAuMCw1MC4wXSwic3RhdGVfaWQiOiJzdGF0ZTpzeW50aGV0aWM6dHdvLXJlc2Vydm9pcjpwcmlvciIsInRpbWUiOjAuMCwidW5pdHMiOlsia2ciLCJrZyJdfSwicHJpb3JfbWVhc3VyZW1lbnRfY3Jvc3Njb3ZfcG9saWN5IjoiZGVjbGFyZWRfemVybyJ9LCJvYnNlcnZhYmlsaXR5Ijp7ImNvbmRpdGlvbl9saW1pdCI6MTAwMDAwMDAwLjAsImhvcml6b24iOjIsIm1vZGVsX2lkIjoibW9kZWw6dHdvLXJlc2Vydm9pci1kaXJlY3Qtb2JzZXJ2YXRpb24udjEiLCJvYnNlcnZhdGlvbiI6W1sxLjAsMC4wXSxbMC4wLDEuMF1dLCJzdGF0ZV9uYW1lcyI6WyJ0YW5rLTEubWFzcyIsInRhbmstMi5tYXNzIl0sInN0YXRlX3NjYWxlcyI6WzEuMCwxLjBdLCJ0cmFuc2l0aW9uIjpbWzEuMCwwLjBdLFswLjAsMS4wXV19fSwiZXBvY2hfdXRjIjoiMjAyNi0wMS0wMVQwMDowMDowMFoiLCJleHBlcmltZW50X2lkIjoiZnNydDpzeW50aGV0aWM6Y2FsaWJyYXRlZC1vYnNlcnZhYmxlLXR3by1yZXNlcnZvaXI6MSIsInNjaGVtYSI6ImZzcnQuY2FsaWJyYXRlZC1vYnNlcnZhYmxlLXR3by1jaGFubmVsLnYxIn0="
+      }
+    ]
+  },
+  "configuration": {
+    "alignment": {
+      "maximum_nominal_separation_s": 0.001,
+      "measurement_time_policy": "nominal_alignment_with_retained_time_uncertainty"
+    },
+    "cbsr": {
+      "constraints": {
+        "coefficient_policy": "declared_exact",
+        "coefficients": [
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "constraint_id": "constraint:synthetic:two-reservoir-total:100kg",
+        "rhs": [
+          100.0
+        ],
+        "row_units": [
+          "kg"
+        ]
+      },
+      "crosscov_policy": "declared",
+      "frame_ref": "reservoir2.mass",
+      "max_normalized_residual": 0.01,
+      "state_labels": [
+        "tank-1.mass",
+        "tank-2.mass"
+      ],
+      "state_units": [
+        "kg",
+        "kg"
+      ]
+    },
+    "fdir": {
+      "cross_covariance_policy": "declared",
+      "detection_threshold": 9.21,
+      "fault_signatures": {
+        "sensor:tank-1:bias": [
+          1.0,
+          0.0
+        ],
+        "sensor:tank-2:bias": [
+          0.0,
+          -1.0
+        ]
+      },
+      "max_unexplained_nis": 4.0,
+      "variable_order": [
+        "tank-1.mass",
+        "tank-2.mass"
+      ]
+    },
+    "gsie": {
+      "dynamics": {
+        "matrix": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "model_id": "model:two-reservoir-hold.v1",
+        "process_covariance": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "observation_model": {
+        "matrix": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "measurement_frame_id": "reservoir2.mass",
+        "measurement_units": [
+          "kg",
+          "kg"
+        ],
+        "model_id": "model:two-reservoir-direct-observation.v1"
+      },
+      "prior": {
+        "covariance": [
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ]
+        ],
+        "frame_id": "reservoir2.mass",
+        "mean": [
+          50.0,
+          50.0
+        ],
+        "state_id": "state:synthetic:two-reservoir:prior",
+        "time": 0.0,
+        "units": [
+          "kg",
+          "kg"
+        ]
+      },
+      "prior_measurement_crosscov_policy": "declared_zero"
+    },
+    "observability": {
+      "condition_limit": 100000000.0,
+      "horizon": 2,
+      "model_id": "model:two-reservoir-direct-observation.v1",
+      "observation": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "state_names": [
+        "tank-1.mass",
+        "tank-2.mass"
+      ],
+      "state_scales": [
+        1.0,
+        1.0
+      ],
+      "transition": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "runtimes": {
+    "cbsr": {
+      "schema": "ciw.subprocess-runtime.v1",
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "repository_root": "/workspace/scratch/355d744aca6c/pins/cbsr",
+      "revision": "daf43fc870ba926289c3bc4908db784691c7addd",
+      "source_tree": "9cff1003014265906c6057e31593cc5217085e7a",
+      "module": "cbsr",
+      "source_root": "src",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      }
+    },
+    "fdir": {
+      "schema": "ciw.subprocess-runtime.v1",
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "repository_root": "/workspace/scratch/355d744aca6c/pins/fdir",
+      "revision": "29e4b306492b793487d47a96b97a56548217aa12",
+      "source_tree": "c7dc21c64377368341a2029ecd4f3e2a70d31646",
+      "module": "fdir.diagnostics",
+      "source_root": "src",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      }
+    },
+    "fsrt": {
+      "schema": "ciw.subprocess-runtime.v1",
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "repository_root": "/workspace/scratch/355d744aca6c/pins/fsrt",
+      "revision": "d7c181fb9967883e085b3728d38096f59e54efbd",
+      "source_tree": "91b9c2b68f6a539f17774bdccf2c71d8b42698a2",
+      "module": "set_lcm.bridge.calibrated_observable",
+      "source_root": "src",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      }
+    },
+    "gsie": {
+      "schema": "ciw.subprocess-runtime.v1",
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "repository_root": "/workspace/scratch/355d744aca6c/pins/gsie",
+      "revision": "5241eee6dab434533bdf0cf0e824bc43b4a79831",
+      "source_tree": "375c031c07592d5bcb1d224780f18ceb886df4a1",
+      "module": "geometric_state_inference.contracts",
+      "source_root": "src",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      }
+    },
+    "mcur": {
+      "schema": "ciw.subprocess-runtime.v1",
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "repository_root": "/workspace/scratch/355d744aca6c/pins/mcur",
+      "revision": "49405ecd623474ddf601989b0a8195be401544e0",
+      "source_tree": "3bbd80f364dea3adc35dd762a1fc2847faddab73",
+      "module": "mcur.core",
+      "source_root": "src",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      }
+    },
+    "oit": {
+      "schema": "ciw.subprocess-runtime.v1",
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "repository_root": "/workspace/scratch/355d744aca6c/pins/oit",
+      "revision": "db4c564bddbe1911f96585bd18f58659a0026fb7",
+      "source_tree": "3ba42834535b396a13395e5053c6fd5b4f1302c9",
+      "module": "oit.diagnostics",
+      "source_root": "src",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      }
+    },
+    "set": {
+      "schema": "ciw.subprocess-runtime.v1",
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "repository_root": "/workspace/scratch/355d744aca6c/pins/set",
+      "revision": "5e7bda36f521a5c1b0082b512f35e29803bffafc",
+      "source_tree": "710f8a91e369fc6be7f80b33d29d275629b25f72",
+      "module": "state_estimation_testbed.replay",
+      "source_root": ".",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      }
+    },
+    "tbrt": {
+      "schema": "ciw.subprocess-runtime.v1",
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "repository_root": "/workspace/scratch/355d744aca6c/pins/tbrt",
+      "revision": "40507060ca7a9126a9d641999b994a757eef3bfd",
+      "source_tree": "a797aaea6e7cb0aa6252333f3b14615bfed2840f",
+      "module": "tbrt.clock",
+      "source_root": "src",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "dependencies": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      }
+    }
+  },
+  "steps": [
+    {
+      "runtime_ref": "fsrt",
+      "operation_id": "fsrt.declare-calibrated-two-channel.v1",
+      "execution_id": "execution-2f444d2b5c5c4d30aa0e1c7b9f62548f",
+      "input_refs": [
+        "sha256:2ba218949f98a104a0cd4a6ab3b38c773e96f69259bacf3907e672db96dbfd4c"
+      ],
+      "request": {
+        "schema": "ciw.adapter-request.v1",
+        "operation_id": "fsrt.declare-calibrated-two-channel.v1",
+        "inputs": {
+          "experiment": {
+            "calibrated_covariance": {
+              "cross_covariance_policy": "declared",
+              "evidence_ids": [
+                "covariance:synthetic:shared-mass-reference:1"
+              ],
+              "matrix": [
+                [
+                  1.0,
+                  0.25
+                ],
+                [
+                  0.25,
+                  1.0
+                ]
+              ]
+            },
+            "channels": [
+              {
+                "calibration_joint_covariance": {
+                  "cross_covariance_policy": "declared_zero",
+                  "evidence_ids": [
+                    "independence:synthetic:tank-1:calibration:1"
+                  ],
+                  "values": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                "calibration_profile": {
+                  "artifact_id": "artifact:synthetic:calibration:tank-1:1",
+                  "coefficient_covariance": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "gain": 1.0,
+                  "input_range": [
+                    0.0,
+                    100.0
+                  ],
+                  "input_unit": "kg",
+                  "offset": 1.0,
+                  "output_unit": "kg",
+                  "profile_id": "calibration:synthetic:tank-1:1",
+                  "quantity_id": "mass",
+                  "reference_ids": [
+                    "reference:synthetic:mass-standard:1"
+                  ],
+                  "sensor_id": "sensor:synthetic:tank-1",
+                  "valid_from": "2025-12-01T00:00:00Z",
+                  "valid_until": "2026-12-01T00:00:00Z"
+                },
+                "channel_id": "tank-1.mass",
+                "clock_joint_covariance": [
+                  [
+                    0.0001,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "clock_model": {
+                  "device_origin": 1000.0,
+                  "model_id": "clock-map:synthetic:tank-1:1",
+                  "offset": 0.0,
+                  "reference_frame": {
+                    "clock_id": "clock:synthetic:process",
+                    "time_scale": "reference-monotonic",
+                    "unit": "s"
+                  },
+                  "reference_origin": 0.0,
+                  "skew": 1.0,
+                  "source_frame": {
+                    "clock_id": "clock:synthetic:tank-1",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "synchronization_evidence_ids": [
+                    "sync-evidence:synthetic:tank-1:1"
+                  ],
+                  "valid_device_interval": [
+                    1000.0,
+                    1010.0
+                  ]
+                },
+                "observation": {
+                  "artifact_id": "artifact:synthetic:raw:tank-1:1",
+                  "clock_frame": {
+                    "clock_id": "clock:synthetic:tank-1",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "device_time": 1005.0,
+                  "indicated_value": 51.0,
+                  "observation_id": "observation:synthetic:tank-1:1",
+                  "quantity_id": "mass",
+                  "raw_value": 51000.0,
+                  "sensor_id": "sensor:synthetic:tank-1",
+                  "unit": "kg"
+                }
+              },
+              {
+                "calibration_joint_covariance": {
+                  "cross_covariance_policy": "declared_zero",
+                  "evidence_ids": [
+                    "independence:synthetic:tank-2:calibration:1"
+                  ],
+                  "values": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                "calibration_profile": {
+                  "artifact_id": "artifact:synthetic:calibration:tank-2:1",
+                  "coefficient_covariance": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "gain": 1.0,
+                  "input_range": [
+                    0.0,
+                    100.0
+                  ],
+                  "input_unit": "kg",
+                  "offset": 1.0,
+                  "output_unit": "kg",
+                  "profile_id": "calibration:synthetic:tank-2:1",
+                  "quantity_id": "mass",
+                  "reference_ids": [
+                    "reference:synthetic:mass-standard:1"
+                  ],
+                  "sensor_id": "sensor:synthetic:tank-2",
+                  "valid_from": "2025-12-01T00:00:00Z",
+                  "valid_until": "2026-12-01T00:00:00Z"
+                },
+                "channel_id": "tank-2.mass",
+                "clock_joint_covariance": [
+                  [
+                    6.4e-05,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "clock_model": {
+                  "device_origin": 2000.0,
+                  "model_id": "clock-map:synthetic:tank-2:1",
+                  "offset": 0.0,
+                  "reference_frame": {
+                    "clock_id": "clock:synthetic:process",
+                    "time_scale": "reference-monotonic",
+                    "unit": "s"
+                  },
+                  "reference_origin": 0.0,
+                  "skew": 1.25,
+                  "source_frame": {
+                    "clock_id": "clock:synthetic:tank-2",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "synchronization_evidence_ids": [
+                    "sync-evidence:synthetic:tank-2:1"
+                  ],
+                  "valid_device_interval": [
+                    2000.0,
+                    2010.0
+                  ]
+                },
+                "observation": {
+                  "artifact_id": "artifact:synthetic:raw:tank-2:1",
+                  "clock_frame": {
+                    "clock_id": "clock:synthetic:tank-2",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "device_time": 2004.0,
+                  "indicated_value": 45.0,
+                  "observation_id": "observation:synthetic:tank-2:1",
+                  "quantity_id": "mass",
+                  "raw_value": 45000.0,
+                  "sensor_id": "sensor:synthetic:tank-2",
+                  "unit": "kg"
+                }
+              }
+            ],
+            "claim_scope": "synthetic computational interoperability only; no physical calibration, validation, or unique causal fault claim",
+            "configuration": {
+              "alignment": {
+                "maximum_nominal_separation_s": 0.001,
+                "measurement_time_policy": "nominal_alignment_with_retained_time_uncertainty"
+              },
+              "cbsr": {
+                "constraints": {
+                  "coefficient_policy": "declared_exact",
+                  "coefficients": [
+                    [
+                      1.0,
+                      1.0
+                    ]
+                  ],
+                  "constraint_id": "constraint:synthetic:two-reservoir-total:100kg",
+                  "rhs": [
+                    100.0
+                  ],
+                  "row_units": [
+                    "kg"
+                  ]
+                },
+                "crosscov_policy": "declared",
+                "frame_ref": "reservoir2.mass",
+                "max_normalized_residual": 0.01,
+                "state_labels": [
+                  "tank-1.mass",
+                  "tank-2.mass"
+                ],
+                "state_units": [
+                  "kg",
+                  "kg"
+                ]
+              },
+              "fdir": {
+                "cross_covariance_policy": "declared",
+                "detection_threshold": 9.21,
+                "fault_signatures": {
+                  "sensor:tank-1:bias": [
+                    1.0,
+                    0.0
+                  ],
+                  "sensor:tank-2:bias": [
+                    0.0,
+                    -1.0
+                  ]
+                },
+                "max_unexplained_nis": 4.0,
+                "variable_order": [
+                  "tank-1.mass",
+                  "tank-2.mass"
+                ]
+              },
+              "gsie": {
+                "dynamics": {
+                  "matrix": [
+                    [
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "model_id": "model:two-reservoir-hold.v1",
+                  "process_covariance": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                "observation_model": {
+                  "matrix": [
+                    [
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "measurement_frame_id": "reservoir2.mass",
+                  "measurement_units": [
+                    "kg",
+                    "kg"
+                  ],
+                  "model_id": "model:two-reservoir-direct-observation.v1"
+                },
+                "prior": {
+                  "covariance": [
+                    [
+                      0.25,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.25
+                    ]
+                  ],
+                  "frame_id": "reservoir2.mass",
+                  "mean": [
+                    50.0,
+                    50.0
+                  ],
+                  "state_id": "state:synthetic:two-reservoir:prior",
+                  "time": 0.0,
+                  "units": [
+                    "kg",
+                    "kg"
+                  ]
+                },
+                "prior_measurement_crosscov_policy": "declared_zero"
+              },
+              "observability": {
+                "condition_limit": 100000000.0,
+                "horizon": 2,
+                "model_id": "model:two-reservoir-direct-observation.v1",
+                "observation": [
+                  [
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "state_names": [
+                  "tank-1.mass",
+                  "tank-2.mass"
+                ],
+                "state_scales": [
+                  1.0,
+                  1.0
+                ],
+                "transition": [
+                  [
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "epoch_utc": "2026-01-01T00:00:00Z",
+            "experiment_id": "fsrt:synthetic:calibrated-observable-two-reservoir:1",
+            "schema": "fsrt.calibrated-observable-two-channel.v1"
+          },
+          "execution_id": "execution-2f444d2b5c5c4d30aa0e1c7b9f62548f"
+        }
+      },
+      "request_sha256": "sha256:dd74da0b94957bdc82930c6a1fa14edf2d163bdd20e8804f7eec83f63319af4c",
+      "result": {
+        "schema": "fsrt.calibrated-observable-declaration.v1",
+        "operation_id": "fsrt.declare-calibrated-two-channel.v1",
+        "execution_id": "execution-2f444d2b5c5c4d30aa0e1c7b9f62548f",
+        "experiment_id": "fsrt:synthetic:calibrated-observable-two-reservoir:1",
+        "experiment_digest": "sha256:b6b0fb6f87e73f8046e8b7df2a05322d1f1bd396ce450634b95087d31f74104c",
+        "channel_order": [
+          "tank-1.mass",
+          "tank-2.mass"
+        ],
+        "claim_scope": "synthetic computational interoperability only; no physical calibration, validation, or unique causal fault claim",
+        "authority": {
+          "evidence_admission": false,
+          "physical_truth": false,
+          "calibration_certification": false
+        },
+        "result_id": "sha256:e09aa9e9816a68e16882c646b8cb1c0482e3fb25819f764d8a8130c647208542"
+      },
+      "result_sha256": "sha256:df3375ea36ba10b802c184c55434860357891b151c3cd2ed2c304a21970228e5",
+      "result_id": "sha256:e09aa9e9816a68e16882c646b8cb1c0482e3fb25819f764d8a8130c647208542",
+      "numerical_result": {
+        "operation_id": "fsrt.declare-calibrated-two-channel.v1",
+        "data": {
+          "experiment_id": "fsrt:synthetic:calibrated-observable-two-reservoir:1",
+          "experiment_digest": "sha256:b6b0fb6f87e73f8046e8b7df2a05322d1f1bd396ce450634b95087d31f74104c",
+          "channel_order": [
+            "tank-1.mass",
+            "tank-2.mass"
+          ],
+          "claim_scope": "synthetic computational interoperability only; no physical calibration, validation, or unique causal fault claim",
+          "authority": {
+            "evidence_admission": false,
+            "physical_truth": false,
+            "calibration_certification": false
+          }
+        }
+      },
+      "numerical_result_id": "sha256:3da3987049e370a5d00596e08e88fb25fbc434fa4ff43d39da0e1ef9772581fb"
+    },
+    {
+      "runtime_ref": "tbrt",
+      "operation_id": "ciw.tbrt-two-channel.v1",
+      "execution_id": "execution-46fb7e01bcf24ecb924c5f4b353d014e",
+      "input_refs": [
+        "sha256:e09aa9e9816a68e16882c646b8cb1c0482e3fb25819f764d8a8130c647208542"
+      ],
+      "request": {
+        "schema": "ciw.adapter-request.v1",
+        "operation_id": "ciw.tbrt-two-channel.v1",
+        "inputs": {
+          "channels": [
+            {
+              "calibration_joint_covariance": {
+                "cross_covariance_policy": "declared_zero",
+                "evidence_ids": [
+                  "independence:synthetic:tank-1:calibration:1"
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ]
+              },
+              "calibration_profile": {
+                "artifact_id": "artifact:synthetic:calibration:tank-1:1",
+                "coefficient_covariance": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "gain": 1.0,
+                "input_range": [
+                  0.0,
+                  100.0
+                ],
+                "input_unit": "kg",
+                "offset": 1.0,
+                "output_unit": "kg",
+                "profile_id": "calibration:synthetic:tank-1:1",
+                "quantity_id": "mass",
+                "reference_ids": [
+                  "reference:synthetic:mass-standard:1"
+                ],
+                "sensor_id": "sensor:synthetic:tank-1",
+                "valid_from": "2025-12-01T00:00:00Z",
+                "valid_until": "2026-12-01T00:00:00Z"
+              },
+              "channel_id": "tank-1.mass",
+              "clock_joint_covariance": [
+                [
+                  0.0001,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "clock_model": {
+                "device_origin": 1000.0,
+                "model_id": "clock-map:synthetic:tank-1:1",
+                "offset": 0.0,
+                "reference_frame": {
+                  "clock_id": "clock:synthetic:process",
+                  "time_scale": "reference-monotonic",
+                  "unit": "s"
+                },
+                "reference_origin": 0.0,
+                "skew": 1.0,
+                "source_frame": {
+                  "clock_id": "clock:synthetic:tank-1",
+                  "time_scale": "device-monotonic",
+                  "unit": "s"
+                },
+                "synchronization_evidence_ids": [
+                  "sync-evidence:synthetic:tank-1:1"
+                ],
+                "valid_device_interval": [
+                  1000.0,
+                  1010.0
+                ]
+              },
+              "observation": {
+                "artifact_id": "artifact:synthetic:raw:tank-1:1",
+                "clock_frame": {
+                  "clock_id": "clock:synthetic:tank-1",
+                  "time_scale": "device-monotonic",
+                  "unit": "s"
+                },
+                "device_time": 1005.0,
+                "indicated_value": 51.0,
+                "observation_id": "observation:synthetic:tank-1:1",
+                "quantity_id": "mass",
+                "raw_value": 51000.0,
+                "sensor_id": "sensor:synthetic:tank-1",
+                "unit": "kg"
+              }
+            },
+            {
+              "calibration_joint_covariance": {
+                "cross_covariance_policy": "declared_zero",
+                "evidence_ids": [
+                  "independence:synthetic:tank-2:calibration:1"
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ]
+              },
+              "calibration_profile": {
+                "artifact_id": "artifact:synthetic:calibration:tank-2:1",
+                "coefficient_covariance": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "gain": 1.0,
+                "input_range": [
+                  0.0,
+                  100.0
+                ],
+                "input_unit": "kg",
+                "offset": 1.0,
+                "output_unit": "kg",
+                "profile_id": "calibration:synthetic:tank-2:1",
+                "quantity_id": "mass",
+                "reference_ids": [
+                  "reference:synthetic:mass-standard:1"
+                ],
+                "sensor_id": "sensor:synthetic:tank-2",
+                "valid_from": "2025-12-01T00:00:00Z",
+                "valid_until": "2026-12-01T00:00:00Z"
+              },
+              "channel_id": "tank-2.mass",
+              "clock_joint_covariance": [
+                [
+                  6.4e-05,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "clock_model": {
+                "device_origin": 2000.0,
+                "model_id": "clock-map:synthetic:tank-2:1",
+                "offset": 0.0,
+                "reference_frame": {
+                  "clock_id": "clock:synthetic:process",
+                  "time_scale": "reference-monotonic",
+                  "unit": "s"
+                },
+                "reference_origin": 0.0,
+                "skew": 1.25,
+                "source_frame": {
+                  "clock_id": "clock:synthetic:tank-2",
+                  "time_scale": "device-monotonic",
+                  "unit": "s"
+                },
+                "synchronization_evidence_ids": [
+                  "sync-evidence:synthetic:tank-2:1"
+                ],
+                "valid_device_interval": [
+                  2000.0,
+                  2010.0
+                ]
+              },
+              "observation": {
+                "artifact_id": "artifact:synthetic:raw:tank-2:1",
+                "clock_frame": {
+                  "clock_id": "clock:synthetic:tank-2",
+                  "time_scale": "device-monotonic",
+                  "unit": "s"
+                },
+                "device_time": 2004.0,
+                "indicated_value": 45.0,
+                "observation_id": "observation:synthetic:tank-2:1",
+                "quantity_id": "mass",
+                "raw_value": 45000.0,
+                "sensor_id": "sensor:synthetic:tank-2",
+                "unit": "kg"
+              }
+            }
+          ],
+          "alignment": {
+            "maximum_nominal_separation_s": 0.001,
+            "measurement_time_policy": "nominal_alignment_with_retained_time_uncertainty"
+          }
+        }
+      },
+      "request_sha256": "sha256:00bfd0bddddcf361cab5ee2462fbf42cacc3abe1be8358b7446073fad9015c41",
+      "result": {
+        "schema": "ciw.calibrated-operation-result.v1",
+        "operation_id": "ciw.tbrt-two-channel.v1",
+        "execution_ref": "execution-46fb7e01bcf24ecb924c5f4b353d014e",
+        "input_refs": [
+          "sha256:e09aa9e9816a68e16882c646b8cb1c0482e3fb25819f764d8a8130c647208542"
+        ],
+        "data": {
+          "channels": [
+            {
+              "channel_id": "tank-1.mass",
+              "event_time": 5.0,
+              "reconciliation": {
+                "observation": {
+                  "device_time": 1005.0,
+                  "frame": {
+                    "clock_id": "clock:synthetic:tank-1",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "evidence_id": "artifact:synthetic:raw:tank-1:1",
+                  "received_at": null,
+                  "known_at": null
+                },
+                "model": {
+                  "model_id": "clock-map:synthetic:tank-1:1",
+                  "source_frame": {
+                    "clock_id": "clock:synthetic:tank-1",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "reference_frame": {
+                    "clock_id": "clock:synthetic:process",
+                    "time_scale": "reference-monotonic",
+                    "unit": "s"
+                  },
+                  "device_origin": 1000.0,
+                  "reference_origin": 0.0,
+                  "skew": 1.0,
+                  "offset": 0.0,
+                  "valid_device_interval": [
+                    1000.0,
+                    1010.0
+                  ],
+                  "synchronization_evidence_ids": [
+                    "sync-evidence:synthetic:tank-1:1"
+                  ]
+                },
+                "event_time_delta": 5.0,
+                "variance": 0.0001,
+                "jacobian": [
+                  1.0,
+                  5.0,
+                  1.0
+                ],
+                "joint_covariance": [
+                  [
+                    0.0001,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "propagation": "first-order.v1",
+                "operation_id": "tbrt.affine-clock-reconcile.v1"
+              }
+            },
+            {
+              "channel_id": "tank-2.mass",
+              "event_time": 5.0,
+              "reconciliation": {
+                "observation": {
+                  "device_time": 2004.0,
+                  "frame": {
+                    "clock_id": "clock:synthetic:tank-2",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "evidence_id": "artifact:synthetic:raw:tank-2:1",
+                  "received_at": null,
+                  "known_at": null
+                },
+                "model": {
+                  "model_id": "clock-map:synthetic:tank-2:1",
+                  "source_frame": {
+                    "clock_id": "clock:synthetic:tank-2",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "reference_frame": {
+                    "clock_id": "clock:synthetic:process",
+                    "time_scale": "reference-monotonic",
+                    "unit": "s"
+                  },
+                  "device_origin": 2000.0,
+                  "reference_origin": 0.0,
+                  "skew": 1.25,
+                  "offset": 0.0,
+                  "valid_device_interval": [
+                    2000.0,
+                    2010.0
+                  ],
+                  "synchronization_evidence_ids": [
+                    "sync-evidence:synthetic:tank-2:1"
+                  ]
+                },
+                "event_time_delta": 5.0,
+                "variance": 9.999999999999999e-05,
+                "jacobian": [
+                  1.25,
+                  4.0,
+                  1.0
+                ],
+                "joint_covariance": [
+                  [
+                    6.4e-05,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "propagation": "first-order.v1",
+                "operation_id": "tbrt.affine-clock-reconcile.v1"
+              }
+            }
+          ],
+          "target_time": 5.0,
+          "nominal_separation_s": 0.0,
+          "time_uncertainty_policy": "nominal_alignment_with_retained_time_uncertainty"
+        },
+        "result_id": "sha256:2213aec490ec3a8ad1bbcee71a1ca4e9ab5e26c9c4d64158cc8d6faeef8754f9"
+      },
+      "result_sha256": "sha256:8a27de8c9bf8516fb147b1f1b2ffb59600699e63ca74a7415f24d11021669ec8",
+      "result_id": "sha256:2213aec490ec3a8ad1bbcee71a1ca4e9ab5e26c9c4d64158cc8d6faeef8754f9",
+      "numerical_result": {
+        "operation_id": "ciw.tbrt-two-channel.v1",
+        "data": {
+          "channels": [
+            {
+              "channel_id": "tank-1.mass",
+              "event_time": 5.0,
+              "reconciliation": {
+                "observation": {
+                  "device_time": 1005.0,
+                  "frame": {
+                    "clock_id": "clock:synthetic:tank-1",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "evidence_id": "artifact:synthetic:raw:tank-1:1",
+                  "received_at": null,
+                  "known_at": null
+                },
+                "model": {
+                  "model_id": "clock-map:synthetic:tank-1:1",
+                  "source_frame": {
+                    "clock_id": "clock:synthetic:tank-1",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "reference_frame": {
+                    "clock_id": "clock:synthetic:process",
+                    "time_scale": "reference-monotonic",
+                    "unit": "s"
+                  },
+                  "device_origin": 1000.0,
+                  "reference_origin": 0.0,
+                  "skew": 1.0,
+                  "offset": 0.0,
+                  "valid_device_interval": [
+                    1000.0,
+                    1010.0
+                  ],
+                  "synchronization_evidence_ids": [
+                    "sync-evidence:synthetic:tank-1:1"
+                  ]
+                },
+                "event_time_delta": 5.0,
+                "variance": 0.0001,
+                "jacobian": [
+                  1.0,
+                  5.0,
+                  1.0
+                ],
+                "joint_covariance": [
+                  [
+                    0.0001,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "propagation": "first-order.v1",
+                "operation_id": "tbrt.affine-clock-reconcile.v1"
+              }
+            },
+            {
+              "channel_id": "tank-2.mass",
+              "event_time": 5.0,
+              "reconciliation": {
+                "observation": {
+                  "device_time": 2004.0,
+                  "frame": {
+                    "clock_id": "clock:synthetic:tank-2",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "evidence_id": "artifact:synthetic:raw:tank-2:1",
+                  "received_at": null,
+                  "known_at": null
+                },
+                "model": {
+                  "model_id": "clock-map:synthetic:tank-2:1",
+                  "source_frame": {
+                    "clock_id": "clock:synthetic:tank-2",
+                    "time_scale": "device-monotonic",
+                    "unit": "s"
+                  },
+                  "reference_frame": {
+                    "clock_id": "clock:synthetic:process",
+                    "time_scale": "reference-monotonic",
+                    "unit": "s"
+                  },
+                  "device_origin": 2000.0,
+                  "reference_origin": 0.0,
+                  "skew": 1.25,
+                  "offset": 0.0,
+                  "valid_device_interval": [
+                    2000.0,
+                    2010.0
+                  ],
+                  "synchronization_evidence_ids": [
+                    "sync-evidence:synthetic:tank-2:1"
+                  ]
+                },
+                "event_time_delta": 5.0,
+                "variance": 9.999999999999999e-05,
+                "jacobian": [
+                  1.25,
+                  4.0,
+                  1.0
+                ],
+                "joint_covariance": [
+                  [
+                    6.4e-05,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "propagation": "first-order.v1",
+                "operation_id": "tbrt.affine-clock-reconcile.v1"
+              }
+            }
+          ],
+          "target_time": 5.0,
+          "nominal_separation_s": 0.0,
+          "time_uncertainty_policy": "nominal_alignment_with_retained_time_uncertainty"
+        }
+      },
+      "numerical_result_id": "sha256:5fe9f3537914712719179ca548652289153b93126766d8d6a7499133d20e0d3f"
+    },
+    {
+      "runtime_ref": "mcur",
+      "operation_id": "ciw.mcur-two-channel.v1",
+      "execution_id": "execution-2d3e69668db64a08880a684313e88b55",
+      "input_refs": [
+        "sha256:e09aa9e9816a68e16882c646b8cb1c0482e3fb25819f764d8a8130c647208542",
+        "sha256:2213aec490ec3a8ad1bbcee71a1ca4e9ab5e26c9c4d64158cc8d6faeef8754f9"
+      ],
+      "request": {
+        "schema": "ciw.adapter-request.v1",
+        "operation_id": "ciw.mcur-two-channel.v1",
+        "inputs": {
+          "channels": [
+            {
+              "calibration_joint_covariance": {
+                "cross_covariance_policy": "declared_zero",
+                "evidence_ids": [
+                  "independence:synthetic:tank-1:calibration:1"
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ]
+              },
+              "calibration_profile": {
+                "artifact_id": "artifact:synthetic:calibration:tank-1:1",
+                "coefficient_covariance": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "gain": 1.0,
+                "input_range": [
+                  0.0,
+                  100.0
+                ],
+                "input_unit": "kg",
+                "offset": 1.0,
+                "output_unit": "kg",
+                "profile_id": "calibration:synthetic:tank-1:1",
+                "quantity_id": "mass",
+                "reference_ids": [
+                  "reference:synthetic:mass-standard:1"
+                ],
+                "sensor_id": "sensor:synthetic:tank-1",
+                "valid_from": "2025-12-01T00:00:00Z",
+                "valid_until": "2026-12-01T00:00:00Z"
+              },
+              "channel_id": "tank-1.mass",
+              "clock_joint_covariance": [
+                [
+                  0.0001,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "clock_model": {
+                "device_origin": 1000.0,
+                "model_id": "clock-map:synthetic:tank-1:1",
+                "offset": 0.0,
+                "reference_frame": {
+                  "clock_id": "clock:synthetic:process",
+                  "time_scale": "reference-monotonic",
+                  "unit": "s"
+                },
+                "reference_origin": 0.0,
+                "skew": 1.0,
+                "source_frame": {
+                  "clock_id": "clock:synthetic:tank-1",
+                  "time_scale": "device-monotonic",
+                  "unit": "s"
+                },
+                "synchronization_evidence_ids": [
+                  "sync-evidence:synthetic:tank-1:1"
+                ],
+                "valid_device_interval": [
+                  1000.0,
+                  1010.0
+                ]
+              },
+              "observation": {
+                "artifact_id": "artifact:synthetic:raw:tank-1:1",
+                "clock_frame": {
+                  "clock_id": "clock:synthetic:tank-1",
+                  "time_scale": "device-monotonic",
+                  "unit": "s"
+                },
+                "device_time": 1005.0,
+                "indicated_value": 51.0,
+                "observation_id": "observation:synthetic:tank-1:1",
+                "quantity_id": "mass",
+                "raw_value": 51000.0,
+                "sensor_id": "sensor:synthetic:tank-1",
+                "unit": "kg"
+              }
+            },
+            {
+              "calibration_joint_covariance": {
+                "cross_covariance_policy": "declared_zero",
+                "evidence_ids": [
+                  "independence:synthetic:tank-2:calibration:1"
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ]
+              },
+              "calibration_profile": {
+                "artifact_id": "artifact:synthetic:calibration:tank-2:1",
+                "coefficient_covariance": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "gain": 1.0,
+                "input_range": [
+                  0.0,
+                  100.0
+                ],
+                "input_unit": "kg",
+                "offset": 1.0,
+                "output_unit": "kg",
+                "profile_id": "calibration:synthetic:tank-2:1",
+                "quantity_id": "mass",
+                "reference_ids": [
+                  "reference:synthetic:mass-standard:1"
+                ],
+                "sensor_id": "sensor:synthetic:tank-2",
+                "valid_from": "2025-12-01T00:00:00Z",
+                "valid_until": "2026-12-01T00:00:00Z"
+              },
+              "channel_id": "tank-2.mass",
+              "clock_joint_covariance": [
+                [
+                  6.4e-05,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "clock_model": {
+                "device_origin": 2000.0,
+                "model_id": "clock-map:synthetic:tank-2:1",
+                "offset": 0.0,
+                "reference_frame": {
+                  "clock_id": "clock:synthetic:process",
+                  "time_scale": "reference-monotonic",
+                  "unit": "s"
+                },
+                "reference_origin": 0.0,
+                "skew": 1.25,
+                "source_frame": {
+                  "clock_id": "clock:synthetic:tank-2",
+                  "time_scale": "device-monotonic",
+                  "unit": "s"
+                },
+                "synchronization_evidence_ids": [
+                  "sync-evidence:synthetic:tank-2:1"
+                ],
+                "valid_device_interval": [
+                  2000.0,
+                  2010.0
+                ]
+              },
+              "observation": {
+                "artifact_id": "artifact:synthetic:raw:tank-2:1",
+                "clock_frame": {
+                  "clock_id": "clock:synthetic:tank-2",
+                  "time_scale": "device-monotonic",
+                  "unit": "s"
+                },
+                "device_time": 2004.0,
+                "indicated_value": 45.0,
+                "observation_id": "observation:synthetic:tank-2:1",
+                "quantity_id": "mass",
+                "raw_value": 45000.0,
+                "sensor_id": "sensor:synthetic:tank-2",
+                "unit": "kg"
+              }
+            }
+          ],
+          "epoch_utc": "2026-01-01T00:00:00Z",
+          "alignment": {
+            "channels": [
+              {
+                "channel_id": "tank-1.mass",
+                "event_time": 5.0,
+                "reconciliation": {
+                  "observation": {
+                    "device_time": 1005.0,
+                    "frame": {
+                      "clock_id": "clock:synthetic:tank-1",
+                      "time_scale": "device-monotonic",
+                      "unit": "s"
+                    },
+                    "evidence_id": "artifact:synthetic:raw:tank-1:1",
+                    "received_at": null,
+                    "known_at": null
+                  },
+                  "model": {
+                    "model_id": "clock-map:synthetic:tank-1:1",
+                    "source_frame": {
+                      "clock_id": "clock:synthetic:tank-1",
+                      "time_scale": "device-monotonic",
+                      "unit": "s"
+                    },
+                    "reference_frame": {
+                      "clock_id": "clock:synthetic:process",
+                      "time_scale": "reference-monotonic",
+                      "unit": "s"
+                    },
+                    "device_origin": 1000.0,
+                    "reference_origin": 0.0,
+                    "skew": 1.0,
+                    "offset": 0.0,
+                    "valid_device_interval": [
+                      1000.0,
+                      1010.0
+                    ],
+                    "synchronization_evidence_ids": [
+                      "sync-evidence:synthetic:tank-1:1"
+                    ]
+                  },
+                  "event_time_delta": 5.0,
+                  "variance": 0.0001,
+                  "jacobian": [
+                    1.0,
+                    5.0,
+                    1.0
+                  ],
+                  "joint_covariance": [
+                    [
+                      0.0001,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "propagation": "first-order.v1",
+                  "operation_id": "tbrt.affine-clock-reconcile.v1"
+                }
+              },
+              {
+                "channel_id": "tank-2.mass",
+                "event_time": 5.0,
+                "reconciliation": {
+                  "observation": {
+                    "device_time": 2004.0,
+                    "frame": {
+                      "clock_id": "clock:synthetic:tank-2",
+                      "time_scale": "device-monotonic",
+                      "unit": "s"
+                    },
+                    "evidence_id": "artifact:synthetic:raw:tank-2:1",
+                    "received_at": null,
+                    "known_at": null
+                  },
+                  "model": {
+                    "model_id": "clock-map:synthetic:tank-2:1",
+                    "source_frame": {
+                      "clock_id": "clock:synthetic:tank-2",
+                      "time_scale": "device-monotonic",
+                      "unit": "s"
+                    },
+                    "reference_frame": {
+                      "clock_id": "clock:synthetic:process",
+                      "time_scale": "reference-monotonic",
+                      "unit": "s"
+                    },
+                    "device_origin": 2000.0,
+                    "reference_origin": 0.0,
+                    "skew": 1.25,
+                    "offset": 0.0,
+                    "valid_device_interval": [
+                      2000.0,
+                      2010.0
+                    ],
+                    "synchronization_evidence_ids": [
+                      "sync-evidence:synthetic:tank-2:1"
+                    ]
+                  },
+                  "event_time_delta": 5.0,
+                  "variance": 9.999999999999999e-05,
+                  "jacobian": [
+                    1.25,
+                    4.0,
+                    1.0
+                  ],
+                  "joint_covariance": [
+                    [
+                      6.4e-05,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "propagation": "first-order.v1",
+                  "operation_id": "tbrt.affine-clock-reconcile.v1"
+                }
+              }
+            ],
+            "target_time": 5.0,
+            "nominal_separation_s": 0.0,
+            "time_uncertainty_policy": "nominal_alignment_with_retained_time_uncertainty"
+          },
+          "calibrated_covariance": {
+            "cross_covariance_policy": "declared",
+            "evidence_ids": [
+              "covariance:synthetic:shared-mass-reference:1"
+            ],
+            "matrix": [
+              [
+                1.0,
+                0.25
+              ],
+              [
+                0.25,
+                1.0
+              ]
+            ]
+          }
+        }
+      },
+      "request_sha256": "sha256:cbbc590ce3281821fa1f4f35222e42652b20e74e67ab853843aae057be886265",
+      "result": {
+        "schema": "ciw.calibrated-operation-result.v1",
+        "operation_id": "ciw.mcur-two-channel.v1",
+        "execution_ref": "execution-2d3e69668db64a08880a684313e88b55",
+        "input_refs": [
+          "sha256:e09aa9e9816a68e16882c646b8cb1c0482e3fb25819f764d8a8130c647208542",
+          "sha256:2213aec490ec3a8ad1bbcee71a1ca4e9ab5e26c9c4d64158cc8d6faeef8754f9"
+        ],
+        "data": {
+          "channels": [
+            {
+              "channel_id": "tank-1.mass",
+              "calibration": {
+                "observation_id": "observation:synthetic:tank-1:1",
+                "source_artifact_id": "artifact:synthetic:raw:tank-1:1",
+                "profile_id": "calibration:synthetic:tank-1:1",
+                "calibration_artifact_id": "artifact:synthetic:calibration:tank-1:1",
+                "reference_ids": [
+                  "reference:synthetic:mass-standard:1"
+                ],
+                "acquired_at": "2026-01-01T00:00:05Z",
+                "raw_value": 51000.0,
+                "indicated_value": 51.0,
+                "corrected_value": 52.0,
+                "input_unit": "kg",
+                "output_unit": "kg",
+                "correction_from_indication": 1.0,
+                "additive_correction": 1.0,
+                "jacobian": [
+                  1.0,
+                  51.0,
+                  1.0
+                ],
+                "joint_covariance": {
+                  "values": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "order": [
+                    "x",
+                    "g",
+                    "b"
+                  ],
+                  "cross_covariance_policy": "declared_zero",
+                  "evidence_ids": [
+                    "independence:synthetic:tank-1:calibration:1"
+                  ]
+                },
+                "variance": 1.0,
+                "standard_uncertainty": 1.0,
+                "uncertainty_budget": [
+                  {
+                    "name": "x",
+                    "variance_contribution": 1.0
+                  },
+                  {
+                    "name": "g",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "b",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "x:g",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "x:b",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "g:b",
+                    "variance_contribution": 0.0
+                  }
+                ],
+                "serving_status": null,
+                "diagnostics": [
+                  "first-order propagation in the joint uncertain inputs [x,g,b]; g*x is jointly nonlinear",
+                  "reference identities are supplied evidence pointers; traceability is not certified",
+                  "applicability checked at acquisition event time; serving status is separate",
+                  "cross-covariance policy: declared_zero"
+                ],
+                "operation_id": "mcur.affine-first-order.v1"
+              }
+            },
+            {
+              "channel_id": "tank-2.mass",
+              "calibration": {
+                "observation_id": "observation:synthetic:tank-2:1",
+                "source_artifact_id": "artifact:synthetic:raw:tank-2:1",
+                "profile_id": "calibration:synthetic:tank-2:1",
+                "calibration_artifact_id": "artifact:synthetic:calibration:tank-2:1",
+                "reference_ids": [
+                  "reference:synthetic:mass-standard:1"
+                ],
+                "acquired_at": "2026-01-01T00:00:05Z",
+                "raw_value": 45000.0,
+                "indicated_value": 45.0,
+                "corrected_value": 46.0,
+                "input_unit": "kg",
+                "output_unit": "kg",
+                "correction_from_indication": 1.0,
+                "additive_correction": 1.0,
+                "jacobian": [
+                  1.0,
+                  45.0,
+                  1.0
+                ],
+                "joint_covariance": {
+                  "values": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "order": [
+                    "x",
+                    "g",
+                    "b"
+                  ],
+                  "cross_covariance_policy": "declared_zero",
+                  "evidence_ids": [
+                    "independence:synthetic:tank-2:calibration:1"
+                  ]
+                },
+                "variance": 1.0,
+                "standard_uncertainty": 1.0,
+                "uncertainty_budget": [
+                  {
+                    "name": "x",
+                    "variance_contribution": 1.0
+                  },
+                  {
+                    "name": "g",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "b",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "x:g",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "x:b",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "g:b",
+                    "variance_contribution": 0.0
+                  }
+                ],
+                "serving_status": null,
+                "diagnostics": [
+                  "first-order propagation in the joint uncertain inputs [x,g,b]; g*x is jointly nonlinear",
+                  "reference identities are supplied evidence pointers; traceability is not certified",
+                  "applicability checked at acquisition event time; serving status is separate",
+                  "cross-covariance policy: declared_zero"
+                ],
+                "operation_id": "mcur.affine-first-order.v1"
+              }
+            }
+          ],
+          "values": [
+            52.0,
+            46.0
+          ],
+          "units": [
+            "kg",
+            "kg"
+          ],
+          "covariance": {
+            "cross_covariance_policy": "declared",
+            "evidence_ids": [
+              "covariance:synthetic:shared-mass-reference:1"
+            ],
+            "matrix": [
+              [
+                1.0,
+                0.25
+              ],
+              [
+                0.25,
+                1.0
+              ]
+            ]
+          }
+        },
+        "result_id": "sha256:be012567cee015ab5401a2c4f1c2529de9da791a20acfe7d98f6853eae22769e"
+      },
+      "result_sha256": "sha256:3534c3823fccbf6e7d02dba7584d89652bb226360af581f6caa292c6c843cb00",
+      "result_id": "sha256:be012567cee015ab5401a2c4f1c2529de9da791a20acfe7d98f6853eae22769e",
+      "numerical_result": {
+        "operation_id": "ciw.mcur-two-channel.v1",
+        "data": {
+          "channels": [
+            {
+              "channel_id": "tank-1.mass",
+              "calibration": {
+                "observation_id": "observation:synthetic:tank-1:1",
+                "source_artifact_id": "artifact:synthetic:raw:tank-1:1",
+                "profile_id": "calibration:synthetic:tank-1:1",
+                "calibration_artifact_id": "artifact:synthetic:calibration:tank-1:1",
+                "reference_ids": [
+                  "reference:synthetic:mass-standard:1"
+                ],
+                "acquired_at": "2026-01-01T00:00:05Z",
+                "raw_value": 51000.0,
+                "indicated_value": 51.0,
+                "corrected_value": 52.0,
+                "input_unit": "kg",
+                "output_unit": "kg",
+                "correction_from_indication": 1.0,
+                "additive_correction": 1.0,
+                "jacobian": [
+                  1.0,
+                  51.0,
+                  1.0
+                ],
+                "joint_covariance": {
+                  "values": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "order": [
+                    "x",
+                    "g",
+                    "b"
+                  ],
+                  "cross_covariance_policy": "declared_zero",
+                  "evidence_ids": [
+                    "independence:synthetic:tank-1:calibration:1"
+                  ]
+                },
+                "variance": 1.0,
+                "standard_uncertainty": 1.0,
+                "uncertainty_budget": [
+                  {
+                    "name": "x",
+                    "variance_contribution": 1.0
+                  },
+                  {
+                    "name": "g",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "b",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "x:g",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "x:b",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "g:b",
+                    "variance_contribution": 0.0
+                  }
+                ],
+                "serving_status": null,
+                "diagnostics": [
+                  "first-order propagation in the joint uncertain inputs [x,g,b]; g*x is jointly nonlinear",
+                  "reference identities are supplied evidence pointers; traceability is not certified",
+                  "applicability checked at acquisition event time; serving status is separate",
+                  "cross-covariance policy: declared_zero"
+                ],
+                "operation_id": "mcur.affine-first-order.v1"
+              }
+            },
+            {
+              "channel_id": "tank-2.mass",
+              "calibration": {
+                "observation_id": "observation:synthetic:tank-2:1",
+                "source_artifact_id": "artifact:synthetic:raw:tank-2:1",
+                "profile_id": "calibration:synthetic:tank-2:1",
+                "calibration_artifact_id": "artifact:synthetic:calibration:tank-2:1",
+                "reference_ids": [
+                  "reference:synthetic:mass-standard:1"
+                ],
+                "acquired_at": "2026-01-01T00:00:05Z",
+                "raw_value": 45000.0,
+                "indicated_value": 45.0,
+                "corrected_value": 46.0,
+                "input_unit": "kg",
+                "output_unit": "kg",
+                "correction_from_indication": 1.0,
+                "additive_correction": 1.0,
+                "jacobian": [
+                  1.0,
+                  45.0,
+                  1.0
+                ],
+                "joint_covariance": {
+                  "values": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  "order": [
+                    "x",
+                    "g",
+                    "b"
+                  ],
+                  "cross_covariance_policy": "declared_zero",
+                  "evidence_ids": [
+                    "independence:synthetic:tank-2:calibration:1"
+                  ]
+                },
+                "variance": 1.0,
+                "standard_uncertainty": 1.0,
+                "uncertainty_budget": [
+                  {
+                    "name": "x",
+                    "variance_contribution": 1.0
+                  },
+                  {
+                    "name": "g",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "b",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "x:g",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "x:b",
+                    "variance_contribution": 0.0
+                  },
+                  {
+                    "name": "g:b",
+                    "variance_contribution": 0.0
+                  }
+                ],
+                "serving_status": null,
+                "diagnostics": [
+                  "first-order propagation in the joint uncertain inputs [x,g,b]; g*x is jointly nonlinear",
+                  "reference identities are supplied evidence pointers; traceability is not certified",
+                  "applicability checked at acquisition event time; serving status is separate",
+                  "cross-covariance policy: declared_zero"
+                ],
+                "operation_id": "mcur.affine-first-order.v1"
+              }
+            }
+          ],
+          "values": [
+            52.0,
+            46.0
+          ],
+          "units": [
+            "kg",
+            "kg"
+          ],
+          "covariance": {
+            "cross_covariance_policy": "declared",
+            "evidence_ids": [
+              "covariance:synthetic:shared-mass-reference:1"
+            ],
+            "matrix": [
+              [
+                1.0,
+                0.25
+              ],
+              [
+                0.25,
+                1.0
+              ]
+            ]
+          }
+        }
+      },
+      "numerical_result_id": "sha256:3e9befaa65733cd98dbdfdac177f4289beb7ef27b33c61e8503198f6786fa08e"
+    },
+    {
+      "runtime_ref": "oit",
+      "operation_id": "oit.finite-horizon-linear.v1",
+      "execution_id": "execution-09f7f41e38f64c9a8548b547a15c3abb",
+      "input_refs": [
+        "sha256:e09aa9e9816a68e16882c646b8cb1c0482e3fb25819f764d8a8130c647208542",
+        "sha256:be012567cee015ab5401a2c4f1c2529de9da791a20acfe7d98f6853eae22769e"
+      ],
+      "request": {
+        "schema": "ciw.adapter-request.v1",
+        "operation_id": "oit.finite-horizon-linear.v1",
+        "inputs": {
+          "declaration": {
+            "condition_limit": 100000000.0,
+            "horizon": 2,
+            "model_id": "model:two-reservoir-direct-observation.v1",
+            "observation": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "state_names": [
+              "tank-1.mass",
+              "tank-2.mass"
+            ],
+            "state_scales": [
+              1.0,
+              1.0
+            ],
+            "transition": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        }
+      },
+      "request_sha256": "sha256:daf90b2160ddb35dd45a33b593d8c97555a101caf9c65685ddc32de4fa53c666",
+      "result": {
+        "schema": "ciw.calibrated-operation-result.v1",
+        "operation_id": "oit.finite-horizon-linear.v1",
+        "execution_ref": "execution-09f7f41e38f64c9a8548b547a15c3abb",
+        "input_refs": [
+          "sha256:e09aa9e9816a68e16882c646b8cb1c0482e3fb25819f764d8a8130c647208542",
+          "sha256:be012567cee015ab5401a2c4f1c2529de9da791a20acfe7d98f6853eae22769e"
+        ],
+        "data": {
+          "state_names": [
+            "tank-1.mass",
+            "tank-2.mass"
+          ],
+          "state_scales": [
+            1.0,
+            1.0
+          ],
+          "coordinate_mode": "scaled coordinates: x = diag(state_scales) z",
+          "horizon": 2,
+          "observability_matrix": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "analyzed_matrix": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "diagnostics": {
+            "rank": 2,
+            "input_dimension": 2,
+            "full_column_rank": true,
+            "singular_values": [
+              1.4142135623730951,
+              1.4142135623730951
+            ],
+            "rank_rtol": 8.881784197001252e-16,
+            "rank_atol": 0.0,
+            "rank_threshold": 1.2560739669470201e-15,
+            "weak_rtol": 1e-06,
+            "condition_number": 1.0,
+            "retained_condition_number": 1.0,
+            "numerical_nullspace": [
+              [],
+              []
+            ],
+            "weak_directions": [
+              [],
+              []
+            ]
+          },
+          "status": "observable",
+          "condition_limit": 100000000.0,
+          "classification_reason": "full rank and conditioning satisfy the declared finite-horizon policy",
+          "model_id": "model:two-reservoir-direct-observation.v1",
+          "rank": 2,
+          "condition_number": 1.0,
+          "state_dimension": 2,
+          "observation_matrix": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "declaration": {
+            "condition_limit": 100000000.0,
+            "horizon": 2,
+            "model_id": "model:two-reservoir-direct-observation.v1",
+            "observation": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "state_names": [
+              "tank-1.mass",
+              "tank-2.mass"
+            ],
+            "state_scales": [
+              1.0,
+              1.0
+            ],
+            "transition": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        "result_id": "sha256:b6006975dd34cc66f657ba6df9fb8ffd0777365fe430c430df19a25f6fb2a6b9"
+      },
+      "result_sha256": "sha256:18c7a28d557de5e16ea7861eee53bb6e78b231778a737d99973f838ed9d53b59",
+      "result_id": "sha256:b6006975dd34cc66f657ba6df9fb8ffd0777365fe430c430df19a25f6fb2a6b9",
+      "numerical_result": {
+        "operation_id": "oit.finite-horizon-linear.v1",
+        "data": {
+          "state_names": [
+            "tank-1.mass",
+            "tank-2.mass"
+          ],
+          "state_scales": [
+            1.0,
+            1.0
+          ],
+          "coordinate_mode": "scaled coordinates: x = diag(state_scales) z",
+          "horizon": 2,
+          "observability_matrix": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "analyzed_matrix": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "diagnostics": {
+            "rank": 2,
+            "input_dimension": 2,
+            "full_column_rank": true,
+            "singular_values": [
+              1.4142135623730951,
+              1.4142135623730951
+            ],
+            "rank_rtol": 8.881784197001252e-16,
+            "rank_atol": 0.0,
+            "rank_threshold": 1.2560739669470201e-15,
+            "weak_rtol": 1e-06,
+            "condition_number": 1.0,
+            "retained_condition_number": 1.0,
+            "numerical_nullspace": [
+              [],
+              []
+            ],
+            "weak_directions": [
+              [],
+              []
+            ]
+          },
+          "status": "observable",
+          "condition_limit": 100000000.0,
+          "classification_reason": "full rank and conditioning satisfy the declared finite-horizon policy",
+          "model_id": "model:two-reservoir-direct-observation.v1",
+          "rank": 2,
+          "condition_number": 1.0,
+          "state_dimension": 2,
+          "observation_matrix": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "declaration": {
+            "condition_limit": 100000000.0,
+            "horizon": 2,
+            "model_id": "model:two-reservoir-direct-observation.v1",
+            "observation": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "state_names": [
+              "tank-1.mass",
+              "tank-2.mass"
+            ],
+            "state_scales": [
+              1.0,
+              1.0
+            ],
+            "transition": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        }
+      },
+      "numerical_result_id": "sha256:d6c2b4e0e7ce138995d67fa6c9ecc7e89b6a134bde75a0c6dafeb2a30855cfcf"
+    },
+    {
+      "runtime_ref": "gsie",
+      "operation_id": "ciw.gsie-observable-predict-update.v1",
+      "execution_id": "execution-011a730e78ba439eb3e20b62820ba570",
+      "input_refs": [
+        "sha256:2213aec490ec3a8ad1bbcee71a1ca4e9ab5e26c9c4d64158cc8d6faeef8754f9",
+        "sha256:be012567cee015ab5401a2c4f1c2529de9da791a20acfe7d98f6853eae22769e",
+        "sha256:b6006975dd34cc66f657ba6df9fb8ffd0777365fe430c430df19a25f6fb2a6b9"
+      ],
+      "request": {
+        "schema": "ciw.adapter-request.v1",
+        "operation_id": "ciw.gsie-observable-predict-update.v1",
+        "inputs": {
+          "declaration": {
+            "dynamics": {
+              "matrix": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "model_id": "model:two-reservoir-hold.v1",
+              "process_covariance": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "observation_model": {
+              "matrix": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "measurement_frame_id": "reservoir2.mass",
+              "measurement_units": [
+                "kg",
+                "kg"
+              ],
+              "model_id": "model:two-reservoir-direct-observation.v1"
+            },
+            "prior": {
+              "covariance": [
+                [
+                  0.25,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.25
+                ]
+              ],
+              "frame_id": "reservoir2.mass",
+              "mean": [
+                50.0,
+                50.0
+              ],
+              "state_id": "state:synthetic:two-reservoir:prior",
+              "time": 0.0,
+              "units": [
+                "kg",
+                "kg"
+              ]
+            },
+            "prior_measurement_crosscov_policy": "declared_zero"
+          },
+          "time": 5.0,
+          "values": [
+            52.0,
+            46.0
+          ],
+          "covariance": [
+            [
+              1.0,
+              0.25
+            ],
+            [
+              0.25,
+              1.0
+            ]
+          ],
+          "units": [
+            "kg",
+            "kg"
+          ],
+          "observation_id": "sha256:3e9befaa65733cd98dbdfdac177f4289beb7ef27b33c61e8503198f6786fa08e",
+          "evidence_refs": [
+            "sha256:5fe9f3537914712719179ca548652289153b93126766d8d6a7499133d20e0d3f",
+            "sha256:3e9befaa65733cd98dbdfdac177f4289beb7ef27b33c61e8503198f6786fa08e"
+          ],
+          "observability": {
+            "model_id": "model:two-reservoir-direct-observation.v1",
+            "status": "observable",
+            "rank": 2,
+            "state_dimension": 2,
+            "condition_number": 1.0,
+            "condition_limit": 100000000.0,
+            "observation_matrix": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "assessment_id": "sha256:d6c2b4e0e7ce138995d67fa6c9ecc7e89b6a134bde75a0c6dafeb2a30855cfcf",
+            "evidence_refs": [
+              "sha256:d6c2b4e0e7ce138995d67fa6c9ecc7e89b6a134bde75a0c6dafeb2a30855cfcf"
+            ],
+            "transition_matrix": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "dynamics_model_id": "model:two-reservoir-hold.v1"
+          }
+        }
+      },
+      "request_sha256": "sha256:bfd2ce7718f24cf04069928a76224e2c422772463476d299e66e830d2f3b38f9",
+      "result": {
+        "schema": "ciw.calibrated-operation-result.v1",
+        "operation_id": "ciw.gsie-observable-predict-update.v1",
+        "execution_ref": "execution-011a730e78ba439eb3e20b62820ba570",
+        "input_refs": [
+          "sha256:2213aec490ec3a8ad1bbcee71a1ca4e9ab5e26c9c4d64158cc8d6faeef8754f9",
+          "sha256:be012567cee015ab5401a2c4f1c2529de9da791a20acfe7d98f6853eae22769e",
+          "sha256:b6006975dd34cc66f657ba6df9fb8ffd0777365fe430c430df19a25f6fb2a6b9"
+        ],
+        "data": {
+          "time": 5.0,
+          "mean": [
+            50.583333333333336,
+            49.083333333333336
+          ],
+          "covariance": [
+            [
+              0.19791666666666669,
+              0.010416666666666664
+            ],
+            [
+              0.010416666666666664,
+              0.19791666666666669
+            ]
+          ],
+          "frame_id": "reservoir2.mass",
+          "units": [
+            "kg",
+            "kg"
+          ],
+          "innovation": [
+            2.0,
+            -4.0
+          ],
+          "innovation_covariance": [
+            [
+              1.25,
+              0.25
+            ],
+            [
+              0.25,
+              1.25
+            ]
+          ],
+          "residual": [
+            1.4166666666666643,
+            -3.0833333333333357
+          ],
+          "nis": 19.333333333333336,
+          "state_id": "sha256:3adf30f655a95c5e721e3279e1025ac07044d5cecf905893a4251632cd775cdf",
+          "observability_assessment_id": "sha256:d6c2b4e0e7ce138995d67fa6c9ecc7e89b6a134bde75a0c6dafeb2a30855cfcf",
+          "replay_snapshot": {
+            "model": {
+              "matrix": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "measurement_frame_id": "reservoir2.mass",
+              "measurement_geometry": "euclidean.v1",
+              "measurement_units": [
+                "kg",
+                "kg"
+              ],
+              "model_id": "model:two-reservoir-direct-observation.v1"
+            },
+            "noise_policy": "measurement_independent_of_prior",
+            "observability_gate": {
+              "assessment_id": "sha256:d6c2b4e0e7ce138995d67fa6c9ecc7e89b6a134bde75a0c6dafeb2a30855cfcf",
+              "condition_limit": 100000000.0,
+              "condition_number": 1.0,
+              "dynamics_model_id": "model:two-reservoir-hold.v1",
+              "evidence_refs": [
+                "sha256:d6c2b4e0e7ce138995d67fa6c9ecc7e89b6a134bde75a0c6dafeb2a30855cfcf"
+              ],
+              "model_id": "model:two-reservoir-direct-observation.v1",
+              "observation_matrix": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "operation_ref": "oit.finite-horizon-linear.v1",
+              "rank": 2,
+              "state_dimension": 2,
+              "status": "observable",
+              "transition_matrix": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "observation": {
+              "covariance": [
+                [
+                  1.0,
+                  0.25
+                ],
+                [
+                  0.25,
+                  1.0
+                ]
+              ],
+              "evidence_refs": [
+                "sha256:5fe9f3537914712719179ca548652289153b93126766d8d6a7499133d20e0d3f",
+                "sha256:3e9befaa65733cd98dbdfdac177f4289beb7ef27b33c61e8503198f6786fa08e"
+              ],
+              "frame_id": "reservoir2.mass",
+              "observation_id": "sha256:3e9befaa65733cd98dbdfdac177f4289beb7ef27b33c61e8503198f6786fa08e",
+              "time": 5.0,
+              "units": [
+                "kg",
+                "kg"
+              ],
+              "values": [
+                52.0,
+                46.0
+              ]
+            },
+            "operation_ref": "geometric-state-inference.update.v1",
+            "prior": {
+              "covariance": [
+                [
+                  0.25,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.25
+                ]
+              ],
+              "dynamics_model_id": "model:two-reservoir-hold.v1",
+              "frame_id": "reservoir2.mass",
+              "mean": [
+                50.0,
+                50.0
+              ],
+              "operation_ref": "geometric-state-inference.predict.v1",
+              "predecessor_state_id": "state:synthetic:two-reservoir:prior",
+              "replay": {
+                "dynamics": {
+                  "matrix": [
+                    [
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "model_id": "model:two-reservoir-hold.v1",
+                  "process_covariance": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                "operation_ref": "geometric-state-inference.predict.v1",
+                "prior": {
+                  "covariance": [
+                    [
+                      0.25,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.25
+                    ]
+                  ],
+                  "dynamics_model_id": null,
+                  "frame_id": "reservoir2.mass",
+                  "mean": [
+                    50.0,
+                    50.0
+                  ],
+                  "operation_ref": null,
+                  "predecessor_state_id": null,
+                  "replay": null,
+                  "state_id": "state:synthetic:two-reservoir:prior",
+                  "time": 0.0,
+                  "units": [
+                    "kg",
+                    "kg"
+                  ]
+                },
+                "schema": "geometric-state-inference.replay.v1",
+                "state_geometry": "euclidean.v1",
+                "time": 5.0
+              },
+              "state_id": "sha256:0b504217b339d7c9f6d33fbdc4a817f1018246122d29484e7bc3297c2211f243",
+              "time": 5.0,
+              "units": [
+                "kg",
+                "kg"
+              ]
+            },
+            "schema": "geometric-state-inference.replay.v1",
+            "state_geometry": "euclidean.v1"
+          },
+          "component_operations": [
+            "geometric-state-inference.predict.v1",
+            "geometric-state-inference.update.v1"
+          ]
+        },
+        "result_id": "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7"
+      },
+      "result_sha256": "sha256:8dffccf3e7f7dab5c207be6ba9bc4b08cfbdc1ec89e932c7c128e69712361d1e",
+      "result_id": "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7",
+      "numerical_result": {
+        "operation_id": "ciw.gsie-observable-predict-update.v1",
+        "data": {
+          "time": 5.0,
+          "mean": [
+            50.583333333333336,
+            49.083333333333336
+          ],
+          "covariance": [
+            [
+              0.19791666666666669,
+              0.010416666666666664
+            ],
+            [
+              0.010416666666666664,
+              0.19791666666666669
+            ]
+          ],
+          "frame_id": "reservoir2.mass",
+          "units": [
+            "kg",
+            "kg"
+          ],
+          "innovation": [
+            2.0,
+            -4.0
+          ],
+          "innovation_covariance": [
+            [
+              1.25,
+              0.25
+            ],
+            [
+              0.25,
+              1.25
+            ]
+          ],
+          "residual": [
+            1.4166666666666643,
+            -3.0833333333333357
+          ],
+          "nis": 19.333333333333336,
+          "state_id": "sha256:3adf30f655a95c5e721e3279e1025ac07044d5cecf905893a4251632cd775cdf",
+          "observability_assessment_id": "sha256:d6c2b4e0e7ce138995d67fa6c9ecc7e89b6a134bde75a0c6dafeb2a30855cfcf",
+          "replay_snapshot": {
+            "model": {
+              "matrix": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "measurement_frame_id": "reservoir2.mass",
+              "measurement_geometry": "euclidean.v1",
+              "measurement_units": [
+                "kg",
+                "kg"
+              ],
+              "model_id": "model:two-reservoir-direct-observation.v1"
+            },
+            "noise_policy": "measurement_independent_of_prior",
+            "observability_gate": {
+              "assessment_id": "sha256:d6c2b4e0e7ce138995d67fa6c9ecc7e89b6a134bde75a0c6dafeb2a30855cfcf",
+              "condition_limit": 100000000.0,
+              "condition_number": 1.0,
+              "dynamics_model_id": "model:two-reservoir-hold.v1",
+              "evidence_refs": [
+                "sha256:d6c2b4e0e7ce138995d67fa6c9ecc7e89b6a134bde75a0c6dafeb2a30855cfcf"
+              ],
+              "model_id": "model:two-reservoir-direct-observation.v1",
+              "observation_matrix": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "operation_ref": "oit.finite-horizon-linear.v1",
+              "rank": 2,
+              "state_dimension": 2,
+              "status": "observable",
+              "transition_matrix": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "observation": {
+              "covariance": [
+                [
+                  1.0,
+                  0.25
+                ],
+                [
+                  0.25,
+                  1.0
+                ]
+              ],
+              "evidence_refs": [
+                "sha256:5fe9f3537914712719179ca548652289153b93126766d8d6a7499133d20e0d3f",
+                "sha256:3e9befaa65733cd98dbdfdac177f4289beb7ef27b33c61e8503198f6786fa08e"
+              ],
+              "frame_id": "reservoir2.mass",
+              "observation_id": "sha256:3e9befaa65733cd98dbdfdac177f4289beb7ef27b33c61e8503198f6786fa08e",
+              "time": 5.0,
+              "units": [
+                "kg",
+                "kg"
+              ],
+              "values": [
+                52.0,
+                46.0
+              ]
+            },
+            "operation_ref": "geometric-state-inference.update.v1",
+            "prior": {
+              "covariance": [
+                [
+                  0.25,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.25
+                ]
+              ],
+              "dynamics_model_id": "model:two-reservoir-hold.v1",
+              "frame_id": "reservoir2.mass",
+              "mean": [
+                50.0,
+                50.0
+              ],
+              "operation_ref": "geometric-state-inference.predict.v1",
+              "predecessor_state_id": "state:synthetic:two-reservoir:prior",
+              "replay": {
+                "dynamics": {
+                  "matrix": [
+                    [
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "model_id": "model:two-reservoir-hold.v1",
+                  "process_covariance": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                "operation_ref": "geometric-state-inference.predict.v1",
+                "prior": {
+                  "covariance": [
+                    [
+                      0.25,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.25
+                    ]
+                  ],
+                  "dynamics_model_id": null,
+                  "frame_id": "reservoir2.mass",
+                  "mean": [
+                    50.0,
+                    50.0
+                  ],
+                  "operation_ref": null,
+                  "predecessor_state_id": null,
+                  "replay": null,
+                  "state_id": "state:synthetic:two-reservoir:prior",
+                  "time": 0.0,
+                  "units": [
+                    "kg",
+                    "kg"
+                  ]
+                },
+                "schema": "geometric-state-inference.replay.v1",
+                "state_geometry": "euclidean.v1",
+                "time": 5.0
+              },
+              "state_id": "sha256:0b504217b339d7c9f6d33fbdc4a817f1018246122d29484e7bc3297c2211f243",
+              "time": 5.0,
+              "units": [
+                "kg",
+                "kg"
+              ]
+            },
+            "schema": "geometric-state-inference.replay.v1",
+            "state_geometry": "euclidean.v1"
+          },
+          "component_operations": [
+            "geometric-state-inference.predict.v1",
+            "geometric-state-inference.update.v1"
+          ]
+        }
+      },
+      "numerical_result_id": "sha256:f00a0f5c51118de0ec72e23131bf74e1af30be9720562dd08432c59a37fc4da7"
+    },
+    {
+      "runtime_ref": "cbsr",
+      "operation_id": "cbsr.affine-exact.v1",
+      "execution_id": "execution-b16ab5f37f4c4375a323461a77aa77d2",
+      "input_refs": [
+        "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7"
+      ],
+      "request": {
+        "schema": "ciw.adapter-request.v1",
+        "operation_id": "cbsr.affine-exact.v1",
+        "inputs": {
+          "constraints": {
+            "coefficient_policy": "declared_exact",
+            "coefficients": [
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "constraint_id": "constraint:synthetic:two-reservoir-total:100kg",
+            "rhs": [
+              100.0
+            ],
+            "row_units": [
+              "kg"
+            ]
+          },
+          "crosscov_policy": "declared",
+          "frame_ref": "reservoir2.mass",
+          "max_normalized_residual": 0.01,
+          "state_labels": [
+            "tank-1.mass",
+            "tank-2.mass"
+          ],
+          "state_units": [
+            "kg",
+            "kg"
+          ],
+          "estimate": [
+            50.583333333333336,
+            49.083333333333336
+          ],
+          "covariance": [
+            [
+              0.19791666666666669,
+              0.010416666666666664
+            ],
+            [
+              0.010416666666666664,
+              0.19791666666666669
+            ]
+          ],
+          "state_id": "sha256:3adf30f655a95c5e721e3279e1025ac07044d5cecf905893a4251632cd775cdf",
+          "execution_id": "execution-b16ab5f37f4c4375a323461a77aa77d2",
+          "evidence_refs": [
+            "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7"
+          ],
+          "source_result_id": "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7",
+          "source_result_digest": "sha256:8dffccf3e7f7dab5c207be6ba9bc4b08cfbdc1ec89e932c7c128e69712361d1e"
+        }
+      },
+      "request_sha256": "sha256:ca235844cf4ab3c779d1827014d17e38e97e82eaa6f905f50efc95a9feb1b928",
+      "result": {
+        "schema": "ciw.calibrated-operation-result.v1",
+        "operation_id": "cbsr.affine-exact.v1",
+        "execution_ref": "execution-b16ab5f37f4c4375a323461a77aa77d2",
+        "input_refs": [
+          "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7"
+        ],
+        "data": {
+          "schema": "cbsr.affine-exact-result.v1",
+          "operation_id": "cbsr.affine-exact.v1",
+          "execution_id": "execution-b16ab5f37f4c4375a323461a77aa77d2",
+          "input_state_id": "sha256:3adf30f655a95c5e721e3279e1025ac07044d5cecf905893a4251632cd775cdf",
+          "output_state_id": null,
+          "constraint_id": "constraint:synthetic:two-reservoir-total:100kg",
+          "request_digest": "e608e7810cea51e7339806999ad9e3bd8cb25eb1cc1b4b603fe4299e48204d64",
+          "request": {
+            "constraints": {
+              "coefficient_policy": "declared_exact",
+              "coefficients": [
+                [
+                  1.0,
+                  1.0
+                ]
+              ],
+              "constraint_id": "constraint:synthetic:two-reservoir-total:100kg",
+              "rhs": [
+                100.0
+              ],
+              "row_units": [
+                "kg"
+              ]
+            },
+            "covariance": [
+              [
+                0.19791666666666669,
+                0.010416666666666664
+              ],
+              [
+                0.010416666666666664,
+                0.19791666666666669
+              ]
+            ],
+            "crosscov_policy": "declared",
+            "estimate": [
+              50.583333333333336,
+              49.083333333333336
+            ],
+            "evidence_refs": [
+              "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7"
+            ],
+            "execution_id": "execution-b16ab5f37f4c4375a323461a77aa77d2",
+            "frame_ref": "reservoir2.mass",
+            "max_normalized_residual": 0.01,
+            "source_result_digest": "sha256:8dffccf3e7f7dab5c207be6ba9bc4b08cfbdc1ec89e932c7c128e69712361d1e",
+            "source_result_id": "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7",
+            "state_id": "sha256:3adf30f655a95c5e721e3279e1025ac07044d5cecf905893a4251632cd775cdf",
+            "state_labels": [
+              "tank-1.mass",
+              "tank-2.mass"
+            ],
+            "state_units": [
+              "kg",
+              "kg"
+            ]
+          },
+          "evidence_refs": [
+            "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7"
+          ],
+          "numerical_result_id": "sha256:f0196c32605603cda54ca615735ffae332d3b8450e597ffde7a1fa001f710c32",
+          "source_binding_verification": "caller_assertion_only",
+          "status": "held",
+          "reason": "normalized_residual_exceeds_declared_threshold",
+          "candidate": {
+            "estimate": [
+              50.583333333333336,
+              49.083333333333336
+            ],
+            "covariance": [
+              [
+                0.19791666666666669,
+                0.010416666666666664
+              ],
+              [
+                0.010416666666666664,
+                0.19791666666666669
+              ]
+            ]
+          },
+          "reconciled": null,
+          "correction": null,
+          "residual_pre": [
+            -0.3333333333333286
+          ],
+          "residual_post": null,
+          "residual_covariance_pre": [
+            [
+              0.4166666666666667
+            ]
+          ],
+          "residual_covariance_post": null,
+          "normalized_residual": 0.26666666666665906,
+          "residual_rank": 1,
+          "condition_inf_independent_rows": 1.0,
+          "feasible": true,
+          "rational_constraint_residual_zero": false,
+          "output_constraint_residual_zero": false,
+          "arithmetic": "exact-rational-over-binary64;nearest-output;no-repair",
+          "claims": {
+            "physical_validity": false,
+            "fault_isolation": false,
+            "evidence_admission": false,
+            "stability": false
+          },
+          "result_id": "sha256:47e1d295deb3937ebc4bfbedf5fc95a1f65648a3c24287485fc8ac4ec45f0b2c"
+        },
+        "result_id": "sha256:fc131c12951f632b2461c33b6953b5403c6e0cbbffd6a773e568bba945d3ec1d"
+      },
+      "result_sha256": "sha256:e447530b8afbcbe80a7fcc3b8dd4b73c0ce9c158d12e31a5c673b778fd6a35b6",
+      "result_id": "sha256:fc131c12951f632b2461c33b6953b5403c6e0cbbffd6a773e568bba945d3ec1d",
+      "numerical_result": {
+        "operation_id": "cbsr.affine-exact.v1",
+        "data": {
+          "operation_id": "cbsr.affine-exact.v1",
+          "numerical_result_id": "sha256:f0196c32605603cda54ca615735ffae332d3b8450e597ffde7a1fa001f710c32",
+          "status": "held",
+          "reason": "normalized_residual_exceeds_declared_threshold",
+          "candidate": {
+            "estimate": [
+              50.583333333333336,
+              49.083333333333336
+            ],
+            "covariance": [
+              [
+                0.19791666666666669,
+                0.010416666666666664
+              ],
+              [
+                0.010416666666666664,
+                0.19791666666666669
+              ]
+            ]
+          },
+          "reconciled": null,
+          "correction": null,
+          "residual_pre": [
+            -0.3333333333333286
+          ],
+          "residual_post": null,
+          "residual_covariance_pre": [
+            [
+              0.4166666666666667
+            ]
+          ],
+          "residual_covariance_post": null,
+          "normalized_residual": 0.26666666666665906,
+          "residual_rank": 1,
+          "condition_inf_independent_rows": 1.0,
+          "feasible": true,
+          "rational_constraint_residual_zero": false,
+          "output_constraint_residual_zero": false,
+          "arithmetic": "exact-rational-over-binary64;nearest-output;no-repair",
+          "claims": {
+            "physical_validity": false,
+            "fault_isolation": false,
+            "evidence_admission": false,
+            "stability": false
+          }
+        }
+      },
+      "numerical_result_id": "sha256:1617f25df56fc93a7fb9a96f3b623251e5611b1ccb436b5c37d0822883552e8b"
+    },
+    {
+      "runtime_ref": "fdir",
+      "operation_id": "fdir.residual-isolability.v1",
+      "execution_id": "execution-e4a40a900e3f4738ac40196a503b31a4",
+      "input_refs": [
+        "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7",
+        "sha256:fc131c12951f632b2461c33b6953b5403c6e0cbbffd6a773e568bba945d3ec1d"
+      ],
+      "request": {
+        "schema": "ciw.adapter-request.v1",
+        "operation_id": "fdir.residual-isolability.v1",
+        "inputs": {
+          "cross_covariance_policy": "declared",
+          "detection_threshold": 9.21,
+          "fault_signatures": {
+            "sensor:tank-1:bias": [
+              1.0,
+              0.0
+            ],
+            "sensor:tank-2:bias": [
+              0.0,
+              -1.0
+            ]
+          },
+          "max_unexplained_nis": 4.0,
+          "variable_order": [
+            "tank-1.mass",
+            "tank-2.mass"
+          ],
+          "residual": [
+            2.0,
+            -4.0
+          ],
+          "residual_covariance": [
+            [
+              1.25,
+              0.25
+            ],
+            [
+              0.25,
+              1.25
+            ]
+          ],
+          "source_ids": [
+            "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7",
+            "sha256:fc131c12951f632b2461c33b6953b5403c6e0cbbffd6a773e568bba945d3ec1d"
+          ],
+          "cbsr_status": "held"
+        }
+      },
+      "request_sha256": "sha256:d494240cf97b99eda57f1f91695c1eb49fae4a63d644a665e8274ed362ec9c1e",
+      "result": {
+        "schema": "ciw.calibrated-operation-result.v1",
+        "operation_id": "fdir.residual-isolability.v1",
+        "execution_ref": "execution-e4a40a900e3f4738ac40196a503b31a4",
+        "input_refs": [
+          "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7",
+          "sha256:fc131c12951f632b2461c33b6953b5403c6e0cbbffd6a773e568bba945d3ec1d"
+        ],
+        "data": {
+          "detection": {
+            "raw_residual": [
+              2.0,
+              -4.0
+            ],
+            "innovation_covariance": [
+              [
+                1.25,
+                0.25
+              ],
+              [
+                0.25,
+                1.25
+              ]
+            ],
+            "variable_order": [
+              "tank-1.mass",
+              "tank-2.mass"
+            ],
+            "source_ids": [
+              "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7",
+              "sha256:fc131c12951f632b2461c33b6953b5403c6e0cbbffd6a773e568bba945d3ec1d"
+            ],
+            "marginal_normalized_residual": [
+              1.7888543819998317,
+              -3.5777087639996634
+            ],
+            "whitened_residual": [
+              1.7888543819998317,
+              -4.016632088371219
+            ],
+            "nis": 19.333333333333343,
+            "threshold": 9.21,
+            "status": "statistical_anomaly"
+          },
+          "isolability": {
+            "detection_status": "statistical_anomaly",
+            "status": "isolated",
+            "cross_covariance_policy": "declared",
+            "max_unexplained_nis": 4.0,
+            "candidates": [
+              "sensor:tank-2:bias"
+            ],
+            "isolated_fault": "sensor:tank-2:bias",
+            "fits": [
+              {
+                "fault_id": "sensor:tank-1:bias",
+                "fitted_amplitude": 2.8000000000000003,
+                "unexplained_nis": 12.800000000000008,
+                "compatible": false
+              },
+              {
+                "fault_id": "sensor:tank-2:bias",
+                "fitted_amplitude": 4.400000000000001,
+                "unexplained_nis": 3.1999999999999997,
+                "compatible": true
+              }
+            ],
+            "source_ids": [
+              "sha256:f12c46440584053ccfefb3c9899ea3363a13b0abae650bcbfe27b00d920b59f7",
+              "sha256:fc131c12951f632b2461c33b6953b5403c6e0cbbffd6a773e568bba945d3ec1d"
+            ],
+            "reason": "exactly one declared signature satisfies the residual misfit threshold"
+          },
+          "cbsr_status": "held",
+          "residual_basis": "retained_gsie_prior_innovation"
+        },
+        "result_id": "sha256:e8b7ff524558f606c38980aeaa9f3ff0b23296869674af98ba34ff8d30257579"
+      },
+      "result_sha256": "sha256:fcc441574197ae032b20f57d885747d7e4451cbc63b6edb0bb79035405d1bb9e",
+      "result_id": "sha256:e8b7ff524558f606c38980aeaa9f3ff0b23296869674af98ba34ff8d30257579",
+      "numerical_result": {
+        "operation_id": "fdir.residual-isolability.v1",
+        "data": {
+          "detection": {
+            "raw_residual": [
+              2.0,
+              -4.0
+            ],
+            "innovation_covariance": [
+              [
+                1.25,
+                0.25
+              ],
+              [
+                0.25,
+                1.25
+              ]
+            ],
+            "variable_order": [
+              "tank-1.mass",
+              "tank-2.mass"
+            ],
+            "marginal_normalized_residual": [
+              1.7888543819998317,
+              -3.5777087639996634
+            ],
+            "whitened_residual": [
+              1.7888543819998317,
+              -4.016632088371219
+            ],
+            "nis": 19.333333333333343,
+            "threshold": 9.21,
+            "status": "statistical_anomaly"
+          },
+          "isolability": {
+            "detection_status": "statistical_anomaly",
+            "status": "isolated",
+            "cross_covariance_policy": "declared",
+            "max_unexplained_nis": 4.0,
+            "candidates": [
+              "sensor:tank-2:bias"
+            ],
+            "isolated_fault": "sensor:tank-2:bias",
+            "fits": [
+              {
+                "fault_id": "sensor:tank-1:bias",
+                "fitted_amplitude": 2.8000000000000003,
+                "unexplained_nis": 12.800000000000008,
+                "compatible": false
+              },
+              {
+                "fault_id": "sensor:tank-2:bias",
+                "fitted_amplitude": 4.400000000000001,
+                "unexplained_nis": 3.1999999999999997,
+                "compatible": true
+              }
+            ],
+            "reason": "exactly one declared signature satisfies the residual misfit threshold"
+          },
+          "cbsr_status": "held",
+          "residual_basis": "retained_gsie_prior_innovation"
+        }
+      },
+      "numerical_result_id": "sha256:ead3f60e1135355341e7718eec20c40899cd0f71e5ba1735b750e2f1099fdd02"
+    }
+  ],
+  "bundle_digest": "sha256:e62d4ab835c9a093647f3a050fd78b4deb8cc2727933ac94812bbcaec4f89df0",
+  "verification": {
+    "schema": "notation.instrument.verification-artifact.v1",
+    "subject_ref": "sha256:e62d4ab835c9a093647f3a050fd78b4deb8cc2727933ac94812bbcaec4f89df0",
+    "verifier_ref": "set:replay-binding.v1",
+    "created_at": "2026-09-21T16:53:15.391986Z",
+    "checks": [
+      {
+        "name": "retained-content-and-exchange-binding",
+        "outcome": "passed",
+        "basis": "Exact evidence bytes, declared source, request/result digests, operation/runtime pins and ordered input graph."
+      },
+      {
+        "name": "numerical-replay",
+        "outcome": "passed",
+        "basis": "Exact canonical numerical-output comparison against caller-controlled fresh replay; SET does not execute producers."
+      }
+    ],
+    "outcome": "passed",
+    "independent": false,
+    "limitations": [
+      "Computational binding/replay only; no physical truth, calibration, model adequacy, unique fault isolation, or admission authority.",
+      "Runtime declarations must be checked against independently configured trusted source/interpreter pins by the replay executor.",
+      "A replay receipt is not a signature or independent attestation; do not trust a receipt supplied by the subject."
+    ],
+    "binding": {
+      "bundle_digest": "sha256:e62d4ab835c9a093647f3a050fd78b4deb8cc2727933ac94812bbcaec4f89df0",
+      "evidence_digests": {
+        "sha256:2ba218949f98a104a0cd4a6ab3b38c773e96f69259bacf3907e672db96dbfd4c": "sha256:2ba218949f98a104a0cd4a6ab3b38c773e96f69259bacf3907e672db96dbfd4c"
+      },
+      "operation_pins": [
+        {
+          "operation_id": "fsrt.declare-calibrated-two-channel.v1",
+          "runtime_ref": "fsrt",
+          "runtime_digest": "sha256:5d1c2e4b126d35c7aafdfc816709f33df7a1dc8c353308c1471fe854b7ab9de6",
+          "request_digest": "sha256:dd74da0b94957bdc82930c6a1fa14edf2d163bdd20e8804f7eec83f63319af4c"
+        },
+        {
+          "operation_id": "ciw.tbrt-two-channel.v1",
+          "runtime_ref": "tbrt",
+          "runtime_digest": "sha256:67450aec766f4cbcdfee5d4f8ca579298470e45f055a50fdeaea2c1bb3f0e0e6",
+          "request_digest": "sha256:00bfd0bddddcf361cab5ee2462fbf42cacc3abe1be8358b7446073fad9015c41"
+        },
+        {
+          "operation_id": "ciw.mcur-two-channel.v1",
+          "runtime_ref": "mcur",
+          "runtime_digest": "sha256:784b56832e06538bba0b6be8b022d555835850f955b483180b56ed69a9997a83",
+          "request_digest": "sha256:cbbc590ce3281821fa1f4f35222e42652b20e74e67ab853843aae057be886265"
+        },
+        {
+          "operation_id": "oit.finite-horizon-linear.v1",
+          "runtime_ref": "oit",
+          "runtime_digest": "sha256:f2259dc6981b73434e2b7d190d093d1fdfc29bef6c0f08ccb2eacb2ad536572c",
+          "request_digest": "sha256:daf90b2160ddb35dd45a33b593d8c97555a101caf9c65685ddc32de4fa53c666"
+        },
+        {
+          "operation_id": "ciw.gsie-observable-predict-update.v1",
+          "runtime_ref": "gsie",
+          "runtime_digest": "sha256:9a9492e763709b6863f2e9741538ba776fc34cb92ebaef72cc9945a4992132f1",
+          "request_digest": "sha256:bfd2ce7718f24cf04069928a76224e2c422772463476d299e66e830d2f3b38f9"
+        },
+        {
+          "operation_id": "cbsr.affine-exact.v1",
+          "runtime_ref": "cbsr",
+          "runtime_digest": "sha256:bda2d1182e0d1aab89ccd0e4e5f21f8a6d7380ee219a5a950a30316f73c4176d",
+          "request_digest": "sha256:ca235844cf4ab3c779d1827014d17e38e97e82eaa6f905f50efc95a9feb1b928"
+        },
+        {
+          "operation_id": "fdir.residual-isolability.v1",
+          "runtime_ref": "fdir",
+          "runtime_digest": "sha256:93844a82b70c015a9112076e8e14314abe0264490221bd6dab49422c7351a7c5",
+          "request_digest": "sha256:d494240cf97b99eda57f1f91695c1eb49fae4a63d644a665e8274ed362ec9c1e"
+        }
+      ],
+      "numerical_result_ids": {
+        "execution-2f444d2b5c5c4d30aa0e1c7b9f62548f": "sha256:3da3987049e370a5d00596e08e88fb25fbc434fa4ff43d39da0e1ef9772581fb",
+        "execution-46fb7e01bcf24ecb924c5f4b353d014e": "sha256:5fe9f3537914712719179ca548652289153b93126766d8d6a7499133d20e0d3f",
+        "execution-2d3e69668db64a08880a684313e88b55": "sha256:3e9befaa65733cd98dbdfdac177f4289beb7ef27b33c61e8503198f6786fa08e",
+        "execution-09f7f41e38f64c9a8548b547a15c3abb": "sha256:d6c2b4e0e7ce138995d67fa6c9ecc7e89b6a134bde75a0c6dafeb2a30855cfcf",
+        "execution-011a730e78ba439eb3e20b62820ba570": "sha256:f00a0f5c51118de0ec72e23131bf74e1af30be9720562dd08432c59a37fc4da7",
+        "execution-b16ab5f37f4c4375a323461a77aa77d2": "sha256:1617f25df56fc93a7fb9a96f3b623251e5611b1ccb436b5c37d0822883552e8b",
+        "execution-e4a40a900e3f4738ac40196a503b31a4": "sha256:ead3f60e1135355341e7718eec20c40899cd0f71e5ba1735b750e2f1099fdd02"
+      },
+      "configuration_digest": "sha256:b863dc81fb9bf60eca4f5555ddf668257a3bcab7696ebaf830dba0991714bb4a",
+      "execution_ids": [
+        "execution-011a730e78ba439eb3e20b62820ba570",
+        "execution-09f7f41e38f64c9a8548b547a15c3abb",
+        "execution-2d3e69668db64a08880a684313e88b55",
+        "execution-2f444d2b5c5c4d30aa0e1c7b9f62548f",
+        "execution-46fb7e01bcf24ecb924c5f4b353d014e",
+        "execution-b16ab5f37f4c4375a323461a77aa77d2",
+        "execution-e4a40a900e3f4738ac40196a503b31a4"
+      ]
+    },
+    "verification_id": "sha256:1eea6065ce7f109e27406dcf4ffc35a32b521f84068c229b03622e051b1dd905"
+  }
+}

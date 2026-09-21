@@ -24,3 +24,9 @@ package capabilities, not current test results or conformance of a subject.
 The replay-receipt schema requires a `reconciliation` status/identity relation
 only for `icrh.telemetry-reconciled.v1`; the base profile keeps its existing
 receipt shape.
+
+`icrh.calibrated-replay-receipt.v1` separately reports fresh execution/result
+occurrences and stable content-bound GSIE state identity. The calibrated process
+uses numerical calibration and observability identities in its state snapshot;
+replay therefore preserves the state content identity while minting fresh
+operation occurrence identities.

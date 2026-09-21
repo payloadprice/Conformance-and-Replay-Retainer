@@ -1,0 +1,22 @@
+name: Pinned calibrated observable conformance and replay
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  calibrated-observable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e '.[dev]'
+      - name: Execute reviewed process sources and compare retained evidence
+        run: python scripts/check_pinned_calibrated_observable.py

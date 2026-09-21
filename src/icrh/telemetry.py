@@ -1072,7 +1072,8 @@ def _validate_steps(session: dict[str, Any], profile: dict[str, Any], evidence_r
     return steps
 
 
-def _validate_set_verification(session: dict[str, Any], steps: list[dict[str, Any]], evidence_ref: str) -> None:
+def _validate_set_verification(session: dict[str, Any], steps: list[dict[str, Any]], evidence_ref: str,
+                               *, expected_checks: list[dict[str, str]] | None = None) -> None:
     verification = session.get("verification")
     if verification is None:
         raise ContractRefusal("telemetry profile requires a retained SET verification artifact")
@@ -1097,7 +1098,7 @@ def _validate_set_verification(session: dict[str, Any], steps: list[dict[str, An
         raise ContractRefusal("telemetry profile requires a passed SET verification artifact")
     if verification["verifier_ref"] != "set:replay-binding.v1":
         raise ContractRefusal("telemetry profile requires SET's replay-binding verifier")
-    if verification["checks"] != SET_REPLAY_BINDING_CHECKS:
+    if verification["checks"] != (SET_REPLAY_BINDING_CHECKS if expected_checks is None else expected_checks):
         raise ContractRefusal("SET verification checks differ from the fixed replay verifier")
     if verification["limitations"] != SET_REPLAY_BINDING_LIMITATIONS:
         raise ContractRefusal("SET verification limitations differ from the fixed replay verifier")
