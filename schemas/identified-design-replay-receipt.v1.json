@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/giasonpooni/Instrument-Conformance-and-Replay-Harness/schemas/identified-design-replay-receipt.v1.json",
+  "title": "ICRH Identified Design Replay Receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "profile_id",
+    "profile_digest",
+    "source_subject_ref",
+    "replayed_subject_ref",
+    "source_manifest_id",
+    "replayed_manifest_id",
+    "fresh_session_identity",
+    "fresh_execution_ids",
+    "fresh_result_ids",
+    "numerical_match",
+    "outcome",
+    "mismatches",
+    "claim_scope",
+    "admission",
+    "replay_id",
+    "fresh_verification_identity",
+    "fresh_upstream_replay"
+  ],
+  "properties": {
+    "schema": {
+      "const": "icrh.identified-design-replay-receipt.v1"
+    },
+    "profile_id": {
+      "const": "icrh.identified-budgeted-observation.v1"
+    },
+    "profile_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "source_subject_ref": {
+      "$ref": "#/$defs/digest"
+    },
+    "replayed_subject_ref": {
+      "$ref": "#/$defs/digest"
+    },
+    "source_manifest_id": {
+      "$ref": "#/$defs/digest"
+    },
+    "replayed_manifest_id": {
+      "$ref": "#/$defs/digest"
+    },
+    "fresh_session_identity": {
+      "type": "boolean"
+    },
+    "fresh_execution_ids": {
+      "type": "boolean"
+    },
+    "fresh_result_ids": {
+      "type": "boolean"
+    },
+    "numerical_match": {
+      "type": "boolean"
+    },
+    "outcome": {
+      "enum": [
+        "REPLAY_PASSED",
+        "REPLAY_FAILED"
+      ]
+    },
+    "mismatches": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "claim_scope": {
+      "const": "computational-conformance-and-replay-binding-only"
+    },
+    "admission": {
+      "const": "not_performed"
+    },
+    "replay_id": {
+      "$ref": "#/$defs/digest"
+    },
+    "fresh_verification_identity": {
+      "type": "boolean"
+    },
+    "fresh_upstream_replay": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

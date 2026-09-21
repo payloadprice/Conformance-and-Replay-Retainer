@@ -7,6 +7,7 @@ import re
 from typing import Any
 
 from . import calibrated_profile as calibrated
+from . import identified_profile as identified
 
 from .canonical import (
     ContractRefusal,
@@ -157,7 +158,7 @@ def validate_profile(profile: Any) -> dict[str, Any]:
     if profile["schema"] != PROFILE_SCHEMA:
         raise ContractRefusal("unsupported instrument profile schema")
     if (not isinstance(profile["profile_id"], str)
-            or profile["profile_id"] not in {V1_PROFILE_ID, RECONCILED_PROFILE_ID, calibrated.PROFILE_ID}
+            or profile["profile_id"] not in {V1_PROFILE_ID, RECONCILED_PROFILE_ID, calibrated.PROFILE_ID, identified.PROFILE_ID}
             or profile["profile_revision"] != V1_PROFILE_REVISION):
         raise ContractRefusal("unsupported fixed telemetry profile identity or revision")
     reconciled = is_reconciled_profile(profile)
@@ -169,22 +170,24 @@ def validate_profile(profile: Any) -> dict[str, Any]:
     expected_refusals = RECONCILED_REFUSAL_CASES if reconciled else V1_REFUSAL_CASES
     expected_limits = RECONCILED_LIMITS if reconciled else V1_LIMITS
     is_calibrated = profile["profile_id"] == calibrated.PROFILE_ID
-    if is_calibrated:
-        expected_roles = calibrated.RUNTIME_ROLES
-        expected_requirements = calibrated.RUNTIME_REQUIREMENTS
-        expected_steps = calibrated.STEPS
-        expected_schemas = calibrated.EXCHANGE_SCHEMAS
-        expected_checks = calibrated.REQUIRED_CHECKS
-        expected_refusals = calibrated.REFUSAL_CASES
-        expected_limits = calibrated.LIMITS
-    if profile["subject_schema"] != (calibrated.SUBJECT_SCHEMA if is_calibrated else V1_SUBJECT_SCHEMA):
+    is_identified = profile["profile_id"] == identified.PROFILE_ID
+    variant = identified if is_identified else calibrated
+    if is_calibrated or is_identified:
+        expected_roles = variant.RUNTIME_ROLES
+        expected_requirements = variant.RUNTIME_REQUIREMENTS
+        expected_steps = variant.STEPS
+        expected_schemas = variant.EXCHANGE_SCHEMAS
+        expected_checks = variant.REQUIRED_CHECKS
+        expected_refusals = variant.REFUSAL_CASES
+        expected_limits = variant.LIMITS
+    if profile["subject_schema"] != (variant.SUBJECT_SCHEMA if is_calibrated or is_identified else V1_SUBJECT_SCHEMA):
         raise ContractRefusal("v1 telemetry profile has an unsupported subject schema")
-    if profile["engine_id"] != (calibrated.ENGINE_ID if is_calibrated else "ciw.telemetry.v1"):
+    if profile["engine_id"] != (variant.ENGINE_ID if is_calibrated or is_identified else "ciw.telemetry.v1"):
         raise ContractRefusal("v1 only permits the profile's compiled CIW engine")
     if profile["claim_scope"] != CLAIM_SCOPE:
         raise ContractRefusal("profile claim scope would exceed harness authority")
 
-    runtime_roles = _string_list(profile["required_runtime_roles"], "required_runtime_roles", max_items=8)
+    runtime_roles = _string_list(profile["required_runtime_roles"], "required_runtime_roles", max_items=11)
     if runtime_roles != expected_roles:
         raise ContractRefusal("telemetry runtime roles differ from the fixed profile order")
     requirements = profile["runtime_requirements"]
@@ -330,7 +333,7 @@ def validate_manifest(manifest: Any, profile: dict[str, Any], *, subject_bytes: 
         if evidence["artifact_ref"] != evidence["sha256"]:
             raise ContractRefusal("manifest evidence reference must bind its exact byte digest")
         require_digest(evidence["sha256"], field="manifest evidence sha256")
-    expected_roles = {step["runtime_ref"] for step in profile["ordered_steps"]} | {"set"}
+    expected_roles = set(profile["required_runtime_roles"])
     if set(manifest["runtime_pins"]) != expected_roles:
         raise ContractRefusal("manifest runtime roles do not match profile")
     for role, runtime in manifest["runtime_pins"].items():

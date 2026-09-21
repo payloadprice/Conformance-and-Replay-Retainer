@@ -14,7 +14,7 @@ freshly replayed CIW session bytes. SET's retained record is checked as part of
 conformance, not treated as independent proof. ESM's separate candidate-evidence
 path consumes native CIW bundles; it does not currently consume ICRH reports.
 
-Three compiled profiles inspect CIW telemetry sessions. The base
+Four compiled profiles inspect CIW instrument sessions. The base
 `icrh.telemetry-to-state.v1` covers PPDA → STFE → GSIE; the separate
 `icrh.telemetry-reconciled.v1` adds CBSR `affine-exact.v1`. Both require the
 retained SET verification over the complete operation graph. They pin the
@@ -35,6 +35,13 @@ observability → GSIE → CBSR → FDIR, with SET verification. Its reviewed pr
 pins are recorded in [the profile](profiles/calibrated-observable-telemetry.v1.json).
 Unknown covariance cannot silently become independence, and full rank alone
 does not pass the observability gate.
+
+The [identified budgeted observation profile](docs/IDENTIFIED_DESIGN_PROFILE.md)
+connects that retained process experiment to SIDT model identification, OIT
+candidate observability, GSIE prediction, EDSPT uncertainty/cost ranking and
+YWIR token advice. It protects unknown parameter covariance and keeps observation
+costs separate from inference-token budgets. It adds a connected executable
+workload without changing the earlier profile pins.
 
 The [workload catalog](docs/SCAFFOLDS.md) separates these compiled profiles from
 three non-executable specifications for calibrated balance, circle

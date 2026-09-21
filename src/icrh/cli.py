@@ -12,6 +12,8 @@ from .canonical import ContractRefusal, MAX_JSON_BYTES, bounded_json, canonical
 from .contracts import validate_profile
 from .calibrated import compare_calibrated_replay, inspect_calibrated_session
 from .calibrated_profile import PROFILE_ID as CALIBRATED_PROFILE_ID
+from .identified import compare_identified_replay, inspect_identified_session
+from .identified_profile import PROFILE_ID as IDENTIFIED_PROFILE_ID
 from .faults import apply_fault, validate_fault_scenario
 from .scaffolds import scaffold_spec, validate_scaffold, workload_catalog
 from .telemetry import compare_telemetry_replay, inspect_telemetry_session
@@ -95,14 +97,17 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "telemetry":
             _, profile = _json(args.profile)
             profile = validate_profile(profile)
-            source_bytes, session = _json(args.session)
+            source_bytes = _read(args.session, max_bytes=profile["limits"]["max_session_bytes"])
+            session = bounded_json(source_bytes, max_bytes=profile["limits"]["max_session_bytes"])
             calibrated = profile["profile_id"] == CALIBRATED_PROFILE_ID
+            identified = profile["profile_id"] == IDENTIFIED_PROFILE_ID
             if args.telemetry_command == "inspect":
-                inspect = inspect_calibrated_session if calibrated else inspect_telemetry_session
+                inspect = inspect_identified_session if identified else inspect_calibrated_session if calibrated else inspect_telemetry_session
                 _emit(inspect(profile, session, subject_bytes=source_bytes))
                 return 0
-            replay_bytes, replayed = _json(args.replayed_session)
-            compare = compare_calibrated_replay if calibrated else compare_telemetry_replay
+            replay_bytes = _read(args.replayed_session, max_bytes=profile["limits"]["max_session_bytes"])
+            replayed = bounded_json(replay_bytes, max_bytes=profile["limits"]["max_session_bytes"])
+            compare = compare_identified_replay if identified else compare_calibrated_replay if calibrated else compare_telemetry_replay
             comparison = compare(profile, session, source_bytes, replayed, replay_bytes)
             _emit(comparison)
             return 0 if comparison["replay_receipt"]["outcome"] == "REPLAY_PASSED" else 1

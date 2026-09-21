@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/giasonpooni/Instrument-Conformance-and-Replay-Harness/schemas/identified-source-refusal.v1.json",
+  "title": "Recorded identified design executor refusal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "case_id", "source_bytes_b64", "source_sha256", "upstream_bundle_digest", "expected_exception", "observed_exception", "observed_message", "claim_scope"],
+  "properties": {
+    "schema": {"const": "icrh.identified-source-refusal.v1"},
+    "case_id": {"enum": ["unknown-process-crosscovariance", "unknown-measurement-crosscovariance", "conflated-budget"]},
+    "source_bytes_b64": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "upstream_bundle_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "expected_exception": {"const": "ValueError"},
+    "observed_exception": {"const": "ValueError"},
+    "observed_message": {"type": "string", "minLength": 1},
+    "claim_scope": {"const": "recorded-executor-refusal-only"}
+  }
+}

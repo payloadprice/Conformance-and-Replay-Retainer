@@ -12,6 +12,8 @@ a replacement control plane.
 | Geometry | GTE, JSPT, Curved | GTE circle scaffold and provider-owned tangent cross-case; no geometry engine |
 | Reconcile | CBSR | Separate affine-exact telemetry profile; preserve accepted/held/refused and native identity semantics |
 | Evaluate | SET, PLSR | Retain/check verification binding; do not replace evaluation |
+| Identify / select | SIDT, OIT, EDSPT | Bind conditional model, observability, uncertainty reduction and observation-cost feasibility |
+| Computation budget | YWIR | Bind advisory inference-token decisions separately from measurement budgets |
 | Execute / inspect | CIW, SCR | CIW executes; ICRH inspects and compares retained occurrences |
 | Govern / admit | ESM, CSE | Scaffold inspection of existing ESM candidate-evidence envelopes; no admission, disposition or release |
 | Display | GSV | No display authority |

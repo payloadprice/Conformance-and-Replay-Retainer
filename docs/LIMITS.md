@@ -5,6 +5,8 @@ ICRH v1 is intentionally narrow.
 - It supports two compiled scalar CIW telemetry profiles: base estimation and
   estimation followed by declared affine-exact reconciliation. A third,
   calibrated-observable profile checks the bounded two-channel process chain.
+  A fourth connects that retained chain to an identified point model and
+  budgeted next-observation advice with explicit conditional uncertainty.
 - It compares provider-owned numerical projections byte-for-byte. It does not
   choose tolerances, perform a numerical oracle calculation or repair values.
 - It does not execute a session, profile or artifact. CIW runs providers under

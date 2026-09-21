@@ -30,3 +30,9 @@ occurrences and stable content-bound GSIE state identity. The calibrated process
 uses numerical calibration and observability identities in its state snapshot;
 replay therefore preserves the state content identity while minting fresh
 operation occurrence identities.
+
+`icrh.identified-design-replay-receipt.v1` also requires a fresh verification
+identity. Its connected session preserves the calibrated upstream original
+and replay, while new SIDT/OIT/GSIE/EDSPT/YWIR numerical projections remain
+stable. `icrh.identified-source-refusal.v1` preserves submitted design bytes and
+the observed executor exception; it is not a successful session or verification.

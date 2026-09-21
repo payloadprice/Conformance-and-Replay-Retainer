@@ -1,0 +1,157 @@
+{
+  "schema": "icrh.instrument-profile.v1",
+  "profile_id": "icrh.identified-budgeted-observation.v1",
+  "profile_revision": "1.0.0",
+  "subject_schema": "ciw.identified-design-session.v1",
+  "engine_id": "ciw.identified-design.v1",
+  "required_runtime_roles": [
+    "fsrt",
+    "tbrt",
+    "mcur",
+    "oit",
+    "gsie",
+    "cbsr",
+    "fdir",
+    "set",
+    "sidt",
+    "edspt",
+    "ywir"
+  ],
+  "runtime_requirements": {
+    "fsrt": {
+      "revision": "d7c181fb9967883e085b3728d38096f59e54efbd",
+      "module": "set_lcm.bridge.calibrated_observable",
+      "source_root": "src"
+    },
+    "tbrt": {
+      "revision": "40507060ca7a9126a9d641999b994a757eef3bfd",
+      "module": "tbrt.clock",
+      "source_root": "src"
+    },
+    "mcur": {
+      "revision": "49405ecd623474ddf601989b0a8195be401544e0",
+      "module": "mcur.core",
+      "source_root": "src"
+    },
+    "oit": {
+      "revision": "db4c564bddbe1911f96585bd18f58659a0026fb7",
+      "module": "oit.diagnostics",
+      "source_root": "src"
+    },
+    "gsie": {
+      "revision": "5241eee6dab434533bdf0cf0e824bc43b4a79831",
+      "module": "geometric_state_inference.contracts",
+      "source_root": "src"
+    },
+    "cbsr": {
+      "revision": "daf43fc870ba926289c3bc4908db784691c7addd",
+      "module": "cbsr",
+      "source_root": "src"
+    },
+    "fdir": {
+      "revision": "29e4b306492b793487d47a96b97a56548217aa12",
+      "module": "fdir.diagnostics",
+      "source_root": "src"
+    },
+    "set": {
+      "revision": "5e7bda36f521a5c1b0082b512f35e29803bffafc",
+      "module": "state_estimation_testbed.replay",
+      "source_root": "."
+    },
+    "sidt": {
+      "revision": "b7e81402d5f4e854b3c8bb0d0354afe4de9269c6",
+      "module": "sidt.declared",
+      "source_root": "src"
+    },
+    "edspt": {
+      "revision": "89d5ea52f46676eabf13e906166e3ab701451680",
+      "module": "edspt.budgeted",
+      "source_root": "src"
+    },
+    "ywir": {
+      "revision": "e1f4a8c128a9c14e5b82acad76696219a5b5b6a9",
+      "module": "ywir.integration",
+      "source_root": "src"
+    }
+  },
+  "ordered_steps": [
+    {
+      "runtime_ref": "sidt",
+      "operation_id": "sidt.declared-lti-identification.v1",
+      "output_identity_field": "result_id",
+      "input_from": "evidence[0],upstream.gsie.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    },
+    {
+      "runtime_ref": "oit",
+      "operation_id": "ciw.identified-candidate-observability.v1",
+      "output_identity_field": "result_id",
+      "input_from": "evidence[0],sidt.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    },
+    {
+      "runtime_ref": "gsie",
+      "operation_id": "ciw.identified-state-prediction.v1",
+      "output_identity_field": "result_id",
+      "input_from": "evidence[0],upstream.gsie.result_id,sidt.result_id,oit.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    },
+    {
+      "runtime_ref": "edspt",
+      "operation_id": "edspt.budgeted-next-observation.v1",
+      "output_identity_field": "result_id",
+      "input_from": "evidence[0],sidt.result_id,oit.result_id,gsie.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    },
+    {
+      "runtime_ref": "ywir",
+      "operation_id": "ywir.observation-design-token-admission.v1",
+      "output_identity_field": "result_id",
+      "input_from": "evidence[0],edspt.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    }
+  ],
+  "required_exchange_schemas": [
+    "ciw.identified-design-input.v1",
+    "sidt.declared-identification-result.v1",
+    "edspt.budgeted-ranking.v1",
+    "ywir.observation-design-token-result.v1",
+    "notation.instrument.result-artifact.v1",
+    "notation.instrument.verification-artifact.v1"
+  ],
+  "required_checks": [
+    "evidence-byte-binding",
+    "upstream-calibrated-replay-binding",
+    "ordered-operation-graph",
+    "native-result-identity",
+    "runtime-pin-projection",
+    "conditional-model-uncertainty",
+    "candidate-observability-gate",
+    "budgeted-uncertainty-reduction",
+    "token-advisory-authority",
+    "retained-verification-binding",
+    "fresh-occurrence-replay"
+  ],
+  "refusal_cases": [
+    "duplicate-or-lossy-json",
+    "unbound-upstream",
+    "unidentified-or-ill-conditioned-model",
+    "unknown-crosscovariance",
+    "parameter-covariance-upgrade",
+    "unobservable-candidate-selection",
+    "over-budget-selection",
+    "token-measurement-budget-conflation",
+    "runtime-pin-mismatch",
+    "unbound-operation-input",
+    "native-result-identity-mismatch",
+    "false-independent-verification",
+    "reused-execution-identity",
+    "replay-numerical-mismatch"
+  ],
+  "limits": {
+    "max_session_bytes": 8388608,
+    "max_steps": 5,
+    "max_evidence": 1
+  },
+  "claim_scope": "computational-conformance-and-replay-binding-only"
+}

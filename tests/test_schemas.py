@@ -19,7 +19,7 @@ def test_schema_documents_are_valid_draft_2020_12(path):
 
 def test_both_compiled_profiles_and_scaffolds_match_portable_shapes():
     profiles = Draft202012Validator(load_json("schemas/instrument-profile.v1.json"))
-    for name in ("telemetry-to-state", "telemetry-reconciled", "calibrated-observable-telemetry"):
+    for name in ("telemetry-to-state", "telemetry-reconciled", "calibrated-observable-telemetry", "identified-budgeted-observation"):
         profiles.validate(load_json(f"profiles/{name}.v1.json"))
     scaffolds = Draft202012Validator(load_json("schemas/workload-scaffold.v1.json"))
     for spec in workload_catalog()["scaffolds"]:
