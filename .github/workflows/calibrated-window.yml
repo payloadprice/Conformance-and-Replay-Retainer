@@ -1,0 +1,22 @@
+name: Pinned calibrated window conformance and replay
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  calibrated-window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]' 'setuptools>=77' wheel
+      - name: Execute pinned installed CIW and independently inspect fresh window replay
+        run: python scripts/check_pinned_calibrated_window.py

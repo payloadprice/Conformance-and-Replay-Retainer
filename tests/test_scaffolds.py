@@ -51,7 +51,8 @@ def test_catalog_profiles_are_present_and_validated_by_the_compiled_engine():
     catalog = workload_catalog()
     files = {"icrh.telemetry-to-state.v1": "telemetry-to-state.v1.json", "icrh.telemetry-reconciled.v1": "telemetry-reconciled.v1.json",
              "icrh.calibrated-observable-telemetry.v1": "calibrated-observable-telemetry.v1.json",
-             "icrh.identified-budgeted-observation.v1": "identified-budgeted-observation.v1.json"}
+             "icrh.identified-budgeted-observation.v1": "identified-budgeted-observation.v1.json",
+             "icrh.calibrated-window-to-state.v1": "calibrated-window-to-state.v1.json"}
     for item in catalog["profiles"]:
         profile = bounded_json((ROOT / "profiles" / files[item["profile_id"]]).read_bytes())
         assert validate_profile(profile)["profile_id"] == item["profile_id"]

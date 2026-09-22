@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ICRH calibrated window replay receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "profile_id",
+    "profile_digest",
+    "source_subject_ref",
+    "replayed_subject_ref",
+    "checks",
+    "outcome",
+    "claim_scope",
+    "admission",
+    "replay_id"
+  ],
+  "properties": {
+    "schema": {
+      "const": "icrh.calibrated-window-replay.v1"
+    },
+    "profile_id": {
+      "const": "icrh.calibrated-window-to-state.v1"
+    },
+    "profile_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "source_subject_ref": {
+      "type": "string"
+    },
+    "replayed_subject_ref": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "same_source",
+        "same_configuration",
+        "same_runtime_pins",
+        "fresh_session",
+        "fresh_occurrences",
+        "numerical_match"
+      ],
+      "properties": {
+        "same_source": {
+          "type": "boolean"
+        },
+        "same_configuration": {
+          "type": "boolean"
+        },
+        "same_runtime_pins": {
+          "type": "boolean"
+        },
+        "fresh_session": {
+          "type": "boolean"
+        },
+        "fresh_occurrences": {
+          "type": "boolean"
+        },
+        "numerical_match": {
+          "type": "boolean"
+        }
+      }
+    },
+    "outcome": {
+      "enum": [
+        "REPLAY_PASSED",
+        "REPLAY_FAILED"
+      ]
+    },
+    "claim_scope": {
+      "const": "computational-conformance-and-replay-binding-only"
+    },
+    "admission": {
+      "const": "not_performed"
+    },
+    "replay_id": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  }
+}

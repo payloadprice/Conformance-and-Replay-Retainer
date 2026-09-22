@@ -8,6 +8,7 @@ from typing import Any
 
 from . import calibrated_profile as calibrated
 from . import identified_profile as identified
+from . import window_profile as window
 
 from .canonical import (
     ContractRefusal,
@@ -158,7 +159,7 @@ def validate_profile(profile: Any) -> dict[str, Any]:
     if profile["schema"] != PROFILE_SCHEMA:
         raise ContractRefusal("unsupported instrument profile schema")
     if (not isinstance(profile["profile_id"], str)
-            or profile["profile_id"] not in {V1_PROFILE_ID, RECONCILED_PROFILE_ID, calibrated.PROFILE_ID, identified.PROFILE_ID}
+            or profile["profile_id"] not in {V1_PROFILE_ID, RECONCILED_PROFILE_ID, calibrated.PROFILE_ID, identified.PROFILE_ID, window.PROFILE_ID}
             or profile["profile_revision"] != V1_PROFILE_REVISION):
         raise ContractRefusal("unsupported fixed telemetry profile identity or revision")
     reconciled = is_reconciled_profile(profile)
@@ -171,8 +172,9 @@ def validate_profile(profile: Any) -> dict[str, Any]:
     expected_limits = RECONCILED_LIMITS if reconciled else V1_LIMITS
     is_calibrated = profile["profile_id"] == calibrated.PROFILE_ID
     is_identified = profile["profile_id"] == identified.PROFILE_ID
-    variant = identified if is_identified else calibrated
-    if is_calibrated or is_identified:
+    is_window = profile["profile_id"] == window.PROFILE_ID
+    variant = window if is_window else identified if is_identified else calibrated
+    if is_calibrated or is_identified or is_window:
         expected_roles = variant.RUNTIME_ROLES
         expected_requirements = variant.RUNTIME_REQUIREMENTS
         expected_steps = variant.STEPS
@@ -180,9 +182,9 @@ def validate_profile(profile: Any) -> dict[str, Any]:
         expected_checks = variant.REQUIRED_CHECKS
         expected_refusals = variant.REFUSAL_CASES
         expected_limits = variant.LIMITS
-    if profile["subject_schema"] != (variant.SUBJECT_SCHEMA if is_calibrated or is_identified else V1_SUBJECT_SCHEMA):
+    if profile["subject_schema"] != (variant.SUBJECT_SCHEMA if is_calibrated or is_identified or is_window else V1_SUBJECT_SCHEMA):
         raise ContractRefusal("v1 telemetry profile has an unsupported subject schema")
-    if profile["engine_id"] != (variant.ENGINE_ID if is_calibrated or is_identified else "ciw.telemetry.v1"):
+    if profile["engine_id"] != (variant.ENGINE_ID if is_calibrated or is_identified or is_window else "ciw.telemetry.v1"):
         raise ContractRefusal("v1 only permits the profile's compiled CIW engine")
     if profile["claim_scope"] != CLAIM_SCOPE:
         raise ContractRefusal("profile claim scope would exceed harness authority")

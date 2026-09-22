@@ -14,7 +14,7 @@ freshly replayed CIW session bytes. SET's retained record is checked as part of
 conformance, not treated as independent proof. ESM's separate candidate-evidence
 path consumes native CIW bundles; it does not currently consume ICRH reports.
 
-Four compiled profiles inspect CIW instrument sessions. The base
+Five compiled profiles inspect CIW instrument sessions. The base
 `icrh.telemetry-to-state.v1` covers PPDA → STFE → GSIE; the separate
 `icrh.telemetry-reconciled.v1` adds CBSR `affine-exact.v1`. Both require the
 retained SET verification over the complete operation graph. They pin the
@@ -48,6 +48,13 @@ three non-executable specifications for calibrated balance, circle
 reconciliation and existing ESM candidate-evidence envelopes. The
 [FSRT/GTE cross-cases](docs/CROSS_INSTRUMENT_CASES.md) exercise CBSR's own pinned
 mathematical comparisons; they are not additional CIW replay profiles.
+
+The [calibrated window profile](docs/CALIBRATED_WINDOW_PROFILE.md),
+`icrh.calibrated-window-to-state.v1`, binds TBRT → MCUR → STFE → GSIE and SET
+inside CIW's shared session. It checks shared clock/calibration parameter
+covariance, affine/mean compatibility and exact derived-sample lineage.
+Nominal time-grid semantics stay explicit; this profile does not assert an OIT
+observability assessment, fault isolation or ESM admission.
 
 ## What v1 checks
 

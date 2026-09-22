@@ -14,6 +14,11 @@ provider own their existing execution and result records. ICRH retains only a
 derived manifest, conformance report and replay receipt, each with a separate
 identity domain.
 
+`icrh.calibrated-window-replay.v1` records matching source, configuration and
+runtime pins, fresh occurrence identities and stable numerical results for the
+explicit affine-clock/calibration/window composition. Its compiled comparator
+also verifies the SET replay receipt against the supplied original bundle.
+
 `icrh.workload-scaffold.v1` is metadata for an unavailable validator, not a
 profile. Its status is always `NOT_IMPLEMENTED`; validation means only
 `METADATA_VALID`. The compiled metadata validator also compares the entire

@@ -125,7 +125,8 @@ def validate_scaffold(spec: Any) -> dict[str, Any]:
 def workload_catalog() -> dict[str, Any]:
     """Describe capabilities compiled into this package, not live test status."""
     profiles = ["icrh.telemetry-to-state.v1", "icrh.telemetry-reconciled.v1",
-                "icrh.calibrated-observable-telemetry.v1", "icrh.identified-budgeted-observation.v1"]
+                "icrh.calibrated-observable-telemetry.v1", "icrh.identified-budgeted-observation.v1",
+                "icrh.calibrated-window-to-state.v1"]
     catalog = {
         "schema": CATALOG_SCHEMA,
         "claim_scope": "package-capability-metadata-only",

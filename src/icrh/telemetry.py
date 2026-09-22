@@ -495,7 +495,7 @@ def _stfe_operation_config(request: dict[str, Any]) -> dict[str, Any]:
     return {
         "operation_id": "stfe.window-mean.v1",
         "mode": "causal",
-        "window": deepcopy(request["window"]),
+        "window": {key: float(value) for key, value in request["window"].items()},
         "support": "half_open",
         "channel_id": request["channel_id"],
         "value_unit": request["value_unit"],
@@ -517,7 +517,8 @@ def _stfe_operation_config(request: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _validate_stfe_receipt(step: dict[str, Any], batch: dict[str, Any], runtime: dict[str, Any]) -> None:
+def _validate_stfe_receipt(step: dict[str, Any], batch: dict[str, Any], runtime: dict[str, Any],
+                           *, source_identity_field: str = "batch_id") -> None:
     """Check STFE's retained provenance records without recomputing its mean."""
     request = step["request"]
     result = require_exact_keys(
@@ -528,6 +529,14 @@ def _validate_stfe_receipt(step: dict[str, Any], batch: dict[str, Any], runtime:
     config = _stfe_operation_config(request)
     config_ref = _stfe_reference("stfe-config:", config)
     samples = deepcopy(request["samples"])
+    # STFE's native number reader converts accepted integer tokens to binary64.
+    # Hash the native representation while retaining exact request bytes above.
+    for sample in samples:
+        for key in ("event_time", "received_at", "value"):
+            sample[key] = float(sample[key])
+    uncertainty = deepcopy(request["uncertainty"])
+    if uncertainty["matrix"] is not None:
+        uncertainty["matrix"] = [[float(v) for v in row] for row in uncertainty["matrix"]]
     references = [sample["observation_ref"] for sample in samples]
     window = {
         "schema": "notation.stfe.telemetry-window.v1",
@@ -539,7 +548,7 @@ def _validate_stfe_receipt(step: dict[str, Any], batch: dict[str, Any], runtime:
         "missing_count": 0,
         "operation_config": config,
         "calibration_refs": deepcopy(request["calibration_refs"]),
-        "uncertainty": deepcopy(request["uncertainty"]),
+        "uncertainty": uncertainty,
     }
     window["window_id"] = _stfe_reference("stfe-window:", window)
     execution = require_exact_keys(
@@ -574,7 +583,7 @@ def _validate_stfe_receipt(step: dict[str, Any], batch: dict[str, Any], runtime:
         "sample_count": len(samples),
         "missing_count": 0,
         "warmup_status": "complete",
-        "sample_period": request["window"]["sample_period"],
+        "sample_period": float(request["window"]["sample_period"]),
         "time_unit": "s",
         "status": "nominal_under_declared_grid",
         "physical_validity": "not_established",
@@ -620,7 +629,7 @@ def _validate_stfe_receipt(step: dict[str, Any], batch: dict[str, Any], runtime:
     if artifact.get("applicability") != "Scalar regular-grid causal window mean; no estimator or physical truth claim":
         raise ContractRefusal("STFE artifact applicability differs from the fixed telemetry operation")
     if canonical(artifact.get("source_binding")) != canonical({
-        "batch_ref": batch["batch_id"], "canonical_json_digest": content_digest(batch),
+        "batch_ref": batch[source_identity_field], "canonical_json_digest": content_digest(batch),
         "status": "caller_supplied_digest_not_source_authentication",
     }):
         raise ContractRefusal("STFE artifact source binding cannot claim source authentication or admission")
@@ -636,14 +645,14 @@ def _validate_stfe_receipt(step: dict[str, Any], batch: dict[str, Any], runtime:
             "basis": [feature_name],
         },
         "method": "exact-binary64-rational w R w^T, w_i=1/N; final binary64 rounding",
-        "source_refs": [batch["batch_id"], window["window_id"]],
+        "source_refs": [batch[source_identity_field], window["window_id"]],
         "calibration_refs": deepcopy(request["calibration_refs"]),
         "crosscov_policy": request["uncertainty"]["crosscov_policy"],
     }
     if (artifact.get("components") != [{"name": feature_name, "value": numerical["mean"], "unit": request["value_unit"]}]
             or artifact.get("covariance") != expected_feature_covariance):
         raise ContractRefusal("STFE artifact values or covariance differ from its native numerical record")
-    expected_inputs = [batch["batch_id"], window["window_id"], *references]
+    expected_inputs = [batch[source_identity_field], window["window_id"], *references]
     expected_models = [request["operation_id"], config_ref, request["clock_mapping_ref"], request["frame_mapping_ref"]]
     require_exact_keys(artifact, {
         "schema", "result_id", "execution_ref", "input_refs", "model_refs", "calibration_refs",
@@ -856,7 +865,7 @@ def _validate_gsie_artifact(step: dict[str, Any], feature_batch: dict[str, Any],
     expected_numerical_id = domain_digest(
         "geometric-state-inference.numerical-result.v1",
         {
-            "time": declaration["target_time"],
+            "time": float(declaration["target_time"]),
             "mean": [component["value"]],
             "covariance": covariance["matrix"],
             "frame_id": declaration["frame"]["id"],

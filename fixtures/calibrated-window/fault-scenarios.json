@@ -1,0 +1,17 @@
+{
+  "schema": "icrh.calibrated-window-faults.v1",
+  "base": "original-session.v1.json",
+  "cases": [
+    {"case": "unknown-crosscovariance", "refusal": "unknown cross-covariance"},
+    {"case": "nonlinear-mean-order", "refusal": "incompatible"},
+    {"case": "missing-synchronization", "refusal": "evidence"},
+    {"case": "expired-calibration", "refusal": "validity period"},
+    {"case": "drop-shared-covariance", "refusal": "temporal covariance"},
+    {"case": "replace-time-value-covariance", "refusal": "temporal covariance"},
+    {"case": "rewrite-raw-value", "refusal": "raw value"},
+    {"case": "false-compatibility", "refusal": "compatibility"},
+    {"case": "substitute-window-covariance", "refusal": "request"},
+    {"case": "false-verification-independence", "refusal": "independent verification"},
+    {"case": "runtime-pin-substitution", "refusal": "profile pin"}
+  ]
+}
