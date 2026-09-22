@@ -70,6 +70,15 @@ def _parser() -> argparse.ArgumentParser:
     compare.add_argument("--session", required=True)
     compare.add_argument("--replayed-session", required=True)
 
+    workload = subparsers.add_parser("workbench", help="inspect declared schematic or numerical workload sessions")
+    workload_sub = workload.add_subparsers(dest="workbench_command", required=True)
+    for action in ("inspect", "compare"):
+        operation = workload_sub.add_parser(action)
+        operation.add_argument("--profile", required=True)
+        operation.add_argument("--session", required=True)
+        if action == "compare":
+            operation.add_argument("--replayed-session", required=True)
+
     fault = subparsers.add_parser("fault", help="apply a named synthetic test fault")
     fault_sub = fault.add_subparsers(dest="fault_command", required=True)
     apply = fault_sub.add_parser("apply", help="write a faulted copy without executing a provider")
@@ -95,6 +104,16 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "validate-profile":
             _, profile = _json(args.profile)
             _emit({"status": "conformant", "profile": validate_profile(profile)})
+            return 0
+        if args.command == "workbench":
+            from .declared import inspect_declared_session, compare_declared_replay
+            _, profile = _json(args.profile)
+            original_bytes, original = _json(args.session)
+            if args.workbench_command == "inspect":
+                _emit(inspect_declared_session(profile, original, subject_bytes=original_bytes))
+            else:
+                replay_bytes, replay = _json(args.replayed_session)
+                _emit(compare_declared_replay(profile, original, original_bytes, replay, replay_bytes))
             return 0
         if args.command == "telemetry":
             _, profile = _json(args.profile)

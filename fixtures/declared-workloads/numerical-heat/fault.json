@@ -1,0 +1,255 @@
+{
+  "schema": "ciw.numerical-heat-session.v1",
+  "session_id": "session-f1090fc7b11c4fe9a3eb60711d425e27",
+  "created_at": "2026-09-22T22:52:51.426820Z",
+  "source": {
+    "experiment_id": "demo-numerical-heat",
+    "experiment_digest": "sha256:12c51183004ed54b135badb3669692c5f4df901a15fd7a2320720667d8fe02ae",
+    "evidence": [
+      {
+        "artifact_ref": "sha256:59320ab3a0b0eb935123fe715b4e792cb88379563c4b9827c29ceaaf10fb3d5b",
+        "sha256": "sha256:59320ab3a0b0eb935123fe715b4e792cb88379563c4b9827c29ceaaf10fb3d5b",
+        "bytes_b64": "eyJzY2hlbWEiOiAiY2l3Lm51bWVyaWNhbC1oZWF0LXNvdXJjZS52MSIsICJleHBlcmltZW50X2lkIjogImRlbW8tbnVtZXJpY2FsLWhlYXQiLCAiY29uZmlndXJhdGlvbiI6IHsidW5pdCI6ICIxIiwgImFyaXRobWV0aWMiOiAic2lnbmVkX2ludGVnZXJfdHJ1bmNhdGlvbl90b3dhcmRfemVybyIsICJib3VuZGFyeSI6ICJmaXhlZF9lbmRwb2ludHMiLCAiYWxwaGEiOiAiMS80IiwgImNvdmFyaWFuY2Vfc3RhdHVzIjogIm5vdF9hcHBsaWNhYmxlIn0sICJpbml0aWFsX3ZhbHVlcyI6IFswLCAwLCA2NCwgMCwgMF0sICJzdGVwcyI6IDJ9"
+      }
+    ]
+  },
+  "configuration": {
+    "unit": "1",
+    "arithmetic": "signed_integer_truncation_toward_zero",
+    "boundary": "fixed_endpoints",
+    "alpha": "1/4",
+    "covariance_status": "not_applicable"
+  },
+  "runtimes": {
+    "scr": {
+      "schema": "ciw.subprocess-runtime.v1",
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "repository_root": "/workspace/scratch/355d744aca6c/scr",
+      "revision": "a59aba283b0304faeeb3e5d305087e7709e171ca",
+      "source_tree": "4068a711534932e8d89bb0d87d373376dafdf6cd",
+      "module": "execution.engine",
+      "source_root": ".",
+      "python_executable": "/tmp/ciw-workbench-venv/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "dependencies": {
+        "numpy": "2.4.3",
+        "scipy": null
+      },
+      "engine": {
+        "sha256": "sha256:880f9cd8fabf17bfb342ec4f769d6afa32429126816ea724b36aac9660ee924c",
+        "byte_count": 527192,
+        "source_binding": "operator_asserted_not_attested"
+      }
+    }
+  },
+  "steps": [
+    {
+      "runtime_ref": "scr",
+      "operation_id": "ciw.numerical-heat.v1",
+      "execution_id": "execution-55c93c183e054b1295e900cc3536d0d9",
+      "input_refs": [
+        "sha256:59320ab3a0b0eb935123fe715b4e792cb88379563c4b9827c29ceaaf10fb3d5b"
+      ],
+      "request": {
+        "schema": "ciw.numerical-heat-source.v1",
+        "experiment_id": "demo-numerical-heat",
+        "configuration": {
+          "unit": "1",
+          "arithmetic": "signed_integer_truncation_toward_zero",
+          "boundary": "fixed_endpoints",
+          "alpha": "1/4",
+          "covariance_status": "not_applicable"
+        },
+        "initial_values": [
+          0,
+          0,
+          64,
+          0,
+          0
+        ],
+        "steps": 2
+      },
+      "request_sha256": "sha256:12c51183004ed54b135badb3669692c5f4df901a15fd7a2320720667d8fe02ae",
+      "result": {
+        "schema": "ciw.declared-workload-result.v1",
+        "operation_id": "ciw.numerical-heat.v1",
+        "execution_ref": "execution-55c93c183e054b1295e900cc3536d0d9",
+        "input_refs": [
+          "sha256:59320ab3a0b0eb935123fe715b4e792cb88379563c4b9827c29ceaaf10fb3d5b"
+        ],
+        "data": {
+          "computation_identity": "55cd83a5543c87be4b071d554cf36b232c0b72dca8413fa28b51cfeee6e0513a",
+          "detail": null,
+          "engine_occurrence": 0,
+          "exit_code": 0,
+          "input_identity": "c64664e247b99090cd0e8e53e55f4af9b750d188a0503ac899d66ecd712f1357",
+          "output": "00000000000000001000000000000000e70300000000000010000000000000000000000000000000",
+          "output_identity": "0b5c7f3a534692fe495479ca7a20905f092c12108c089110029d0c534d5070a3",
+          "program_identity": "68c9233461778c07f752629c7249b11841ed14c76be46621b99dab9e96b18e28",
+          "specification": {
+            "configuration": "",
+            "input_payload": "020000000500000000000000000000000000000000000000400000000000000000000000000000000000000000000000",
+            "program": "73636f75742e6e61746976652e686561742d646966667573696f6e2d6b65726e656c2e76310a696e7075743a205b737465707320753332204c455d5b6e20753332204c455d5b6e207820693634204c455d3b20333c3d6e3c3d343039363b2073746570733c3d3130303030303b207c757c3c3d325e34300a70657220737465702c204a61636f62692c204469726963686c657420656e64732066697865643a2075275f69203d20755f69202b2028755f7b692d317d202d2032755f69202b20755f7b692b317d292f340a28696e7465676572206469766973696f6e2c207472756e636174696f6e20746f77617264207a65726f3b20616c7068613d312f342077697468696e2073746162696c69747920626f756e6420312f32290a6f75747075743a206e207820693634204c452066696e616c2076616c7565733b206578697420300a6661756c74733a20323d6d616c666f726d65642c20333d6e3c332c20343d6e2f737465707320626f756e642c20353d76616c756520626f756e64"
+          },
+          "specification_identity": "64aa2cd83d00ca17b8bd997b7451cacfcd8fb249f89048f4bac13361410089e1",
+          "status": "completed",
+          "values": [
+            0,
+            16,
+            999,
+            16,
+            0
+          ]
+        },
+        "authority": {
+          "state_admission": "not_performed",
+          "sensor_fusion": "not_performed",
+          "physical_truth": "not_established"
+        },
+        "result_id": "sha256:a1769a7f0145b1f13055764e8ac23463650746cef3741e193dec6078fdd0c241"
+      },
+      "result_sha256": "sha256:4a73d189a29e307710ba80c97aeb7129fc7fc579519dd05d02d8aa48b7e2d2f7",
+      "result_id": "sha256:a1769a7f0145b1f13055764e8ac23463650746cef3741e193dec6078fdd0c241",
+      "numerical_result": {
+        "operation_id": "ciw.numerical-heat.v1",
+        "data": {
+          "computation_identity": "55cd83a5543c87be4b071d554cf36b232c0b72dca8413fa28b51cfeee6e0513a",
+          "detail": null,
+          "engine_occurrence": 0,
+          "exit_code": 0,
+          "input_identity": "c64664e247b99090cd0e8e53e55f4af9b750d188a0503ac899d66ecd712f1357",
+          "output": "00000000000000001000000000000000e70300000000000010000000000000000000000000000000",
+          "output_identity": "0b5c7f3a534692fe495479ca7a20905f092c12108c089110029d0c534d5070a3",
+          "program_identity": "68c9233461778c07f752629c7249b11841ed14c76be46621b99dab9e96b18e28",
+          "specification": {
+            "configuration": "",
+            "input_payload": "020000000500000000000000000000000000000000000000400000000000000000000000000000000000000000000000",
+            "program": "73636f75742e6e61746976652e686561742d646966667573696f6e2d6b65726e656c2e76310a696e7075743a205b737465707320753332204c455d5b6e20753332204c455d5b6e207820693634204c455d3b20333c3d6e3c3d343039363b2073746570733c3d3130303030303b207c757c3c3d325e34300a70657220737465702c204a61636f62692c204469726963686c657420656e64732066697865643a2075275f69203d20755f69202b2028755f7b692d317d202d2032755f69202b20755f7b692b317d292f340a28696e7465676572206469766973696f6e2c207472756e636174696f6e20746f77617264207a65726f3b20616c7068613d312f342077697468696e2073746162696c69747920626f756e6420312f32290a6f75747075743a206e207820693634204c452066696e616c2076616c7565733b206578697420300a6661756c74733a20323d6d616c666f726d65642c20333d6e3c332c20343d6e2f737465707320626f756e642c20353d76616c756520626f756e64"
+          },
+          "specification_identity": "64aa2cd83d00ca17b8bd997b7451cacfcd8fb249f89048f4bac13361410089e1",
+          "status": "completed",
+          "values": [
+            0,
+            16,
+            999,
+            16,
+            0
+          ]
+        }
+      },
+      "numerical_result_id": "sha256:4bd7cef58ff1a5fd9516c61c29d692c76c369ca4fac136d2f1ce08e1c137a998"
+    }
+  ],
+  "bundle_digest": "sha256:340132b54c8cd6d9219eacec903b84e9ea68ed96221e7ab7052ca02f68068071",
+  "verification": {
+    "schema": "ciw.declared-workload-verification.v1",
+    "subject_ref": "sha256:340132b54c8cd6d9219eacec903b84e9ea68ed96221e7ab7052ca02f68068071",
+    "outcome": "passed",
+    "independent": false,
+    "method": "same_runtime_fresh_occurrence_reproduction",
+    "runtime_digest": "sha256:a15ac1bf6738eb99c2e4597eb9d2e78c36aec80980849b320783dcdf6b122e4c",
+    "reproduction": {
+      "runtime_ref": "scr",
+      "operation_id": "ciw.numerical-heat.v1",
+      "execution_id": "execution-ef05b394bc944c1984dba8acec20fc26",
+      "input_refs": [
+        "sha256:59320ab3a0b0eb935123fe715b4e792cb88379563c4b9827c29ceaaf10fb3d5b"
+      ],
+      "request": {
+        "schema": "ciw.numerical-heat-source.v1",
+        "experiment_id": "demo-numerical-heat",
+        "configuration": {
+          "unit": "1",
+          "arithmetic": "signed_integer_truncation_toward_zero",
+          "boundary": "fixed_endpoints",
+          "alpha": "1/4",
+          "covariance_status": "not_applicable"
+        },
+        "initial_values": [
+          0,
+          0,
+          64,
+          0,
+          0
+        ],
+        "steps": 2
+      },
+      "request_sha256": "sha256:12c51183004ed54b135badb3669692c5f4df901a15fd7a2320720667d8fe02ae",
+      "result": {
+        "schema": "ciw.declared-workload-result.v1",
+        "operation_id": "ciw.numerical-heat.v1",
+        "execution_ref": "execution-ef05b394bc944c1984dba8acec20fc26",
+        "input_refs": [
+          "sha256:59320ab3a0b0eb935123fe715b4e792cb88379563c4b9827c29ceaaf10fb3d5b"
+        ],
+        "data": {
+          "computation_identity": "55cd83a5543c87be4b071d554cf36b232c0b72dca8413fa28b51cfeee6e0513a",
+          "detail": null,
+          "engine_occurrence": 0,
+          "exit_code": 0,
+          "input_identity": "c64664e247b99090cd0e8e53e55f4af9b750d188a0503ac899d66ecd712f1357",
+          "output": "00000000000000001000000000000000e70300000000000010000000000000000000000000000000",
+          "output_identity": "0b5c7f3a534692fe495479ca7a20905f092c12108c089110029d0c534d5070a3",
+          "program_identity": "68c9233461778c07f752629c7249b11841ed14c76be46621b99dab9e96b18e28",
+          "specification": {
+            "configuration": "",
+            "input_payload": "020000000500000000000000000000000000000000000000400000000000000000000000000000000000000000000000",
+            "program": "73636f75742e6e61746976652e686561742d646966667573696f6e2d6b65726e656c2e76310a696e7075743a205b737465707320753332204c455d5b6e20753332204c455d5b6e207820693634204c455d3b20333c3d6e3c3d343039363b2073746570733c3d3130303030303b207c757c3c3d325e34300a70657220737465702c204a61636f62692c204469726963686c657420656e64732066697865643a2075275f69203d20755f69202b2028755f7b692d317d202d2032755f69202b20755f7b692b317d292f340a28696e7465676572206469766973696f6e2c207472756e636174696f6e20746f77617264207a65726f3b20616c7068613d312f342077697468696e2073746162696c69747920626f756e6420312f32290a6f75747075743a206e207820693634204c452066696e616c2076616c7565733b206578697420300a6661756c74733a20323d6d616c666f726d65642c20333d6e3c332c20343d6e2f737465707320626f756e642c20353d76616c756520626f756e64"
+          },
+          "specification_identity": "64aa2cd83d00ca17b8bd997b7451cacfcd8fb249f89048f4bac13361410089e1",
+          "status": "completed",
+          "values": [
+            0,
+            16,
+            999,
+            16,
+            0
+          ]
+        },
+        "authority": {
+          "state_admission": "not_performed",
+          "sensor_fusion": "not_performed",
+          "physical_truth": "not_established"
+        },
+        "result_id": "sha256:63e1c2c4142b36c5b7a130cab69fd8f04cbb766de827dad17102f6d3b26c5146"
+      },
+      "result_sha256": "sha256:565d66975444db9d06f6a3dea73fe8c6054707d1f4ed42427aff2d8012265df1",
+      "result_id": "sha256:63e1c2c4142b36c5b7a130cab69fd8f04cbb766de827dad17102f6d3b26c5146",
+      "numerical_result": {
+        "operation_id": "ciw.numerical-heat.v1",
+        "data": {
+          "computation_identity": "55cd83a5543c87be4b071d554cf36b232c0b72dca8413fa28b51cfeee6e0513a",
+          "detail": null,
+          "engine_occurrence": 0,
+          "exit_code": 0,
+          "input_identity": "c64664e247b99090cd0e8e53e55f4af9b750d188a0503ac899d66ecd712f1357",
+          "output": "00000000000000001000000000000000e70300000000000010000000000000000000000000000000",
+          "output_identity": "0b5c7f3a534692fe495479ca7a20905f092c12108c089110029d0c534d5070a3",
+          "program_identity": "68c9233461778c07f752629c7249b11841ed14c76be46621b99dab9e96b18e28",
+          "specification": {
+            "configuration": "",
+            "input_payload": "020000000500000000000000000000000000000000000000400000000000000000000000000000000000000000000000",
+            "program": "73636f75742e6e61746976652e686561742d646966667573696f6e2d6b65726e656c2e76310a696e7075743a205b737465707320753332204c455d5b6e20753332204c455d5b6e207820693634204c455d3b20333c3d6e3c3d343039363b2073746570733c3d3130303030303b207c757c3c3d325e34300a70657220737465702c204a61636f62692c204469726963686c657420656e64732066697865643a2075275f69203d20755f69202b2028755f7b692d317d202d2032755f69202b20755f7b692b317d292f340a28696e7465676572206469766973696f6e2c207472756e636174696f6e20746f77617264207a65726f3b20616c7068613d312f342077697468696e2073746162696c69747920626f756e6420312f32290a6f75747075743a206e207820693634204c452066696e616c2076616c7565733b206578697420300a6661756c74733a20323d6d616c666f726d65642c20333d6e3c332c20343d6e2f737465707320626f756e642c20353d76616c756520626f756e64"
+          },
+          "specification_identity": "64aa2cd83d00ca17b8bd997b7451cacfcd8fb249f89048f4bac13361410089e1",
+          "status": "completed",
+          "values": [
+            0,
+            16,
+            999,
+            16,
+            0
+          ]
+        }
+      },
+      "numerical_result_id": "sha256:4bd7cef58ff1a5fd9516c61c29d692c76c369ca4fac136d2f1ce08e1c137a998"
+    },
+    "authority": {
+      "state_admission": "not_performed",
+      "sensor_fusion": "not_performed",
+      "physical_truth": "not_established"
+    },
+    "verification_id": "sha256:178d2476df6b47be43d7c3ff2f5125dc39403a3cf6cdde1ad03d0c015e36311d"
+  }
+}

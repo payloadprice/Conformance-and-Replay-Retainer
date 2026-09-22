@@ -1,0 +1,51 @@
+{
+  "schema": "icrh.instrument-profile.v1",
+  "profile_id": "icrh.numerical-heat.v1",
+  "profile_revision": "1.0.0",
+  "subject_schema": "ciw.numerical-heat-session.v1",
+  "engine_id": "ciw.numerical-heat.v1",
+  "required_runtime_roles": [
+    "scr"
+  ],
+  "runtime_requirements": {
+    "scr": {
+      "revision": "a59aba283b0304faeeb3e5d305087e7709e171ca",
+      "module": "execution.engine",
+      "source_root": "."
+    }
+  },
+  "ordered_steps": [
+    {
+      "runtime_ref": "scr",
+      "operation_id": "ciw.numerical-heat.v1",
+      "output_identity_field": "result_id",
+      "input_from": "evidence[0]",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    }
+  ],
+  "required_exchange_schemas": [
+    "ciw.numerical-heat-source.v1",
+    "ciw.declared-workload-result.v1",
+    "ciw.declared-workload-verification.v1"
+  ],
+  "required_checks": [
+    "exact-evidence-binding",
+    "fixed-native-runtime",
+    "fresh-reproduction-binding",
+    "limited-authority",
+    "independent-integer-jacobi-oracle"
+  ],
+  "refusal_cases": [
+    "malformed-source",
+    "runtime-substitution",
+    "reused-occurrence",
+    "false-independent-verification",
+    "resealed-wrong-numerical-output"
+  ],
+  "limits": {
+    "max_session_bytes": 4194304,
+    "max_steps": 1,
+    "max_evidence": 1
+  },
+  "claim_scope": "computational-conformance-and-replay-binding-only"
+}

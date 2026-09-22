@@ -14,7 +14,7 @@ freshly replayed CIW session bytes. SET's retained record is checked as part of
 conformance, not treated as independent proof. ESM's separate candidate-evidence
 path consumes native CIW bundles; it does not currently consume ICRH reports.
 
-Five compiled profiles inspect CIW instrument sessions. The base
+Seven compiled profiles inspect CIW instrument sessions. The base
 `icrh.telemetry-to-state.v1` covers PPDA → STFE → GSIE; the separate
 `icrh.telemetry-reconciled.v1` adds CBSR `affine-exact.v1`. Both require the
 retained SET verification over the complete operation graph. They pin the
@@ -55,6 +55,12 @@ inside CIW's shared session. It checks shared clock/calibration parameter
 covariance, affine/mean compatibility and exact derived-sample lineage.
 Nominal time-grid semantics stay explicit; this profile does not assert an OIT
 observability assessment, fault isolation or ESM admission.
+
+The [declared workload profiles](docs/DECLARED_WORKLOADS.md) add SRA typed
+schematic assessment and SCR native integer diffusion in the same CIW bench.
+They check retained topology, runtime and occurrence bindings; the SCR profile
+also independently recomputes the bounded integer result. These profiles use
+explicit CIW reproduction records, not SET verification or sensor-fusion claims.
 
 ## What v1 checks
 

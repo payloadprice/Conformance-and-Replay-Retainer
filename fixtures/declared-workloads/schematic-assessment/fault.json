@@ -1,0 +1,1093 @@
+{
+  "schema": "ciw.schematic-assessment-session.v1",
+  "session_id": "session-d669ed34490e43c8b524010ba39d9346",
+  "created_at": "2026-09-22T22:52:44.300129Z",
+  "source": {
+    "experiment_id": "demo-schematic-assessment",
+    "experiment_digest": "sha256:35463473a69f2a86e9aa21d51f3730414ff4933c27e032e84bb496126f42efcb",
+    "evidence": [
+      {
+        "artifact_ref": "sha256:3c595830eeb4f012a93da63857365fd5409cbd17a1a6b438468e6bbaeafd48ce",
+        "sha256": "sha256:3c595830eeb4f012a93da63857365fd5409cbd17a1a6b438468e6bbaeafd48ce",
+        "bytes_b64": "eyJzY2hlbWEiOiAiY2l3LnNjaGVtYXRpYy1hc3Nlc3NtZW50LXNvdXJjZS52MSIsICJleHBlcmltZW50X2lkIjogImRlbW8tc2NoZW1hdGljLWFzc2Vzc21lbnQiLCAiY29uZmlndXJhdGlvbiI6IHsiY29tcGFuaW9uX2V4ZWN1dGlvbiI6ICJub3RfcGVyZm9ybWVkIiwgImNlcnRpZmljYXRlX2F1dGhlbnRpY2F0aW9uIjogIm5vdF9wZXJmb3JtZWQiLCAib2JzZXJ2YWJpbGl0eSI6ICJub3RfZXZhbHVhdGVkIiwgInJldHJpZXZhbCI6ICJkZWNsYXJlZF90d29faG9wX25laWdoYm9yaG9vZCJ9LCAic2NoZW1hdGljIjogeyJzY2hlbWEiOiAiTnNPYnNlcnZhYmlsaXR5U2NoZW1hdGljQDAuMSIsICJtZXRhIjogeyJpZCI6ICJxdWFkcmF0aWNfZHJhZy52MCIsICJzY2hlbWEiOiAiTnNPYnNlcnZhYmlsaXR5U2NoZW1hdGljQDAuMSJ9LCAibm9kZXMiOiBbeyJpZCI6ICJ1IiwgImtpbmQiOiAidmFyaWFibGUiLCAiYXR0cnMiOiB7InJvbGUiOiAiaW5wdXQiLCAidW5pdHMiOiAiTiJ9fSwgeyJpZCI6ICJ4IiwgImtpbmQiOiAidmFyaWFibGUiLCAiYXR0cnMiOiB7InJvbGUiOiAic3RhdGUiLCAidW5pdHMiOiAibS9zIn19LCB7ImlkIjogInhkb3QiLCAia2luZCI6ICJ2YXJpYWJsZSIsICJhdHRycyI6IHsicm9sZSI6ICJzdGF0ZV9kb3QiLCAidW5pdHMiOiAibS9zXjIifX0sIHsiaWQiOiAieSIsICJraW5kIjogInZhcmlhYmxlIiwgImF0dHJzIjogeyJyb2xlIjogIm91dHB1dCIsICJ1bml0cyI6ICJtL3MifX0sIHsiaWQiOiAiZiIsICJraW5kIjogImZ1bmN0aW9uIiwgImF0dHJzIjogeyJjbGFzcyI6ICJub25saW5lYXIiLCAibW9kZWxfcmVmIjogImpzcHQucmVmZXJlbmNlLnF1YWRyYXRpY19kcmFnIiwgInhfc3RhciI6IFsxLjBdLCAiYyI6IDAuNSwgImxhdyI6ICJ4ZG90ID0gdSAtIGMgKiB4ICogYWJzKHgpOyB5ID0geCIsICJjaGFydCI6ICJpZGVudGl0eSIsICJ1bml0cyI6ICJTSSJ9fSwgeyJpZCI6ICJ5U2Vuc29yIiwgImtpbmQiOiAibWVhc3VyZW1lbnQiLCAiYXR0cnMiOiB7InF1YWxpdHkiOiAidW5kZWNsYXJlZCJ9fSwgeyJpZCI6ICJvYnNlcnZlciIsICJraW5kIjogIm9ic2VydmVyIiwgImF0dHJzIjogeyJzdGF0dXMiOiAiVU5SRVNPTFZFRCJ9fV0sICJlZGdlcyI6IFt7ImtpbmQiOiAiaW5wdXQiLCAic3JjIjogInUiLCAiZHN0IjogImYiLCAiYXR0cnMiOiB7fX0sIHsia2luZCI6ICJpbnB1dCIsICJzcmMiOiAieCIsICJkc3QiOiAiZiIsICJhdHRycyI6IHt9fSwgeyJraW5kIjogIm91dHB1dCIsICJzcmMiOiAiZiIsICJkc3QiOiAieGRvdCIsICJhdHRycyI6IHt9fSwgeyJraW5kIjogIm91dHB1dCIsICJzcmMiOiAiZiIsICJkc3QiOiAieSIsICJhdHRycyI6IHt9fSwgeyJraW5kIjogImFjdHVhdGVzIiwgInNyYyI6ICJ1IiwgImRzdCI6ICJmIiwgImF0dHJzIjoge319LCB7ImtpbmQiOiAibWVhc3VyZXMiLCAic3JjIjogInlTZW5zb3IiLCAiZHN0IjogInkiLCAiYXR0cnMiOiB7fX0sIHsia2luZCI6ICJvYnNlcnZlcyIsICJzcmMiOiAib2JzZXJ2ZXIiLCAiZHN0IjogImYiLCAiYXR0cnMiOiB7fX0sIHsia2luZCI6ICJzZW5zZXMiLCAic3JjIjogIm9ic2VydmVyIiwgImRzdCI6ICJ5U2Vuc29yIiwgImF0dHJzIjoge319XX0sICJxdWVyaWVzIjogWyJ4Il19"
+      }
+    ]
+  },
+  "configuration": {
+    "companion_execution": "not_performed",
+    "certificate_authentication": "not_performed",
+    "observability": "not_evaluated",
+    "retrieval": "declared_two_hop_neighborhood"
+  },
+  "runtimes": {
+    "sra": {
+      "schema": "ciw.subprocess-runtime.v1",
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "repository_root": "/workspace/scratch/355d744aca6c/sra",
+      "revision": "a6e79585950bb6860e5edce5ebd2cce39ea481f2",
+      "source_tree": "88def0f08e249af14fbfb0ccf01d4466b11c6c80",
+      "module": "schematics.eligibility",
+      "source_root": "src",
+      "python_executable": "/tmp/ciw-workbench-venv/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "dependencies": {
+        "numpy": "2.4.3",
+        "scipy": null
+      }
+    }
+  },
+  "steps": [
+    {
+      "runtime_ref": "sra",
+      "operation_id": "ciw.schematic-assessment.v1",
+      "execution_id": "execution-c2a60a99164742d0bb2c482c75f194c0",
+      "input_refs": [
+        "sha256:3c595830eeb4f012a93da63857365fd5409cbd17a1a6b438468e6bbaeafd48ce"
+      ],
+      "request": {
+        "schema": "ciw.schematic-assessment-source.v1",
+        "experiment_id": "demo-schematic-assessment",
+        "configuration": {
+          "companion_execution": "not_performed",
+          "certificate_authentication": "not_performed",
+          "observability": "not_evaluated",
+          "retrieval": "declared_two_hop_neighborhood"
+        },
+        "schematic": {
+          "schema": "NsObservabilitySchematic@0.1",
+          "meta": {
+            "id": "quadratic_drag.v0",
+            "schema": "NsObservabilitySchematic@0.1"
+          },
+          "nodes": [
+            {
+              "id": "u",
+              "kind": "variable",
+              "attrs": {
+                "role": "input",
+                "units": "N"
+              }
+            },
+            {
+              "id": "x",
+              "kind": "variable",
+              "attrs": {
+                "role": "state",
+                "units": "m/s"
+              }
+            },
+            {
+              "id": "xdot",
+              "kind": "variable",
+              "attrs": {
+                "role": "state_dot",
+                "units": "m/s^2"
+              }
+            },
+            {
+              "id": "y",
+              "kind": "variable",
+              "attrs": {
+                "role": "output",
+                "units": "m/s"
+              }
+            },
+            {
+              "id": "f",
+              "kind": "function",
+              "attrs": {
+                "class": "nonlinear",
+                "model_ref": "jspt.reference.quadratic_drag",
+                "x_star": [
+                  1.0
+                ],
+                "c": 0.5,
+                "law": "xdot = u - c * x * abs(x); y = x",
+                "chart": "identity",
+                "units": "SI"
+              }
+            },
+            {
+              "id": "ySensor",
+              "kind": "measurement",
+              "attrs": {
+                "quality": "undeclared"
+              }
+            },
+            {
+              "id": "observer",
+              "kind": "observer",
+              "attrs": {
+                "status": "UNRESOLVED"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "kind": "input",
+              "src": "u",
+              "dst": "f",
+              "attrs": {}
+            },
+            {
+              "kind": "input",
+              "src": "x",
+              "dst": "f",
+              "attrs": {}
+            },
+            {
+              "kind": "output",
+              "src": "f",
+              "dst": "xdot",
+              "attrs": {}
+            },
+            {
+              "kind": "output",
+              "src": "f",
+              "dst": "y",
+              "attrs": {}
+            },
+            {
+              "kind": "actuates",
+              "src": "u",
+              "dst": "f",
+              "attrs": {}
+            },
+            {
+              "kind": "measures",
+              "src": "ySensor",
+              "dst": "y",
+              "attrs": {}
+            },
+            {
+              "kind": "observes",
+              "src": "observer",
+              "dst": "f",
+              "attrs": {}
+            },
+            {
+              "kind": "senses",
+              "src": "observer",
+              "dst": "ySensor",
+              "attrs": {}
+            }
+          ]
+        },
+        "queries": [
+          "x"
+        ]
+      },
+      "request_sha256": "sha256:35463473a69f2a86e9aa21d51f3730414ff4933c27e032e84bb496126f42efcb",
+      "result": {
+        "schema": "ciw.declared-workload-result.v1",
+        "operation_id": "ciw.schematic-assessment.v1",
+        "execution_ref": "execution-c2a60a99164742d0bb2c482c75f194c0",
+        "input_refs": [
+          "sha256:3c595830eeb4f012a93da63857365fd5409cbd17a1a6b438468e6bbaeafd48ce"
+        ],
+        "data": {
+          "decisions": [
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "declared nonlinear map with model_ref and x_star",
+              "status": "ELIGIBLE",
+              "tool": "jspt.jacobian_at"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "local validity is a JSPT experiment, not a schematic color",
+              "status": "ELIGIBLE",
+              "tool": "jspt.sweep_perturbation_scale"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "identity chart or missing T,S; no transport to check",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.check_coordinate_consistency"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.local_structure"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.first_order_covariance"
+            },
+            {
+              "node_id": "f",
+              "owner": "plsr",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "lyapunov.evaluate"
+            },
+            {
+              "node_id": "ySensor",
+              "owner": "rci",
+              "reason": "measurement has no rci_digest; do not invent a sample",
+              "status": "NOT_ELIGIBLE",
+              "tool": "rci.bind"
+            }
+          ],
+          "neighborhoods": {
+            "x": [
+              "f",
+              "observer",
+              "u",
+              "x",
+              "xdot",
+              "y"
+            ]
+          },
+          "next_step": "declare sensor quality or bind RCI digest on ySensor",
+          "schematic": {
+            "edges": [
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "input",
+                "src": "u"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "input",
+                "src": "x"
+              },
+              {
+                "attrs": {},
+                "dst": "xdot",
+                "kind": "output",
+                "src": "f"
+              },
+              {
+                "attrs": {},
+                "dst": "y",
+                "kind": "output",
+                "src": "f"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "actuates",
+                "src": "u"
+              },
+              {
+                "attrs": {},
+                "dst": "y",
+                "kind": "measures",
+                "src": "ySensor"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "observes",
+                "src": "observer"
+              }
+            ],
+            "meta": {
+              "id": "quadratic_drag.v0",
+              "schema": "NsObservabilitySchematic@0.1"
+            },
+            "nodes": [
+              {
+                "attrs": {
+                  "role": "input",
+                  "units": "N"
+                },
+                "id": "u",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "state",
+                  "units": "m/s"
+                },
+                "id": "x",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "state_dot",
+                  "units": "m/s^2"
+                },
+                "id": "xdot",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "output",
+                  "units": "m/s"
+                },
+                "id": "y",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "c": 0.5,
+                  "chart": "identity",
+                  "class": "nonlinear",
+                  "law": "xdot = u - c * x * abs(x); y = x",
+                  "model_ref": "jspt.reference.quadratic_drag",
+                  "units": "SI",
+                  "x_star": [
+                    1.0
+                  ]
+                },
+                "id": "f",
+                "kind": "function"
+              },
+              {
+                "attrs": {
+                  "quality": "undeclared"
+                },
+                "id": "ySensor",
+                "kind": "measurement"
+              },
+              {
+                "attrs": {
+                  "status": "UNRESOLVED"
+                },
+                "id": "observer",
+                "kind": "observer"
+              }
+            ],
+            "schema": "NsObservabilitySchematic@0.1"
+          }
+        },
+        "authority": {
+          "state_admission": "not_performed",
+          "sensor_fusion": "not_performed",
+          "physical_truth": "not_established"
+        },
+        "result_id": "sha256:f00077a35fb8eef3d0dd69578b8608517c62fa3fadd89e69e02044496aec49f8"
+      },
+      "result_sha256": "sha256:8a3121c9bf79599584d2dd23774a071f927d135613b393a11a2a164ea6de2948",
+      "result_id": "sha256:f00077a35fb8eef3d0dd69578b8608517c62fa3fadd89e69e02044496aec49f8",
+      "numerical_result": {
+        "operation_id": "ciw.schematic-assessment.v1",
+        "data": {
+          "decisions": [
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "declared nonlinear map with model_ref and x_star",
+              "status": "ELIGIBLE",
+              "tool": "jspt.jacobian_at"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "local validity is a JSPT experiment, not a schematic color",
+              "status": "ELIGIBLE",
+              "tool": "jspt.sweep_perturbation_scale"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "identity chart or missing T,S; no transport to check",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.check_coordinate_consistency"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.local_structure"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.first_order_covariance"
+            },
+            {
+              "node_id": "f",
+              "owner": "plsr",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "lyapunov.evaluate"
+            },
+            {
+              "node_id": "ySensor",
+              "owner": "rci",
+              "reason": "measurement has no rci_digest; do not invent a sample",
+              "status": "NOT_ELIGIBLE",
+              "tool": "rci.bind"
+            }
+          ],
+          "neighborhoods": {
+            "x": [
+              "f",
+              "observer",
+              "u",
+              "x",
+              "xdot",
+              "y"
+            ]
+          },
+          "next_step": "declare sensor quality or bind RCI digest on ySensor",
+          "schematic": {
+            "edges": [
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "input",
+                "src": "u"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "input",
+                "src": "x"
+              },
+              {
+                "attrs": {},
+                "dst": "xdot",
+                "kind": "output",
+                "src": "f"
+              },
+              {
+                "attrs": {},
+                "dst": "y",
+                "kind": "output",
+                "src": "f"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "actuates",
+                "src": "u"
+              },
+              {
+                "attrs": {},
+                "dst": "y",
+                "kind": "measures",
+                "src": "ySensor"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "observes",
+                "src": "observer"
+              }
+            ],
+            "meta": {
+              "id": "quadratic_drag.v0",
+              "schema": "NsObservabilitySchematic@0.1"
+            },
+            "nodes": [
+              {
+                "attrs": {
+                  "role": "input",
+                  "units": "N"
+                },
+                "id": "u",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "state",
+                  "units": "m/s"
+                },
+                "id": "x",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "state_dot",
+                  "units": "m/s^2"
+                },
+                "id": "xdot",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "output",
+                  "units": "m/s"
+                },
+                "id": "y",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "c": 0.5,
+                  "chart": "identity",
+                  "class": "nonlinear",
+                  "law": "xdot = u - c * x * abs(x); y = x",
+                  "model_ref": "jspt.reference.quadratic_drag",
+                  "units": "SI",
+                  "x_star": [
+                    1.0
+                  ]
+                },
+                "id": "f",
+                "kind": "function"
+              },
+              {
+                "attrs": {
+                  "quality": "undeclared"
+                },
+                "id": "ySensor",
+                "kind": "measurement"
+              },
+              {
+                "attrs": {
+                  "status": "UNRESOLVED"
+                },
+                "id": "observer",
+                "kind": "observer"
+              }
+            ],
+            "schema": "NsObservabilitySchematic@0.1"
+          }
+        }
+      },
+      "numerical_result_id": "sha256:8e399b254713495b1dca8214627839d8b6ce2afb9af5dc11f69f40cfd674284c"
+    }
+  ],
+  "bundle_digest": "sha256:cc7506f6cae2238435568c5f3f68100e2f95c78bbb12c4e6dc1e9919919ed61a",
+  "verification": {
+    "schema": "ciw.declared-workload-verification.v1",
+    "subject_ref": "sha256:cc7506f6cae2238435568c5f3f68100e2f95c78bbb12c4e6dc1e9919919ed61a",
+    "outcome": "passed",
+    "independent": false,
+    "method": "same_runtime_fresh_occurrence_reproduction",
+    "runtime_digest": "sha256:a03b2a8dc0fb09991615da1976364281cf2f6ce317b0cf37dbecf64e5a294b5b",
+    "reproduction": {
+      "runtime_ref": "sra",
+      "operation_id": "ciw.schematic-assessment.v1",
+      "execution_id": "execution-50d91619b74546f2942b91adf6ed14a4",
+      "input_refs": [
+        "sha256:3c595830eeb4f012a93da63857365fd5409cbd17a1a6b438468e6bbaeafd48ce"
+      ],
+      "request": {
+        "schema": "ciw.schematic-assessment-source.v1",
+        "experiment_id": "demo-schematic-assessment",
+        "configuration": {
+          "companion_execution": "not_performed",
+          "certificate_authentication": "not_performed",
+          "observability": "not_evaluated",
+          "retrieval": "declared_two_hop_neighborhood"
+        },
+        "schematic": {
+          "schema": "NsObservabilitySchematic@0.1",
+          "meta": {
+            "id": "quadratic_drag.v0",
+            "schema": "NsObservabilitySchematic@0.1"
+          },
+          "nodes": [
+            {
+              "id": "u",
+              "kind": "variable",
+              "attrs": {
+                "role": "input",
+                "units": "N"
+              }
+            },
+            {
+              "id": "x",
+              "kind": "variable",
+              "attrs": {
+                "role": "state",
+                "units": "m/s"
+              }
+            },
+            {
+              "id": "xdot",
+              "kind": "variable",
+              "attrs": {
+                "role": "state_dot",
+                "units": "m/s^2"
+              }
+            },
+            {
+              "id": "y",
+              "kind": "variable",
+              "attrs": {
+                "role": "output",
+                "units": "m/s"
+              }
+            },
+            {
+              "id": "f",
+              "kind": "function",
+              "attrs": {
+                "class": "nonlinear",
+                "model_ref": "jspt.reference.quadratic_drag",
+                "x_star": [
+                  1.0
+                ],
+                "c": 0.5,
+                "law": "xdot = u - c * x * abs(x); y = x",
+                "chart": "identity",
+                "units": "SI"
+              }
+            },
+            {
+              "id": "ySensor",
+              "kind": "measurement",
+              "attrs": {
+                "quality": "undeclared"
+              }
+            },
+            {
+              "id": "observer",
+              "kind": "observer",
+              "attrs": {
+                "status": "UNRESOLVED"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "kind": "input",
+              "src": "u",
+              "dst": "f",
+              "attrs": {}
+            },
+            {
+              "kind": "input",
+              "src": "x",
+              "dst": "f",
+              "attrs": {}
+            },
+            {
+              "kind": "output",
+              "src": "f",
+              "dst": "xdot",
+              "attrs": {}
+            },
+            {
+              "kind": "output",
+              "src": "f",
+              "dst": "y",
+              "attrs": {}
+            },
+            {
+              "kind": "actuates",
+              "src": "u",
+              "dst": "f",
+              "attrs": {}
+            },
+            {
+              "kind": "measures",
+              "src": "ySensor",
+              "dst": "y",
+              "attrs": {}
+            },
+            {
+              "kind": "observes",
+              "src": "observer",
+              "dst": "f",
+              "attrs": {}
+            },
+            {
+              "kind": "senses",
+              "src": "observer",
+              "dst": "ySensor",
+              "attrs": {}
+            }
+          ]
+        },
+        "queries": [
+          "x"
+        ]
+      },
+      "request_sha256": "sha256:35463473a69f2a86e9aa21d51f3730414ff4933c27e032e84bb496126f42efcb",
+      "result": {
+        "schema": "ciw.declared-workload-result.v1",
+        "operation_id": "ciw.schematic-assessment.v1",
+        "execution_ref": "execution-50d91619b74546f2942b91adf6ed14a4",
+        "input_refs": [
+          "sha256:3c595830eeb4f012a93da63857365fd5409cbd17a1a6b438468e6bbaeafd48ce"
+        ],
+        "data": {
+          "decisions": [
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "declared nonlinear map with model_ref and x_star",
+              "status": "ELIGIBLE",
+              "tool": "jspt.jacobian_at"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "local validity is a JSPT experiment, not a schematic color",
+              "status": "ELIGIBLE",
+              "tool": "jspt.sweep_perturbation_scale"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "identity chart or missing T,S; no transport to check",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.check_coordinate_consistency"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.local_structure"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.first_order_covariance"
+            },
+            {
+              "node_id": "f",
+              "owner": "plsr",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "lyapunov.evaluate"
+            },
+            {
+              "node_id": "ySensor",
+              "owner": "rci",
+              "reason": "measurement has no rci_digest; do not invent a sample",
+              "status": "NOT_ELIGIBLE",
+              "tool": "rci.bind"
+            }
+          ],
+          "neighborhoods": {
+            "x": [
+              "f",
+              "observer",
+              "u",
+              "x",
+              "xdot",
+              "y"
+            ]
+          },
+          "next_step": "declare sensor quality or bind RCI digest on ySensor",
+          "schematic": {
+            "edges": [
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "input",
+                "src": "u"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "input",
+                "src": "x"
+              },
+              {
+                "attrs": {},
+                "dst": "xdot",
+                "kind": "output",
+                "src": "f"
+              },
+              {
+                "attrs": {},
+                "dst": "y",
+                "kind": "output",
+                "src": "f"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "actuates",
+                "src": "u"
+              },
+              {
+                "attrs": {},
+                "dst": "y",
+                "kind": "measures",
+                "src": "ySensor"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "observes",
+                "src": "observer"
+              }
+            ],
+            "meta": {
+              "id": "quadratic_drag.v0",
+              "schema": "NsObservabilitySchematic@0.1"
+            },
+            "nodes": [
+              {
+                "attrs": {
+                  "role": "input",
+                  "units": "N"
+                },
+                "id": "u",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "state",
+                  "units": "m/s"
+                },
+                "id": "x",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "state_dot",
+                  "units": "m/s^2"
+                },
+                "id": "xdot",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "output",
+                  "units": "m/s"
+                },
+                "id": "y",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "c": 0.5,
+                  "chart": "identity",
+                  "class": "nonlinear",
+                  "law": "xdot = u - c * x * abs(x); y = x",
+                  "model_ref": "jspt.reference.quadratic_drag",
+                  "units": "SI",
+                  "x_star": [
+                    1.0
+                  ]
+                },
+                "id": "f",
+                "kind": "function"
+              },
+              {
+                "attrs": {
+                  "quality": "undeclared"
+                },
+                "id": "ySensor",
+                "kind": "measurement"
+              },
+              {
+                "attrs": {
+                  "status": "UNRESOLVED"
+                },
+                "id": "observer",
+                "kind": "observer"
+              }
+            ],
+            "schema": "NsObservabilitySchematic@0.1"
+          }
+        },
+        "authority": {
+          "state_admission": "not_performed",
+          "sensor_fusion": "not_performed",
+          "physical_truth": "not_established"
+        },
+        "result_id": "sha256:005f63da8abbe907223978beac82a1d33d1cf5d1858fcb278f2a0b12cf9d6f4b"
+      },
+      "result_sha256": "sha256:11f7ef636352f96dfc18951a004892f6a2c2307cf57c157b37b06742c24fee60",
+      "result_id": "sha256:005f63da8abbe907223978beac82a1d33d1cf5d1858fcb278f2a0b12cf9d6f4b",
+      "numerical_result": {
+        "operation_id": "ciw.schematic-assessment.v1",
+        "data": {
+          "decisions": [
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "declared nonlinear map with model_ref and x_star",
+              "status": "ELIGIBLE",
+              "tool": "jspt.jacobian_at"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "local validity is a JSPT experiment, not a schematic color",
+              "status": "ELIGIBLE",
+              "tool": "jspt.sweep_perturbation_scale"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "identity chart or missing T,S; no transport to check",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.check_coordinate_consistency"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.local_structure"
+            },
+            {
+              "node_id": "f",
+              "owner": "jspt",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "jspt.first_order_covariance"
+            },
+            {
+              "node_id": "f",
+              "owner": "plsr",
+              "reason": "no non-fixture sampled JSPT A on this function",
+              "status": "NOT_ELIGIBLE",
+              "tool": "lyapunov.evaluate"
+            },
+            {
+              "node_id": "ySensor",
+              "owner": "rci",
+              "reason": "measurement has no rci_digest; do not invent a sample",
+              "status": "NOT_ELIGIBLE",
+              "tool": "rci.bind"
+            }
+          ],
+          "neighborhoods": {
+            "x": [
+              "f",
+              "observer",
+              "u",
+              "x",
+              "xdot",
+              "y"
+            ]
+          },
+          "next_step": "declare sensor quality or bind RCI digest on ySensor",
+          "schematic": {
+            "edges": [
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "input",
+                "src": "u"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "input",
+                "src": "x"
+              },
+              {
+                "attrs": {},
+                "dst": "xdot",
+                "kind": "output",
+                "src": "f"
+              },
+              {
+                "attrs": {},
+                "dst": "y",
+                "kind": "output",
+                "src": "f"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "actuates",
+                "src": "u"
+              },
+              {
+                "attrs": {},
+                "dst": "y",
+                "kind": "measures",
+                "src": "ySensor"
+              },
+              {
+                "attrs": {},
+                "dst": "f",
+                "kind": "observes",
+                "src": "observer"
+              }
+            ],
+            "meta": {
+              "id": "quadratic_drag.v0",
+              "schema": "NsObservabilitySchematic@0.1"
+            },
+            "nodes": [
+              {
+                "attrs": {
+                  "role": "input",
+                  "units": "N"
+                },
+                "id": "u",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "state",
+                  "units": "m/s"
+                },
+                "id": "x",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "state_dot",
+                  "units": "m/s^2"
+                },
+                "id": "xdot",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "role": "output",
+                  "units": "m/s"
+                },
+                "id": "y",
+                "kind": "variable"
+              },
+              {
+                "attrs": {
+                  "c": 0.5,
+                  "chart": "identity",
+                  "class": "nonlinear",
+                  "law": "xdot = u - c * x * abs(x); y = x",
+                  "model_ref": "jspt.reference.quadratic_drag",
+                  "units": "SI",
+                  "x_star": [
+                    1.0
+                  ]
+                },
+                "id": "f",
+                "kind": "function"
+              },
+              {
+                "attrs": {
+                  "quality": "undeclared"
+                },
+                "id": "ySensor",
+                "kind": "measurement"
+              },
+              {
+                "attrs": {
+                  "status": "UNRESOLVED"
+                },
+                "id": "observer",
+                "kind": "observer"
+              }
+            ],
+            "schema": "NsObservabilitySchematic@0.1"
+          }
+        }
+      },
+      "numerical_result_id": "sha256:8e399b254713495b1dca8214627839d8b6ce2afb9af5dc11f69f40cfd674284c"
+    },
+    "authority": {
+      "state_admission": "not_performed",
+      "sensor_fusion": "not_performed",
+      "physical_truth": "not_established"
+    },
+    "verification_id": "sha256:3277f93895e0e0b0e083967f8ffdfea88bad5c4077a259bb4e1bd3ff49e0fb63"
+  }
+}

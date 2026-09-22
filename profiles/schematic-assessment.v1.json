@@ -1,0 +1,51 @@
+{
+  "schema": "icrh.instrument-profile.v1",
+  "profile_id": "icrh.schematic-assessment.v1",
+  "profile_revision": "1.0.0",
+  "subject_schema": "ciw.schematic-assessment-session.v1",
+  "engine_id": "ciw.schematic-assessment.v1",
+  "required_runtime_roles": [
+    "sra"
+  ],
+  "runtime_requirements": {
+    "sra": {
+      "revision": "a6e79585950bb6860e5edce5ebd2cce39ea481f2",
+      "module": "schematics.eligibility",
+      "source_root": "src"
+    }
+  },
+  "ordered_steps": [
+    {
+      "runtime_ref": "sra",
+      "operation_id": "ciw.schematic-assessment.v1",
+      "output_identity_field": "result_id",
+      "input_from": "evidence[0]",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    }
+  ],
+  "required_exchange_schemas": [
+    "ciw.schematic-assessment-source.v1",
+    "ciw.declared-workload-result.v1",
+    "ciw.declared-workload-verification.v1"
+  ],
+  "required_checks": [
+    "exact-evidence-binding",
+    "fixed-native-runtime",
+    "fresh-reproduction-binding",
+    "limited-authority",
+    "declared-topology-retention"
+  ],
+  "refusal_cases": [
+    "malformed-source",
+    "runtime-substitution",
+    "reused-occurrence",
+    "false-independent-verification",
+    "changed-declared-topology"
+  ],
+  "limits": {
+    "max_session_bytes": 4194304,
+    "max_steps": 1,
+    "max_evidence": 1
+  },
+  "claim_scope": "computational-conformance-and-replay-binding-only"
+}

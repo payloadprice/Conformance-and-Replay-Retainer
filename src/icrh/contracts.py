@@ -158,6 +158,13 @@ def validate_profile(profile: Any) -> dict[str, Any]:
     )
     if profile["schema"] != PROFILE_SCHEMA:
         raise ContractRefusal("unsupported instrument profile schema")
+    from .declared_profiles import profiles
+    declared = profiles()
+    if isinstance(profile["profile_id"], str) and profile["profile_id"] in declared:
+        from .canonical import canonical
+        if canonical(profile) != canonical(declared[profile["profile_id"]]):
+            raise ContractRefusal("declared workload profile differs from its fixed reviewed contract")
+        return profile
     if (not isinstance(profile["profile_id"], str)
             or profile["profile_id"] not in {V1_PROFILE_ID, RECONCILED_PROFILE_ID, calibrated.PROFILE_ID, identified.PROFILE_ID, window.PROFILE_ID}
             or profile["profile_revision"] != V1_PROFILE_REVISION):
