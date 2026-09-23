@@ -2,12 +2,17 @@
 
 ICRH v1 is intentionally narrow.
 
-- Its ten compiled profiles cover the bounded telemetry/process, window,
+- Its twelve compiled profiles cover the bounded telemetry/process, window,
   observation-design, schematic, integer-heat, native companion, IFC-quantity
-  and offline acquisition paths described in the profile guides.
+  offline acquisition, acquired-window and residual-monitor paths described
+  in the profile guides.
 - Replay comparisons preserve provider-owned numerical projections. The heat,
   companion and BIM profiles additionally apply narrowly specified independent
   arithmetic oracles; acquisition checks reconstruct native record lineage.
+  Residual monitoring checks scalar OIT, retained prior innovations, declared
+  covariance and FDIR/CUSUM relations. Unknown temporal dependence does not
+  establish alarm probability or physical drift, and an OIT hold does not
+  advance the CUSUM state.
   These checks do not repair retained values or establish physical truth.
 - It does not execute a session, profile or artifact. CIW runs providers under
   its pinned subprocess rules and explicit operator checkout bindings.

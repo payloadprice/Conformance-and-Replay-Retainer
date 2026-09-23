@@ -1,0 +1,64 @@
+{
+  "schema": "icrh.instrument-profile.v1",
+  "profile_id": "icrh.residual-monitor.v1",
+  "profile_revision": "1.0.0",
+  "subject_schema": "ciw.residual-monitor-session.v1",
+  "engine_id": "ciw.residual-monitor.v1",
+  "required_runtime_roles": [
+    "oit",
+    "fdir"
+  ],
+  "runtime_requirements": {
+    "oit": {
+      "revision": "db4c564bddbe1911f96585bd18f58659a0026fb7",
+      "module": "oit.diagnostics",
+      "source_root": "src"
+    },
+    "fdir": {
+      "revision": "29e4b306492b793487d47a96b97a56548217aa12",
+      "module": "fdir.diagnostics",
+      "source_root": "src"
+    }
+  },
+  "ordered_steps": [
+    {
+      "runtime_ref": "fdir",
+      "operation_id": "ciw.residual-monitor.v1",
+      "output_identity_field": "result_id",
+      "input_from": "evidence[0]+retained-window-results",
+      "occurrence_result_identity": "occurrence_bound_fresh"
+    }
+  ],
+  "required_exchange_schemas": [
+    "ciw.residual-monitor-source.v1",
+    "ciw.calibrated-window-session.v1",
+    "ciw.declared-workload-result.v1",
+    "ciw.declared-workload-verification.v1"
+  ],
+  "required_checks": [
+    "retained-window-identity-and-order",
+    "source-and-observation-alias-refusal",
+    "scalar-oit-rank-and-conditioning",
+    "retained-prior-innovation-and-covariance",
+    "scalar-nis-and-cusum-oracles",
+    "unknown-dependence-ambiguity",
+    "held-window-does-not-advance-cusum",
+    "fresh-diagnostic-reproduction"
+  ],
+  "refusal_cases": [
+    "window-alias-reuse",
+    "event-time-reordering",
+    "innovation-covariance-substitution",
+    "false-observability",
+    "held-window-promoted",
+    "false-alarm-probability-invented",
+    "unique-fault-with-unknown-dependence",
+    "cusum-recurrence-tamper"
+  ],
+  "limits": {
+    "max_session_bytes": 4194304,
+    "max_steps": 1,
+    "max_evidence": 1
+  },
+  "claim_scope": "computational-conformance-and-replay-binding-only"
+}

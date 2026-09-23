@@ -14,7 +14,7 @@ freshly replayed CIW session bytes. SET's retained record is checked as part of
 conformance, not treated as independent proof. ESM's separate candidate-evidence
 path consumes native CIW bundles; it does not currently consume ICRH reports.
 
-Ten compiled profiles inspect CIW instrument sessions. The base
+Twelve compiled profiles inspect CIW instrument sessions. The base
 `icrh.telemetry-to-state.v1` covers PPDA → STFE → GSIE; the separate
 `icrh.telemetry-reconciled.v1` adds CBSR `affine-exact.v1`. Both require the
 retained SET verification over the complete operation graph. They pin the
@@ -167,6 +167,12 @@ The normal inspect command refuses that output before replay.
 
 See [the contract](docs/CONTRACT.md), [the telemetry profile](docs/TELEMETRY_PROFILE.md), [stack role](docs/STACK_ROLE.md), and [limits](docs/LIMITS.md).
 
+The [acquired streaming profiles](docs/ACQUIRED_STREAM.md) connect retained PPDA
+rows to calibrated windows and inspect OIT-gated FDIR residual/CUSUM monitoring.
+Both use the shared `icrh workbench inspect/compare` interface. Their checks
+preserve the child SET verification scope, declared covariance and ambiguity
+when fault or temporal dependence is unknown.
+
 ## Verification
 
 ```sh
@@ -175,6 +181,7 @@ python scripts/check_pinned_telemetry.py
 python scripts/check_pinned_reconciliation.py
 python scripts/check_pinned_cross_instrument.py
 python scripts/check_pinned_calibrated_observable.py
+python scripts/check_pinned_acquired_stream.py
 ```
 
 The integration scripts are explicitly invoked, reviewed test programs; they

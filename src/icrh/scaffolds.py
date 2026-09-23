@@ -129,6 +129,8 @@ def workload_catalog() -> dict[str, Any]:
                 "icrh.calibrated-window-to-state.v1", "icrh.schematic-assessment.v1", "icrh.numerical-heat.v1"]
     from .integrated_profiles import profiles as integrated_profiles
     profiles.extend(integrated_profiles())
+    from .stream_profiles import profiles as stream_profiles
+    profiles.extend(stream_profiles())
     catalog = {
         "schema": CATALOG_SCHEMA,
         "claim_scope": "package-capability-metadata-only",

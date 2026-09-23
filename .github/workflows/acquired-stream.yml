@@ -1,0 +1,22 @@
+name: Pinned acquired stream conformance
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acquired-stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]' 'setuptools>=77' wheel
+      - name: Execute pinned native acquired stream and independently inspect results
+        run: python scripts/check_pinned_acquired_stream.py

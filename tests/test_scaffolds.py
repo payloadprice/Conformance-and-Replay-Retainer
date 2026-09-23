@@ -56,6 +56,8 @@ def test_catalog_profiles_are_present_and_validated_by_the_compiled_engine():
              "icrh.schematic-assessment.v1": "schematic-assessment.v1.json", "icrh.numerical-heat.v1": "numerical-heat.v1.json"}
     from icrh.integrated_profiles import PINS
     files.update({"icrh." + kind + ".v1": kind + ".v1.json" for kind in PINS})
+    from icrh.stream_profiles import KINDS
+    files.update({"icrh." + kind + ".v1": kind + ".v1.json" for kind in KINDS})
     for item in catalog["profiles"]:
         profile = bounded_json((ROOT / "profiles" / files[item["profile_id"]]).read_bytes())
         assert validate_profile(profile)["profile_id"] == item["profile_id"]
