@@ -10,7 +10,7 @@
     "profile_id": {"type": "string", "minLength": 1},
     "profile_revision": {"type": "string", "minLength": 1},
     "subject_schema": {"type": "string", "minLength": 1},
-    "engine_id": {"enum": ["ciw.telemetry.v1", "ciw.calibrated-observable.v1", "ciw.identified-design.v1", "ciw.calibrated-window.v1", "ciw.schematic-assessment.v1", "ciw.numerical-heat.v1"]},
+    "engine_id": {"enum": ["ciw.telemetry.v1", "ciw.calibrated-observable.v1", "ciw.identified-design.v1", "ciw.calibrated-window.v1", "ciw.schematic-assessment.v1", "ciw.numerical-heat.v1", "ciw.bim-quantity.v1", "ciw.schematic-companions.v1", "ciw.acquired-dataset.v1"]},
     "required_runtime_roles": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
     "runtime_requirements": {"type": "object"},
     "ordered_steps": {"type": "array", "items": {"$ref": "#/$defs/step"}},

@@ -1,0 +1,69 @@
+{
+  "claim_scope": "computational-conformance-and-replay-binding-only",
+  "engine_id": "ciw.schematic-companions.v1",
+  "limits": {
+    "max_evidence": 1,
+    "max_session_bytes": 4194304,
+    "max_steps": 1
+  },
+  "ordered_steps": [
+    {
+      "input_from": "evidence[0]+retained-assessment.result_id",
+      "occurrence_result_identity": "occurrence_bound_fresh",
+      "operation_id": "ciw.schematic-companions.v1",
+      "output_identity_field": "result_id",
+      "runtime_ref": "sra"
+    }
+  ],
+  "profile_id": "icrh.schematic-companions.v1",
+  "profile_revision": "1.0.0",
+  "refusal_cases": [
+    "runtime-substitution",
+    "reused-occurrence",
+    "false-independent-verification",
+    "resealed-native-binding-tamper",
+    "upstream-substitution",
+    "stale-jacobian-reuse",
+    "invented-covariance",
+    "nonlinear-stability-promotion"
+  ],
+  "required_checks": [
+    "exact-source-bytes",
+    "all-native-provider-pins",
+    "fresh-native-occurrence",
+    "limited-authority",
+    "retained-upstream-assessment",
+    "native-jacobian-declaration-binding",
+    "scalar-derivative-covariance-and-lyapunov-oracles",
+    "history-preserving-numerical-projection"
+  ],
+  "required_exchange_schemas": [
+    "ciw.schematic-companions-source.v1",
+    "ciw.declared-workload-result.v1",
+    "ciw.declared-workload-verification.v1"
+  ],
+  "required_runtime_roles": [
+    "sra",
+    "jspt",
+    "plsr"
+  ],
+  "runtime_requirements": {
+    "jspt": {
+      "module": "sensitivity.jacobian",
+      "revision": "7399ab03087b27683620b4c57f97b2ac14546c7f",
+      "source_root": "src"
+    },
+    "plsr": {
+      "module": "lyapunov.runtime",
+      "revision": "9d0e7b4a1162e038150a71c63d986945d78135d4",
+      "source_root": "src"
+    },
+    "sra": {
+      "module": "schematics.eligibility",
+      "revision": "a6e79585950bb6860e5edce5ebd2cce39ea481f2",
+      "source_root": "src"
+    }
+  },
+  "schema": "icrh.instrument-profile.v1",
+  "subject_schema": "ciw.schematic-companions-session.v1"
+}

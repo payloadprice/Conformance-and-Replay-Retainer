@@ -2,8 +2,9 @@
 
 The catalog is package-capability metadata. It is neither a live CI status nor
 evidence that a supplied instrument result conforms. `icrh catalog` lists the
-four compiled instrument profiles, the provider-owned cross-case validation suite,
-and three explicitly unavailable harness specifications.
+ten compiled instrument profiles, a read-only geographic view check, the
+provider-owned cross-case validation suite, and three explicitly unavailable
+harness specifications.
 
 | Scaffold | Existing upstream capability | Missing ICRH work |
 |---|---|---|

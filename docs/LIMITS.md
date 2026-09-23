@@ -2,13 +2,13 @@
 
 ICRH v1 is intentionally narrow.
 
-- It supports two compiled scalar CIW telemetry profiles: base estimation and
-  estimation followed by declared affine-exact reconciliation. A third,
-  calibrated-observable profile checks the bounded two-channel process chain.
-  A fourth connects that retained chain to an identified point model and
-  budgeted next-observation advice with explicit conditional uncertainty.
-- It compares provider-owned numerical projections byte-for-byte. It does not
-  choose tolerances, perform a numerical oracle calculation or repair values.
+- Its ten compiled profiles cover the bounded telemetry/process, window,
+  observation-design, schematic, integer-heat, native companion, IFC-quantity
+  and offline acquisition paths described in the profile guides.
+- Replay comparisons preserve provider-owned numerical projections. The heat,
+  companion and BIM profiles additionally apply narrowly specified independent
+  arithmetic oracles; acquisition checks reconstruct native record lineage.
+  These checks do not repair retained values or establish physical truth.
 - It does not execute a session, profile or artifact. CIW runs providers under
   its pinned subprocess rules and explicit operator checkout bindings.
 - A retained CIW session does not identify the CIW orchestration source tree.

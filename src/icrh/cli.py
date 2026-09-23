@@ -78,6 +78,8 @@ def _parser() -> argparse.ArgumentParser:
         operation.add_argument("--session", required=True)
         if action == "compare":
             operation.add_argument("--replayed-session", required=True)
+    spatial = subparsers.add_parser("spatial-view", help="inspect a retained read-only geographic view without executing GSV")
+    spatial.add_argument("--view", required=True)
 
     fault = subparsers.add_parser("fault", help="apply a named synthetic test fault")
     fault_sub = fault.add_subparsers(dest="fault_command", required=True)
@@ -105,15 +107,25 @@ def main(argv: list[str] | None = None) -> int:
             _, profile = _json(args.profile)
             _emit({"status": "conformant", "profile": validate_profile(profile)})
             return 0
+        if args.command == "spatial-view":
+            from .spatial import inspect_spatial_view
+            raw, value = _json(args.view)
+            _emit(inspect_spatial_view(value, subject_bytes=raw))
+            return 0
         if args.command == "workbench":
             from .declared import inspect_declared_session, compare_declared_replay
+            from .integrated import inspect_integrated_session, compare_integrated_replay
+            from .integrated_profiles import profiles as integrated_profiles
             _, profile = _json(args.profile)
+            integrated = profile.get("profile_id") in integrated_profiles()
+            inspect_session = inspect_integrated_session if integrated else inspect_declared_session
+            compare_session = compare_integrated_replay if integrated else compare_declared_replay
             original_bytes, original = _json(args.session)
             if args.workbench_command == "inspect":
-                _emit(inspect_declared_session(profile, original, subject_bytes=original_bytes))
+                _emit(inspect_session(profile, original, subject_bytes=original_bytes))
             else:
                 replay_bytes, replay = _json(args.replayed_session)
-                _emit(compare_declared_replay(profile, original, original_bytes, replay, replay_bytes))
+                _emit(compare_session(profile, original, original_bytes, replay, replay_bytes))
             return 0
         if args.command == "telemetry":
             _, profile = _json(args.profile)

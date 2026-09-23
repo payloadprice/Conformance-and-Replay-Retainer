@@ -160,6 +160,8 @@ def validate_profile(profile: Any) -> dict[str, Any]:
         raise ContractRefusal("unsupported instrument profile schema")
     from .declared_profiles import profiles
     declared = profiles()
+    from .integrated_profiles import profiles as integrated_profiles
+    declared.update(integrated_profiles())
     if isinstance(profile["profile_id"], str) and profile["profile_id"] in declared:
         from .canonical import canonical
         if canonical(profile) != canonical(declared[profile["profile_id"]]):

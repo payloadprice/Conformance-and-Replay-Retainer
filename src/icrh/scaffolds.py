@@ -127,11 +127,14 @@ def workload_catalog() -> dict[str, Any]:
     profiles = ["icrh.telemetry-to-state.v1", "icrh.telemetry-reconciled.v1",
                 "icrh.calibrated-observable-telemetry.v1", "icrh.identified-budgeted-observation.v1",
                 "icrh.calibrated-window-to-state.v1", "icrh.schematic-assessment.v1", "icrh.numerical-heat.v1"]
+    from .integrated_profiles import profiles as integrated_profiles
+    profiles.extend(integrated_profiles())
     catalog = {
         "schema": CATALOG_SCHEMA,
         "claim_scope": "package-capability-metadata-only",
         "profiles": [{"profile_id": value, "status": "IMPLEMENTED", "provider_execution": "not_performed"} for value in profiles],
         "validation_suites": [{"suite_id": "cbsr.fsrt-gte-cross-cases.v1", "status": "VALIDATION_ONLY", "profile_available": False}],
+        "read_only_projections": [{"schema": "ciw.spatial-view.v1", "status": "IMPLEMENTED", "provider_execution": "not_performed", "replay": "not_applicable"}],
         "scaffolds": [scaffold_spec(key) for key in _SPECS],
         "deferred_research": ["Covariance-Geometry-and-Geodesic-Testbed", "Intrinsic-Surface-Geodesics-Testbed", "Translation-Surface-Dynamics-Explorer"],
         "authority_limits": deepcopy(_LIMITS),

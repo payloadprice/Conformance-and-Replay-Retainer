@@ -1,0 +1,63 @@
+{
+  "claim_scope": "computational-conformance-and-replay-binding-only",
+  "engine_id": "ciw.acquired-dataset.v1",
+  "limits": {
+    "max_evidence": 1,
+    "max_session_bytes": 4194304,
+    "max_steps": 1
+  },
+  "ordered_steps": [
+    {
+      "input_from": "evidence[0]",
+      "occurrence_result_identity": "occurrence_bound_fresh",
+      "operation_id": "ciw.acquired-dataset.v1",
+      "output_identity_field": "result_id",
+      "runtime_ref": "ppda"
+    }
+  ],
+  "profile_id": "icrh.acquired-dataset.v1",
+  "profile_revision": "1.0.0",
+  "refusal_cases": [
+    "runtime-substitution",
+    "reused-occurrence",
+    "false-independent-verification",
+    "resealed-native-binding-tamper",
+    "snapshot-revision",
+    "observation-content-tamper",
+    "cursor-skip",
+    "vendor-substitution"
+  ],
+  "required_checks": [
+    "exact-source-bytes",
+    "all-native-provider-pins",
+    "fresh-native-occurrence",
+    "limited-authority",
+    "append-only-snapshot-prefix",
+    "native-record-lineage",
+    "native-checkpoint-continuity",
+    "durable-pool-fingerprint"
+  ],
+  "required_exchange_schemas": [
+    "ciw.acquired-dataset-source.v1",
+    "ciw.declared-workload-result.v1",
+    "ciw.declared-workload-verification.v1"
+  ],
+  "required_runtime_roles": [
+    "ppda",
+    "vendor"
+  ],
+  "runtime_requirements": {
+    "ppda": {
+      "module": "daf.scheduling.runner",
+      "revision": "477d6cb454423a27543b16961d3b169709c40c31",
+      "source_root": "."
+    },
+    "vendor": {
+      "module": "evidence.types",
+      "revision": "5e146d5924675cd7b6e1d1ed44fb39f5da012610",
+      "source_root": "."
+    }
+  },
+  "schema": "icrh.instrument-profile.v1",
+  "subject_schema": "ciw.acquired-dataset-session.v1"
+}

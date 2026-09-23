@@ -1,0 +1,22 @@
+name: Pinned integrated workbench conformance
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrated-modules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]' 'setuptools>=77' wheel
+      - name: Execute pinned CIW installed gate and independently inspect fresh results
+        run: python scripts/check_pinned_integrated_modules.py

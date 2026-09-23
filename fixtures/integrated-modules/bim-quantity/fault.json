@@ -1,0 +1,2450 @@
+{
+  "bundle_digest": "sha256:043c0e40b0b42875e5ba7485ee8ba42dffacf66038980a55cf3955aa59932b93",
+  "configuration": {
+    "cross_covariance": "explicit_independent_or_hold",
+    "frame_transform": "not_performed",
+    "geometry_authority": "QUANTITY_ONLY",
+    "observation_model": "native_raw_quantity",
+    "state_admission": "not_performed"
+  },
+  "created_at": "2026-09-22T23:30:40.564783Z",
+  "runtimes": {
+    "cse": {
+      "adapter_version": "ciw-pinned-subprocess-v1",
+      "dependencies": {
+        "numpy": "2.4.3",
+        "scipy": null
+      },
+      "module": "gat.session",
+      "python_executable": "/tmp/ciw-workbench-venv/bin/python",
+      "python_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+      "python_version": "3.12.14",
+      "repository_root": "/workspace/scratch/355d744aca6c/cse",
+      "revision": "4b74abda40bba3277de69bf61e9e09283ae2d5b3",
+      "schema": "ciw.subprocess-runtime.v1",
+      "source_root": ".",
+      "source_tree": "d1bea6737380b1cdd8f42f9962e282f1047dceec"
+    }
+  },
+  "schema": "ciw.bim-quantity-session.v1",
+  "session_id": "session-5cc71fd5b0e746248e8c49b57ae25267",
+  "source": {
+    "evidence": [
+      {
+        "artifact_ref": "sha256:adaa69fc09ed45e6be405952320b614cec4f438eaa1151b02e89ad631feb1475",
+        "bytes_b64": "eyJjb25maWd1cmF0aW9uIjp7ImNyb3NzX2NvdmFyaWFuY2UiOiJleHBsaWNpdF9pbmRlcGVuZGVudF9vcl9ob2xkIiwiZnJhbWVfdHJhbnNmb3JtIjoibm90X3BlcmZvcm1lZCIsImdlb21ldHJ5X2F1dGhvcml0eSI6IlFVQU5USVRZX09OTFkiLCJvYnNlcnZhdGlvbl9tb2RlbCI6Im5hdGl2ZV9yYXdfcXVhbnRpdHkiLCJzdGF0ZV9hZG1pc3Npb24iOiJub3RfcGVyZm9ybWVkIn0sImV4cGVyaW1lbnRfaWQiOiJkZWNsYXJlZC1yb29tLXF1YW50aXR5IiwiaWZjX2J5dGVzX2I2NCI6IlNWTlBMVEV3TXpBekxUSXhPd3BJUlVGRVJWSTdDa1pKVEVWZlJFVlRRMUpKVUZSSlQwNG9LQ2REU1ZjZ1pHVmpiR0Z5WldRZ2NYVmhiblJwZEhrZ1pYaGhiWEJzWlNjcExDY3lPekVuS1RzS1JrbE1SVjlPUVUxRktDZHliMjl0TG1sbVl5Y3NKekl3TWpZdE1Ea3RNakpVTURBNk1EQTZNREFuTENnblEwbFhKeWtzS0NkRFNWY25LU3duUTBsWEp5d25RMGxYSnl3bkp5azdDa1pKVEVWZlUwTklSVTFCS0NnblNVWkROQ2NwS1RzS1JVNUVVMFZET3dwRVFWUkJPd29qTVQxSlJrTlFVazlLUlVOVUtDZERTVmRRVWs5S1JVTlVNREF3TURBd01EQXdNREF4Snl3a0xDZFJkV0Z1ZEdsMGVTQm1hWGgwZFhKbEp5d2tMQ1FzSkN3a0xDUXNJek1wT3dvak1qMUpSa05UU1ZWT1NWUW9LaXd1VEVWT1IxUklWVTVKVkM0c0pDd3VUVVZVVWtVdUtUc0tJek05U1VaRFZVNUpWRUZUVTBsSFRrMUZUbFFvS0NNeUtTazdDaU0xUFVsR1EwSlZTVXhFU1U1SEtDZERTVmRDVlVsTVJFbE9SekF3TURBd01EQXdNREF3TlNjc0pDd25RblZwYkdScGJtY25MQ1FzSkN3ak1UQXNKQ3drTENRc0pDd2tMQ1FwT3dvak1UQTlTVVpEVEU5RFFVeFFURUZEUlUxRlRsUW9KQ3dqTVRFcE93b2pNVEU5U1VaRFFWaEpVekpRVEVGRFJVMUZUbFF6UkNnak1USXNKQ3drS1RzS0l6RXlQVWxHUTBOQlVsUkZVMGxCVGxCUFNVNVVLQ2d3TGl3d0xpd3dMaWtwT3dvak1UVTlTVVpEUWxWSlRFUkpUa2RUVkU5U1JWa29KME5KVjFOVVQxSkZXVEF3TURBd01EQXdNREF3TURFMUp5d2tMQ2RNWlhabGJDQXhKeXdrTENRc0l6SXdMQ1FzSkN3a0xDUXBPd29qTWpBOVNVWkRURTlEUVV4UVRFRkRSVTFGVGxRb0l6RXdMQ015TVNrN0NpTXlNVDFKUmtOQldFbFRNbEJNUVVORlRVVk9WRE5FS0NNeU1pd2tMQ1FwT3dvak1qSTlTVVpEUTBGU1ZFVlRTVUZPVUU5SlRsUW9LREF1TERBdUxEQXVLU2s3Q2lNeU56MUpSa05TUlV4RVJVWkpUa1ZUUWxsUVVrOVFSVkpVU1VWVEtDZERTVmRRVWs5UVJWSlVTVVZUTURBd01EQXdNREF5Tnljc0pDd2tMQ1FzS0NNeE5Ta3NJekk0S1RzS0l6STRQVWxHUTBWTVJVMUZUbFJSVlVGT1ZFbFVXU2duUTBsWFVWVkJUbFJKVkZrd01EQXdNREF3TURBd01qZ25MQ1FzSjFGMGIxOVRkRzl5WlhsQ1lYTmxVWFZoYm5ScGRHbGxjeWNzSkN3a0xDZ2pNamtwS1RzS0l6STVQVWxHUTFGVlFVNVVTVlJaVEVWT1IxUklLQ2REYkdWaGNraGxhV2RvZENjc0pDd2tMRE11S1RzS0l6TXdNRDFKUmtOVFVFRkRSU2duUTBsWFUxQkJRMFV3TURBd01EQXdNREF3TURNd01DY3NKQ3duU1c1emNHVmpkR2x2YmlCeWIyOXRKeXdrTENRc0l6TXdNU3drTENRc0pDd2tMQ1FwT3dvak16QXhQVWxHUTB4UFEwRk1VRXhCUTBWTlJVNVVLQ015TUN3ak16QXlLVHNLSXpNd01qMUpSa05CV0VsVE1sQk1RVU5GVFVWT1ZETkVLQ016TURNc0pDd2tLVHNLSXpNd016MUpSa05EUVZKVVJWTkpRVTVRVDBsT1ZDZ29NQzRzTUM0c01DNHBLVHNLSXpNd05UMUpSa05SVlVGT1ZFbFVXVXhGVGtkVVNDZ25UR1Z1WjNSb0p5d2tMQ1FzTlM0cE93b2pNekEyUFVsR1ExRlZRVTVVU1ZSWlRFVk9SMVJJS0NkWGFXUjBhQ2NzSkN3a0xEUXVLVHNLSXpNd056MUpSa05GVEVWTlJVNVVVVlZCVGxSSlZGa29KME5KVjFGVlFVNVVTVlJaTURBd01EQXdNREF3TXpBM0p5d2tMQ2RSZEc5ZlUzQmhZMlZDWVhObFVYVmhiblJwZEdsbGN5Y3NKQ3drTENnak16QTFMQ016TURZcEtUc0tJek13T0QxSlJrTlNSVXhFUlVaSlRrVlRRbGxRVWs5UVJWSlVTVVZUS0NkRFNWZFFVazlRUlZKVVNVVlRNREF3TURBd01ETXdPQ2NzSkN3a0xDUXNLQ016TURBcExDTXpNRGNwT3dvak5EQXdQVWxHUTFKRlRFRkhSMUpGUjBGVVJWTW9KME5KVjBGSFIxSkZSMEZVUlRBd01EQXdNREF3TkRBd0p5d2tMQ1FzSkN3ak1Td29JelVwS1RzS0l6UXdNVDFKUmtOU1JVeEJSMGRTUlVkQlZFVlRLQ2REU1ZkQlIwZFNSVWRCVkVVd01EQXdNREF3TURRd01TY3NKQ3drTENRc0l6VXNLQ014TlNrcE93b2pOREF5UFVsR1ExSkZURUZIUjFKRlIwRlVSVk1vSjBOSlYwRkhSMUpGUjBGVVJUQXdNREF3TURBd05EQXlKeXdrTENRc0pDd2pNVFVzS0NNek1EQXBLVHNLUlU1RVUwVkRPd3BGVGtRdFNWTlBMVEV3TXpBekxUSXhPd289IiwibW9kZWxfZnJhbWUiOiJkZWNsYXJlZC1yb29tLXN1cnZleS1mcmFtZSIsIm9ic2VydmF0aW9uX2J5dGVzX2I2NCI6ImV5SmpjbTl6YzE5amIzWmhjbWxoYm1ObFgzQnZiR2xqZVNJNkltbHVaR1Z3Wlc1a1pXNTBJaXdpWm5KaGJXVWlPaUprWldOc1lYSmxaQzF5YjI5dExYTjFjblpsZVMxbWNtRnRaU0lzSW1kc2IySmhiRjlwWkNJNklrTkpWMU5VVDFKRldUQXdNREF3TURBd01EQXdNREUxSWl3aWFXWmpYMk5zWVhOeklqb2lTV1pqUW5WcGJHUnBibWRUZEc5eVpYa2lMQ0pwWm1OZmMyaGhNalUySWpvaWMyaGhNalUyT2pjME1EZGtOVEZqTkRka1lXUmxaRGhoWXpRNVpURmhaREJsTWpZeE16ZGlNVFUwWVdGaFkyUXdNalEwTVRNMFpURTNZelUzWVRWa056ZGpORGs0T1RBaUxDSnhkV0Z1ZEdsMGVTSTZJa05zWldGeVNHVnBaMmgwSWl3aWMyTm9aVzFoSWpvaVkybDNMbUpwYlMxelkyRnNZWEl0YjJKelpYSjJZWFJwYjI0dWRqRWlMQ0oxYm1sMElqb2liU0lzSW5aaGJIVmxJam95TGprNUxDSjJZWEpwWVc1alpTSTZNaTQxWlMwd05YMD0iLCJzY2hlbWEiOiJjaXcuYmltLXF1YW50aXR5LXNvdXJjZS52MSIsInRhcmdldCI6eyJnbG9iYWxfaWQiOiJDSVdTVE9SRVkwMDAwMDAwMDAwMDAxNSIsImlmY19jbGFzcyI6IklmY0J1aWxkaW5nU3RvcmV5IiwicXVhbnRpdHkiOiJDbGVhckhlaWdodCJ9fQ==",
+        "sha256": "sha256:adaa69fc09ed45e6be405952320b614cec4f438eaa1151b02e89ad631feb1475"
+      }
+    ],
+    "experiment_digest": "sha256:adaa69fc09ed45e6be405952320b614cec4f438eaa1151b02e89ad631feb1475",
+    "experiment_id": "declared-room-quantity"
+  },
+  "steps": [
+    {
+      "execution_id": "execution-2c6f76ebd99f4484b937bc573bb2fdae",
+      "input_refs": [
+        "sha256:adaa69fc09ed45e6be405952320b614cec4f438eaa1151b02e89ad631feb1475"
+      ],
+      "numerical_result": {
+        "data": {
+          "geometry_authority": "QUANTITY_ONLY",
+          "ifc_sha256": "sha256:7407d51c47daded8ac49e1ad0e26137b154aaacd0244134e17c57a5d77c49890",
+          "invariants": {
+            "passed": true,
+            "results": [
+              {
+                "detail": "1 edges",
+                "invariant_id": "STRUCT-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "module"
+              },
+              {
+                "detail": "2 nodes",
+                "invariant_id": "STRUCT-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "spatial-tree"
+              },
+              {
+                "detail": "",
+                "invariant_id": "STRUCT-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "openings"
+              },
+              {
+                "detail": "",
+                "invariant_id": "GAUSS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "belief"
+              },
+              {
+                "detail": "",
+                "invariant_id": "GAUSS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "full"
+              },
+              {
+                "detail": "jitter=0",
+                "invariant_id": "GAUSS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "belief"
+              },
+              {
+                "detail": "diag >= 0",
+                "invariant_id": "GAUSS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "full"
+              },
+              {
+                "detail": "3 vars",
+                "invariant_id": "GAUSS-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "derived"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "nonneg"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "bounds"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "restatements"
+              },
+              {
+                "detail": "",
+                "invariant_id": "QTY-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "rollups"
+              }
+            ]
+          },
+          "ledger": {
+            "events": [
+              {
+                "error_digest": null,
+                "error_message": null,
+                "error_type": null,
+                "event_hash": "cafa1369e48118d1ece6fab9fd98d1891403151b3a9aa98bb820c128109a7b7e",
+                "kind": "genesis",
+                "operation": {
+                  "belief_digest": "48aca2408f9c7fa956fa68d949c06874603bb48a8097f2e5d986a3a7616b4d86",
+                  "configuration_digest": "df43caa94c08a9cc2b3ecca4c7d072c999ea4fae4bde264b5bef5656535cb230",
+                  "module_digest": "3c2685093dde1b4562207e7a802ded8387faf357b764923eb83faded2edd352f",
+                  "runtime_contract": "gat-world-v1"
+                },
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "prior_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "provenance": {},
+                "result_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "seq": 0,
+                "verification": {
+                  "passed": true,
+                  "results": [
+                    {
+                      "detail": "1 edges",
+                      "invariant_id": "STRUCT-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "module"
+                    },
+                    {
+                      "detail": "2 nodes",
+                      "invariant_id": "STRUCT-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "spatial-tree"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "STRUCT-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "openings"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "jitter=0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "diag >= 0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "3 vars",
+                      "invariant_id": "GAUSS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "derived"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "nonneg"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "bounds"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "restatements"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "QTY-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "rollups"
+                    }
+                  ]
+                },
+                "verification_digest": "8e83a6e8b66cb179179dcf4eca170dadf1dd143db486b87df1f2722cf2db19dc"
+              },
+              {
+                "error_digest": null,
+                "error_message": null,
+                "error_type": null,
+                "event_hash": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe",
+                "kind": "transition",
+                "operation": {
+                  "measurements": [
+                    {
+                      "noise_sigma": 0.005,
+                      "value": 2.99,
+                      "var": {
+                        "entity": {
+                          "global_id": "CIWSTOREY00000000000015",
+                          "ifc_class": "IfcBuildingStorey"
+                        },
+                        "quantity": "ClearHeight"
+                      }
+                    }
+                  ],
+                  "op": "observe_quantity"
+                },
+                "previous_hash": "cafa1369e48118d1ece6fab9fd98d1891403151b3a9aa98bb820c128109a7b7e",
+                "prior_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "provenance": {
+                  "cross_covariance_policy": "independent",
+                  "frame_authority": "declared_not_surveyed",
+                  "ifc_sha256": "sha256:7407d51c47daded8ac49e1ad0e26137b154aaacd0244134e17c57a5d77c49890",
+                  "model_frame": "declared-room-survey-frame",
+                  "observation_sha256": "sha256:9dedbce4390057a3c5cb0334f30820eb74515d4a2e09e8e77822bafe8157f223"
+                },
+                "result_world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159",
+                "seq": 1,
+                "verification": {
+                  "passed": true,
+                  "results": [
+                    {
+                      "detail": "1 edges",
+                      "invariant_id": "STRUCT-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "module"
+                    },
+                    {
+                      "detail": "2 nodes",
+                      "invariant_id": "STRUCT-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "spatial-tree"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "STRUCT-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "openings"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "jitter=0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "diag >= 0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "3 vars",
+                      "invariant_id": "GAUSS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "derived"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "nonneg"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "bounds"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "restatements"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "QTY-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "rollups"
+                    }
+                  ]
+                },
+                "verification_digest": "8e83a6e8b66cb179179dcf4eca170dadf1dd143db486b87df1f2722cf2db19dc"
+              }
+            ],
+            "format": "gat-execution-ledger",
+            "integrity": {
+              "algorithm": "sha256",
+              "head": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe"
+            },
+            "runtime_contract": "gat-world-v1",
+            "schema_version": 1
+          },
+          "ledger_replay": {
+            "accepted": 1,
+            "events_replayed": 1,
+            "head": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe",
+            "non_state": 0,
+            "rejected": 0,
+            "world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159"
+          },
+          "model_frame": "declared-room-survey-frame",
+          "native_error": null,
+          "observation_sha256": "sha256:9dedbce4390057a3c5cb0334f30820eb74515d4a2e09e8e77822bafe8157f223",
+          "posterior": {
+            "belief_digest": "5a097ccfa0faea6783cd663f612c93a8c9487da668ca9f57f5c21bfd0aa0d10b",
+            "covariance": [
+              [
+                1.9999999999999998e-05,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.00039999999999999996
+              ],
+              [
+                0.0,
+                2.5e-05,
+                0.0,
+                0.0001,
+                0.0001,
+                0.0002992
+              ],
+              [
+                0.0,
+                0.0,
+                2.5e-05,
+                0.000125,
+                0.000125,
+                0.00037400000000000004
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.0030668
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.0030668
+              ],
+              [
+                0.00039999999999999996,
+                0.0002992,
+                0.00037400000000000004,
+                0.0030668,
+                0.0030668,
+                0.017175865600000003
+              ]
+            ],
+            "mean": [
+              3.092,
+              5.0,
+              4.0,
+              20.0,
+              20.0,
+              59.84
+            ],
+            "quantities": [
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "ClearHeight",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Length",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Width",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "TotalFloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "FloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Volume",
+                "role": "derived",
+                "unit": "m3"
+              }
+            ],
+            "world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159"
+          },
+          "prior": {
+            "belief_digest": "48aca2408f9c7fa956fa68d949c06874603bb48a8097f2e5d986a3a7616b4d86",
+            "covariance": [
+              [
+                0.0001,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.002
+              ],
+              [
+                0.0,
+                2.5e-05,
+                0.0,
+                0.0001,
+                0.0001,
+                0.00030000000000000003
+              ],
+              [
+                0.0,
+                0.0,
+                2.5e-05,
+                0.000125,
+                0.000125,
+                0.000375
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.003075
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.003075
+              ],
+              [
+                0.002,
+                0.00030000000000000003,
+                0.000375,
+                0.003075,
+                0.003075,
+                0.049225
+              ]
+            ],
+            "mean": [
+              3.0,
+              5.0,
+              4.0,
+              20.0,
+              20.0,
+              60.0
+            ],
+            "quantities": [
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "ClearHeight",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Length",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Width",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "TotalFloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "FloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Volume",
+                "role": "derived",
+                "unit": "m3"
+              }
+            ],
+            "world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a"
+          },
+          "reason": "conditioned",
+          "status": "accepted",
+          "target": {
+            "global_id": "CIWSTOREY00000000000015",
+            "ifc_class": "IfcBuildingStorey",
+            "quantity": "ClearHeight"
+          },
+          "unit_context": {
+            "assumed": false,
+            "kind": "SI",
+            "name": "METRE",
+            "prefix": null,
+            "scale_to_metres": 1.0,
+            "source_step_id": 2
+          }
+        },
+        "operation_id": "ciw.bim-quantity.v1"
+      },
+      "numerical_result_id": "sha256:0502705189edd96d4f3583eff29c2186fa897dc09585f8f60558ccc3eeb5afc9",
+      "operation_id": "ciw.bim-quantity.v1",
+      "request": {
+        "configuration": {
+          "cross_covariance": "explicit_independent_or_hold",
+          "frame_transform": "not_performed",
+          "geometry_authority": "QUANTITY_ONLY",
+          "observation_model": "native_raw_quantity",
+          "state_admission": "not_performed"
+        },
+        "experiment_id": "declared-room-quantity",
+        "ifc_bytes_b64": "SVNPLTEwMzAzLTIxOwpIRUFERVI7CkZJTEVfREVTQ1JJUFRJT04oKCdDSVcgZGVjbGFyZWQgcXVhbnRpdHkgZXhhbXBsZScpLCcyOzEnKTsKRklMRV9OQU1FKCdyb29tLmlmYycsJzIwMjYtMDktMjJUMDA6MDA6MDAnLCgnQ0lXJyksKCdDSVcnKSwnQ0lXJywnQ0lXJywnJyk7CkZJTEVfU0NIRU1BKCgnSUZDNCcpKTsKRU5EU0VDOwpEQVRBOwojMT1JRkNQUk9KRUNUKCdDSVdQUk9KRUNUMDAwMDAwMDAwMDAxJywkLCdRdWFudGl0eSBmaXh0dXJlJywkLCQsJCwkLCQsIzMpOwojMj1JRkNTSVVOSVQoKiwuTEVOR1RIVU5JVC4sJCwuTUVUUkUuKTsKIzM9SUZDVU5JVEFTU0lHTk1FTlQoKCMyKSk7CiM1PUlGQ0JVSUxESU5HKCdDSVdCVUlMRElORzAwMDAwMDAwMDAwNScsJCwnQnVpbGRpbmcnLCQsJCwjMTAsJCwkLCQsJCwkLCQpOwojMTA9SUZDTE9DQUxQTEFDRU1FTlQoJCwjMTEpOwojMTE9SUZDQVhJUzJQTEFDRU1FTlQzRCgjMTIsJCwkKTsKIzEyPUlGQ0NBUlRFU0lBTlBPSU5UKCgwLiwwLiwwLikpOwojMTU9SUZDQlVJTERJTkdTVE9SRVkoJ0NJV1NUT1JFWTAwMDAwMDAwMDAwMDE1JywkLCdMZXZlbCAxJywkLCQsIzIwLCQsJCwkLCQpOwojMjA9SUZDTE9DQUxQTEFDRU1FTlQoIzEwLCMyMSk7CiMyMT1JRkNBWElTMlBMQUNFTUVOVDNEKCMyMiwkLCQpOwojMjI9SUZDQ0FSVEVTSUFOUE9JTlQoKDAuLDAuLDAuKSk7CiMyNz1JRkNSRUxERUZJTkVTQllQUk9QRVJUSUVTKCdDSVdQUk9QRVJUSUVTMDAwMDAwMDAyNycsJCwkLCQsKCMxNSksIzI4KTsKIzI4PUlGQ0VMRU1FTlRRVUFOVElUWSgnQ0lXUVVBTlRJVFkwMDAwMDAwMDAwMjgnLCQsJ1F0b19TdG9yZXlCYXNlUXVhbnRpdGllcycsJCwkLCgjMjkpKTsKIzI5PUlGQ1FVQU5USVRZTEVOR1RIKCdDbGVhckhlaWdodCcsJCwkLDMuKTsKIzMwMD1JRkNTUEFDRSgnQ0lXU1BBQ0UwMDAwMDAwMDAwMDMwMCcsJCwnSW5zcGVjdGlvbiByb29tJywkLCQsIzMwMSwkLCQsJCwkLCQpOwojMzAxPUlGQ0xPQ0FMUExBQ0VNRU5UKCMyMCwjMzAyKTsKIzMwMj1JRkNBWElTMlBMQUNFTUVOVDNEKCMzMDMsJCwkKTsKIzMwMz1JRkNDQVJURVNJQU5QT0lOVCgoMC4sMC4sMC4pKTsKIzMwNT1JRkNRVUFOVElUWUxFTkdUSCgnTGVuZ3RoJywkLCQsNS4pOwojMzA2PUlGQ1FVQU5USVRZTEVOR1RIKCdXaWR0aCcsJCwkLDQuKTsKIzMwNz1JRkNFTEVNRU5UUVVBTlRJVFkoJ0NJV1FVQU5USVRZMDAwMDAwMDAwMzA3JywkLCdRdG9fU3BhY2VCYXNlUXVhbnRpdGllcycsJCwkLCgjMzA1LCMzMDYpKTsKIzMwOD1JRkNSRUxERUZJTkVTQllQUk9QRVJUSUVTKCdDSVdQUk9QRVJUSUVTMDAwMDAwMDMwOCcsJCwkLCQsKCMzMDApLCMzMDcpOwojNDAwPUlGQ1JFTEFHR1JFR0FURVMoJ0NJV0FHR1JFR0FURTAwMDAwMDAwNDAwJywkLCQsJCwjMSwoIzUpKTsKIzQwMT1JRkNSRUxBR0dSRUdBVEVTKCdDSVdBR0dSRUdBVEUwMDAwMDAwMDQwMScsJCwkLCQsIzUsKCMxNSkpOwojNDAyPUlGQ1JFTEFHR1JFR0FURVMoJ0NJV0FHR1JFR0FURTAwMDAwMDAwNDAyJywkLCQsJCwjMTUsKCMzMDApKTsKRU5EU0VDOwpFTkQtSVNPLTEwMzAzLTIxOwo=",
+        "model_frame": "declared-room-survey-frame",
+        "observation_bytes_b64": "eyJjcm9zc19jb3ZhcmlhbmNlX3BvbGljeSI6ImluZGVwZW5kZW50IiwiZnJhbWUiOiJkZWNsYXJlZC1yb29tLXN1cnZleS1mcmFtZSIsImdsb2JhbF9pZCI6IkNJV1NUT1JFWTAwMDAwMDAwMDAwMDE1IiwiaWZjX2NsYXNzIjoiSWZjQnVpbGRpbmdTdG9yZXkiLCJpZmNfc2hhMjU2Ijoic2hhMjU2Ojc0MDdkNTFjNDdkYWRlZDhhYzQ5ZTFhZDBlMjYxMzdiMTU0YWFhY2QwMjQ0MTM0ZTE3YzU3YTVkNzdjNDk4OTAiLCJxdWFudGl0eSI6IkNsZWFySGVpZ2h0Iiwic2NoZW1hIjoiY2l3LmJpbS1zY2FsYXItb2JzZXJ2YXRpb24udjEiLCJ1bml0IjoibSIsInZhbHVlIjoyLjk5LCJ2YXJpYW5jZSI6Mi41ZS0wNX0=",
+        "schema": "ciw.bim-quantity-source.v1",
+        "target": {
+          "global_id": "CIWSTOREY00000000000015",
+          "ifc_class": "IfcBuildingStorey",
+          "quantity": "ClearHeight"
+        }
+      },
+      "request_sha256": "sha256:adaa69fc09ed45e6be405952320b614cec4f438eaa1151b02e89ad631feb1475",
+      "result": {
+        "authority": {
+          "physical_truth": "not_established",
+          "sensor_fusion": "not_performed",
+          "state_admission": "not_performed"
+        },
+        "data": {
+          "geometry_authority": "QUANTITY_ONLY",
+          "ifc_sha256": "sha256:7407d51c47daded8ac49e1ad0e26137b154aaacd0244134e17c57a5d77c49890",
+          "invariants": {
+            "passed": true,
+            "results": [
+              {
+                "detail": "1 edges",
+                "invariant_id": "STRUCT-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "module"
+              },
+              {
+                "detail": "2 nodes",
+                "invariant_id": "STRUCT-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "spatial-tree"
+              },
+              {
+                "detail": "",
+                "invariant_id": "STRUCT-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "openings"
+              },
+              {
+                "detail": "",
+                "invariant_id": "GAUSS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "belief"
+              },
+              {
+                "detail": "",
+                "invariant_id": "GAUSS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "full"
+              },
+              {
+                "detail": "jitter=0",
+                "invariant_id": "GAUSS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "belief"
+              },
+              {
+                "detail": "diag >= 0",
+                "invariant_id": "GAUSS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "full"
+              },
+              {
+                "detail": "3 vars",
+                "invariant_id": "GAUSS-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "derived"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "nonneg"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "bounds"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "restatements"
+              },
+              {
+                "detail": "",
+                "invariant_id": "QTY-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "rollups"
+              }
+            ]
+          },
+          "ledger": {
+            "events": [
+              {
+                "error_digest": null,
+                "error_message": null,
+                "error_type": null,
+                "event_hash": "cafa1369e48118d1ece6fab9fd98d1891403151b3a9aa98bb820c128109a7b7e",
+                "kind": "genesis",
+                "operation": {
+                  "belief_digest": "48aca2408f9c7fa956fa68d949c06874603bb48a8097f2e5d986a3a7616b4d86",
+                  "configuration_digest": "df43caa94c08a9cc2b3ecca4c7d072c999ea4fae4bde264b5bef5656535cb230",
+                  "module_digest": "3c2685093dde1b4562207e7a802ded8387faf357b764923eb83faded2edd352f",
+                  "runtime_contract": "gat-world-v1"
+                },
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "prior_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "provenance": {},
+                "result_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "seq": 0,
+                "verification": {
+                  "passed": true,
+                  "results": [
+                    {
+                      "detail": "1 edges",
+                      "invariant_id": "STRUCT-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "module"
+                    },
+                    {
+                      "detail": "2 nodes",
+                      "invariant_id": "STRUCT-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "spatial-tree"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "STRUCT-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "openings"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "jitter=0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "diag >= 0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "3 vars",
+                      "invariant_id": "GAUSS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "derived"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "nonneg"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "bounds"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "restatements"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "QTY-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "rollups"
+                    }
+                  ]
+                },
+                "verification_digest": "8e83a6e8b66cb179179dcf4eca170dadf1dd143db486b87df1f2722cf2db19dc"
+              },
+              {
+                "error_digest": null,
+                "error_message": null,
+                "error_type": null,
+                "event_hash": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe",
+                "kind": "transition",
+                "operation": {
+                  "measurements": [
+                    {
+                      "noise_sigma": 0.005,
+                      "value": 2.99,
+                      "var": {
+                        "entity": {
+                          "global_id": "CIWSTOREY00000000000015",
+                          "ifc_class": "IfcBuildingStorey"
+                        },
+                        "quantity": "ClearHeight"
+                      }
+                    }
+                  ],
+                  "op": "observe_quantity"
+                },
+                "previous_hash": "cafa1369e48118d1ece6fab9fd98d1891403151b3a9aa98bb820c128109a7b7e",
+                "prior_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "provenance": {
+                  "cross_covariance_policy": "independent",
+                  "frame_authority": "declared_not_surveyed",
+                  "ifc_sha256": "sha256:7407d51c47daded8ac49e1ad0e26137b154aaacd0244134e17c57a5d77c49890",
+                  "model_frame": "declared-room-survey-frame",
+                  "observation_sha256": "sha256:9dedbce4390057a3c5cb0334f30820eb74515d4a2e09e8e77822bafe8157f223"
+                },
+                "result_world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159",
+                "seq": 1,
+                "verification": {
+                  "passed": true,
+                  "results": [
+                    {
+                      "detail": "1 edges",
+                      "invariant_id": "STRUCT-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "module"
+                    },
+                    {
+                      "detail": "2 nodes",
+                      "invariant_id": "STRUCT-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "spatial-tree"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "STRUCT-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "openings"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "jitter=0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "diag >= 0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "3 vars",
+                      "invariant_id": "GAUSS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "derived"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "nonneg"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "bounds"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "restatements"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "QTY-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "rollups"
+                    }
+                  ]
+                },
+                "verification_digest": "8e83a6e8b66cb179179dcf4eca170dadf1dd143db486b87df1f2722cf2db19dc"
+              }
+            ],
+            "format": "gat-execution-ledger",
+            "integrity": {
+              "algorithm": "sha256",
+              "head": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe"
+            },
+            "runtime_contract": "gat-world-v1",
+            "schema_version": 1
+          },
+          "ledger_replay": {
+            "accepted": 1,
+            "events_replayed": 1,
+            "head": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe",
+            "non_state": 0,
+            "rejected": 0,
+            "world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159"
+          },
+          "model_frame": "declared-room-survey-frame",
+          "native_error": null,
+          "observation_sha256": "sha256:9dedbce4390057a3c5cb0334f30820eb74515d4a2e09e8e77822bafe8157f223",
+          "posterior": {
+            "belief_digest": "5a097ccfa0faea6783cd663f612c93a8c9487da668ca9f57f5c21bfd0aa0d10b",
+            "covariance": [
+              [
+                1.9999999999999998e-05,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.00039999999999999996
+              ],
+              [
+                0.0,
+                2.5e-05,
+                0.0,
+                0.0001,
+                0.0001,
+                0.0002992
+              ],
+              [
+                0.0,
+                0.0,
+                2.5e-05,
+                0.000125,
+                0.000125,
+                0.00037400000000000004
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.0030668
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.0030668
+              ],
+              [
+                0.00039999999999999996,
+                0.0002992,
+                0.00037400000000000004,
+                0.0030668,
+                0.0030668,
+                0.017175865600000003
+              ]
+            ],
+            "mean": [
+              3.092,
+              5.0,
+              4.0,
+              20.0,
+              20.0,
+              59.84
+            ],
+            "quantities": [
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "ClearHeight",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Length",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Width",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "TotalFloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "FloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Volume",
+                "role": "derived",
+                "unit": "m3"
+              }
+            ],
+            "world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159"
+          },
+          "prior": {
+            "belief_digest": "48aca2408f9c7fa956fa68d949c06874603bb48a8097f2e5d986a3a7616b4d86",
+            "covariance": [
+              [
+                0.0001,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.002
+              ],
+              [
+                0.0,
+                2.5e-05,
+                0.0,
+                0.0001,
+                0.0001,
+                0.00030000000000000003
+              ],
+              [
+                0.0,
+                0.0,
+                2.5e-05,
+                0.000125,
+                0.000125,
+                0.000375
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.003075
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.003075
+              ],
+              [
+                0.002,
+                0.00030000000000000003,
+                0.000375,
+                0.003075,
+                0.003075,
+                0.049225
+              ]
+            ],
+            "mean": [
+              3.0,
+              5.0,
+              4.0,
+              20.0,
+              20.0,
+              60.0
+            ],
+            "quantities": [
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "ClearHeight",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Length",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Width",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "TotalFloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "FloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Volume",
+                "role": "derived",
+                "unit": "m3"
+              }
+            ],
+            "world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a"
+          },
+          "reason": "conditioned",
+          "status": "accepted",
+          "target": {
+            "global_id": "CIWSTOREY00000000000015",
+            "ifc_class": "IfcBuildingStorey",
+            "quantity": "ClearHeight"
+          },
+          "unit_context": {
+            "assumed": false,
+            "kind": "SI",
+            "name": "METRE",
+            "prefix": null,
+            "scale_to_metres": 1.0,
+            "source_step_id": 2
+          }
+        },
+        "execution_ref": "execution-2c6f76ebd99f4484b937bc573bb2fdae",
+        "input_refs": [
+          "sha256:adaa69fc09ed45e6be405952320b614cec4f438eaa1151b02e89ad631feb1475"
+        ],
+        "operation_id": "ciw.bim-quantity.v1",
+        "result_id": "sha256:8e628c04e27d6f6174a6c23a930b6ab226fd7d97af7caece89e2d0672202dfee",
+        "schema": "ciw.declared-workload-result.v1"
+      },
+      "result_id": "sha256:8e628c04e27d6f6174a6c23a930b6ab226fd7d97af7caece89e2d0672202dfee",
+      "result_sha256": "sha256:907267acfa05157da860e65e08c7b74456395c0a7ae331acdfffd1652cce15e0",
+      "runtime_ref": "cse"
+    }
+  ],
+  "verification": {
+    "authority": {
+      "physical_truth": "not_established",
+      "sensor_fusion": "not_performed",
+      "state_admission": "not_performed"
+    },
+    "independent": false,
+    "method": "same_runtime_fresh_occurrence_reproduction",
+    "outcome": "passed",
+    "reproduction": {
+      "execution_id": "execution-a4c467f66493427cb47c2298e735226f",
+      "input_refs": [
+        "sha256:adaa69fc09ed45e6be405952320b614cec4f438eaa1151b02e89ad631feb1475"
+      ],
+      "numerical_result": {
+        "data": {
+          "geometry_authority": "QUANTITY_ONLY",
+          "ifc_sha256": "sha256:7407d51c47daded8ac49e1ad0e26137b154aaacd0244134e17c57a5d77c49890",
+          "invariants": {
+            "passed": true,
+            "results": [
+              {
+                "detail": "1 edges",
+                "invariant_id": "STRUCT-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "module"
+              },
+              {
+                "detail": "2 nodes",
+                "invariant_id": "STRUCT-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "spatial-tree"
+              },
+              {
+                "detail": "",
+                "invariant_id": "STRUCT-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "openings"
+              },
+              {
+                "detail": "",
+                "invariant_id": "GAUSS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "belief"
+              },
+              {
+                "detail": "",
+                "invariant_id": "GAUSS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "full"
+              },
+              {
+                "detail": "jitter=0",
+                "invariant_id": "GAUSS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "belief"
+              },
+              {
+                "detail": "diag >= 0",
+                "invariant_id": "GAUSS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "full"
+              },
+              {
+                "detail": "3 vars",
+                "invariant_id": "GAUSS-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "derived"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "nonneg"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "bounds"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "restatements"
+              },
+              {
+                "detail": "",
+                "invariant_id": "QTY-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "rollups"
+              }
+            ]
+          },
+          "ledger": {
+            "events": [
+              {
+                "error_digest": null,
+                "error_message": null,
+                "error_type": null,
+                "event_hash": "cafa1369e48118d1ece6fab9fd98d1891403151b3a9aa98bb820c128109a7b7e",
+                "kind": "genesis",
+                "operation": {
+                  "belief_digest": "48aca2408f9c7fa956fa68d949c06874603bb48a8097f2e5d986a3a7616b4d86",
+                  "configuration_digest": "df43caa94c08a9cc2b3ecca4c7d072c999ea4fae4bde264b5bef5656535cb230",
+                  "module_digest": "3c2685093dde1b4562207e7a802ded8387faf357b764923eb83faded2edd352f",
+                  "runtime_contract": "gat-world-v1"
+                },
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "prior_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "provenance": {},
+                "result_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "seq": 0,
+                "verification": {
+                  "passed": true,
+                  "results": [
+                    {
+                      "detail": "1 edges",
+                      "invariant_id": "STRUCT-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "module"
+                    },
+                    {
+                      "detail": "2 nodes",
+                      "invariant_id": "STRUCT-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "spatial-tree"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "STRUCT-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "openings"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "jitter=0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "diag >= 0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "3 vars",
+                      "invariant_id": "GAUSS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "derived"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "nonneg"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "bounds"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "restatements"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "QTY-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "rollups"
+                    }
+                  ]
+                },
+                "verification_digest": "8e83a6e8b66cb179179dcf4eca170dadf1dd143db486b87df1f2722cf2db19dc"
+              },
+              {
+                "error_digest": null,
+                "error_message": null,
+                "error_type": null,
+                "event_hash": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe",
+                "kind": "transition",
+                "operation": {
+                  "measurements": [
+                    {
+                      "noise_sigma": 0.005,
+                      "value": 2.99,
+                      "var": {
+                        "entity": {
+                          "global_id": "CIWSTOREY00000000000015",
+                          "ifc_class": "IfcBuildingStorey"
+                        },
+                        "quantity": "ClearHeight"
+                      }
+                    }
+                  ],
+                  "op": "observe_quantity"
+                },
+                "previous_hash": "cafa1369e48118d1ece6fab9fd98d1891403151b3a9aa98bb820c128109a7b7e",
+                "prior_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "provenance": {
+                  "cross_covariance_policy": "independent",
+                  "frame_authority": "declared_not_surveyed",
+                  "ifc_sha256": "sha256:7407d51c47daded8ac49e1ad0e26137b154aaacd0244134e17c57a5d77c49890",
+                  "model_frame": "declared-room-survey-frame",
+                  "observation_sha256": "sha256:9dedbce4390057a3c5cb0334f30820eb74515d4a2e09e8e77822bafe8157f223"
+                },
+                "result_world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159",
+                "seq": 1,
+                "verification": {
+                  "passed": true,
+                  "results": [
+                    {
+                      "detail": "1 edges",
+                      "invariant_id": "STRUCT-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "module"
+                    },
+                    {
+                      "detail": "2 nodes",
+                      "invariant_id": "STRUCT-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "spatial-tree"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "STRUCT-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "openings"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "jitter=0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "diag >= 0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "3 vars",
+                      "invariant_id": "GAUSS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "derived"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "nonneg"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "bounds"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "restatements"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "QTY-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "rollups"
+                    }
+                  ]
+                },
+                "verification_digest": "8e83a6e8b66cb179179dcf4eca170dadf1dd143db486b87df1f2722cf2db19dc"
+              }
+            ],
+            "format": "gat-execution-ledger",
+            "integrity": {
+              "algorithm": "sha256",
+              "head": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe"
+            },
+            "runtime_contract": "gat-world-v1",
+            "schema_version": 1
+          },
+          "ledger_replay": {
+            "accepted": 1,
+            "events_replayed": 1,
+            "head": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe",
+            "non_state": 0,
+            "rejected": 0,
+            "world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159"
+          },
+          "model_frame": "declared-room-survey-frame",
+          "native_error": null,
+          "observation_sha256": "sha256:9dedbce4390057a3c5cb0334f30820eb74515d4a2e09e8e77822bafe8157f223",
+          "posterior": {
+            "belief_digest": "5a097ccfa0faea6783cd663f612c93a8c9487da668ca9f57f5c21bfd0aa0d10b",
+            "covariance": [
+              [
+                1.9999999999999998e-05,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.00039999999999999996
+              ],
+              [
+                0.0,
+                2.5e-05,
+                0.0,
+                0.0001,
+                0.0001,
+                0.0002992
+              ],
+              [
+                0.0,
+                0.0,
+                2.5e-05,
+                0.000125,
+                0.000125,
+                0.00037400000000000004
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.0030668
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.0030668
+              ],
+              [
+                0.00039999999999999996,
+                0.0002992,
+                0.00037400000000000004,
+                0.0030668,
+                0.0030668,
+                0.017175865600000003
+              ]
+            ],
+            "mean": [
+              3.092,
+              5.0,
+              4.0,
+              20.0,
+              20.0,
+              59.84
+            ],
+            "quantities": [
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "ClearHeight",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Length",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Width",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "TotalFloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "FloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Volume",
+                "role": "derived",
+                "unit": "m3"
+              }
+            ],
+            "world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159"
+          },
+          "prior": {
+            "belief_digest": "48aca2408f9c7fa956fa68d949c06874603bb48a8097f2e5d986a3a7616b4d86",
+            "covariance": [
+              [
+                0.0001,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.002
+              ],
+              [
+                0.0,
+                2.5e-05,
+                0.0,
+                0.0001,
+                0.0001,
+                0.00030000000000000003
+              ],
+              [
+                0.0,
+                0.0,
+                2.5e-05,
+                0.000125,
+                0.000125,
+                0.000375
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.003075
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.003075
+              ],
+              [
+                0.002,
+                0.00030000000000000003,
+                0.000375,
+                0.003075,
+                0.003075,
+                0.049225
+              ]
+            ],
+            "mean": [
+              3.0,
+              5.0,
+              4.0,
+              20.0,
+              20.0,
+              60.0
+            ],
+            "quantities": [
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "ClearHeight",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Length",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Width",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "TotalFloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "FloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Volume",
+                "role": "derived",
+                "unit": "m3"
+              }
+            ],
+            "world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a"
+          },
+          "reason": "conditioned",
+          "status": "accepted",
+          "target": {
+            "global_id": "CIWSTOREY00000000000015",
+            "ifc_class": "IfcBuildingStorey",
+            "quantity": "ClearHeight"
+          },
+          "unit_context": {
+            "assumed": false,
+            "kind": "SI",
+            "name": "METRE",
+            "prefix": null,
+            "scale_to_metres": 1.0,
+            "source_step_id": 2
+          }
+        },
+        "operation_id": "ciw.bim-quantity.v1"
+      },
+      "numerical_result_id": "sha256:0502705189edd96d4f3583eff29c2186fa897dc09585f8f60558ccc3eeb5afc9",
+      "operation_id": "ciw.bim-quantity.v1",
+      "request": {
+        "configuration": {
+          "cross_covariance": "explicit_independent_or_hold",
+          "frame_transform": "not_performed",
+          "geometry_authority": "QUANTITY_ONLY",
+          "observation_model": "native_raw_quantity",
+          "state_admission": "not_performed"
+        },
+        "experiment_id": "declared-room-quantity",
+        "ifc_bytes_b64": "SVNPLTEwMzAzLTIxOwpIRUFERVI7CkZJTEVfREVTQ1JJUFRJT04oKCdDSVcgZGVjbGFyZWQgcXVhbnRpdHkgZXhhbXBsZScpLCcyOzEnKTsKRklMRV9OQU1FKCdyb29tLmlmYycsJzIwMjYtMDktMjJUMDA6MDA6MDAnLCgnQ0lXJyksKCdDSVcnKSwnQ0lXJywnQ0lXJywnJyk7CkZJTEVfU0NIRU1BKCgnSUZDNCcpKTsKRU5EU0VDOwpEQVRBOwojMT1JRkNQUk9KRUNUKCdDSVdQUk9KRUNUMDAwMDAwMDAwMDAxJywkLCdRdWFudGl0eSBmaXh0dXJlJywkLCQsJCwkLCQsIzMpOwojMj1JRkNTSVVOSVQoKiwuTEVOR1RIVU5JVC4sJCwuTUVUUkUuKTsKIzM9SUZDVU5JVEFTU0lHTk1FTlQoKCMyKSk7CiM1PUlGQ0JVSUxESU5HKCdDSVdCVUlMRElORzAwMDAwMDAwMDAwNScsJCwnQnVpbGRpbmcnLCQsJCwjMTAsJCwkLCQsJCwkLCQpOwojMTA9SUZDTE9DQUxQTEFDRU1FTlQoJCwjMTEpOwojMTE9SUZDQVhJUzJQTEFDRU1FTlQzRCgjMTIsJCwkKTsKIzEyPUlGQ0NBUlRFU0lBTlBPSU5UKCgwLiwwLiwwLikpOwojMTU9SUZDQlVJTERJTkdTVE9SRVkoJ0NJV1NUT1JFWTAwMDAwMDAwMDAwMDE1JywkLCdMZXZlbCAxJywkLCQsIzIwLCQsJCwkLCQpOwojMjA9SUZDTE9DQUxQTEFDRU1FTlQoIzEwLCMyMSk7CiMyMT1JRkNBWElTMlBMQUNFTUVOVDNEKCMyMiwkLCQpOwojMjI9SUZDQ0FSVEVTSUFOUE9JTlQoKDAuLDAuLDAuKSk7CiMyNz1JRkNSRUxERUZJTkVTQllQUk9QRVJUSUVTKCdDSVdQUk9QRVJUSUVTMDAwMDAwMDAyNycsJCwkLCQsKCMxNSksIzI4KTsKIzI4PUlGQ0VMRU1FTlRRVUFOVElUWSgnQ0lXUVVBTlRJVFkwMDAwMDAwMDAwMjgnLCQsJ1F0b19TdG9yZXlCYXNlUXVhbnRpdGllcycsJCwkLCgjMjkpKTsKIzI5PUlGQ1FVQU5USVRZTEVOR1RIKCdDbGVhckhlaWdodCcsJCwkLDMuKTsKIzMwMD1JRkNTUEFDRSgnQ0lXU1BBQ0UwMDAwMDAwMDAwMDMwMCcsJCwnSW5zcGVjdGlvbiByb29tJywkLCQsIzMwMSwkLCQsJCwkLCQpOwojMzAxPUlGQ0xPQ0FMUExBQ0VNRU5UKCMyMCwjMzAyKTsKIzMwMj1JRkNBWElTMlBMQUNFTUVOVDNEKCMzMDMsJCwkKTsKIzMwMz1JRkNDQVJURVNJQU5QT0lOVCgoMC4sMC4sMC4pKTsKIzMwNT1JRkNRVUFOVElUWUxFTkdUSCgnTGVuZ3RoJywkLCQsNS4pOwojMzA2PUlGQ1FVQU5USVRZTEVOR1RIKCdXaWR0aCcsJCwkLDQuKTsKIzMwNz1JRkNFTEVNRU5UUVVBTlRJVFkoJ0NJV1FVQU5USVRZMDAwMDAwMDAwMzA3JywkLCdRdG9fU3BhY2VCYXNlUXVhbnRpdGllcycsJCwkLCgjMzA1LCMzMDYpKTsKIzMwOD1JRkNSRUxERUZJTkVTQllQUk9QRVJUSUVTKCdDSVdQUk9QRVJUSUVTMDAwMDAwMDMwOCcsJCwkLCQsKCMzMDApLCMzMDcpOwojNDAwPUlGQ1JFTEFHR1JFR0FURVMoJ0NJV0FHR1JFR0FURTAwMDAwMDAwNDAwJywkLCQsJCwjMSwoIzUpKTsKIzQwMT1JRkNSRUxBR0dSRUdBVEVTKCdDSVdBR0dSRUdBVEUwMDAwMDAwMDQwMScsJCwkLCQsIzUsKCMxNSkpOwojNDAyPUlGQ1JFTEFHR1JFR0FURVMoJ0NJV0FHR1JFR0FURTAwMDAwMDAwNDAyJywkLCQsJCwjMTUsKCMzMDApKTsKRU5EU0VDOwpFTkQtSVNPLTEwMzAzLTIxOwo=",
+        "model_frame": "declared-room-survey-frame",
+        "observation_bytes_b64": "eyJjcm9zc19jb3ZhcmlhbmNlX3BvbGljeSI6ImluZGVwZW5kZW50IiwiZnJhbWUiOiJkZWNsYXJlZC1yb29tLXN1cnZleS1mcmFtZSIsImdsb2JhbF9pZCI6IkNJV1NUT1JFWTAwMDAwMDAwMDAwMDE1IiwiaWZjX2NsYXNzIjoiSWZjQnVpbGRpbmdTdG9yZXkiLCJpZmNfc2hhMjU2Ijoic2hhMjU2Ojc0MDdkNTFjNDdkYWRlZDhhYzQ5ZTFhZDBlMjYxMzdiMTU0YWFhY2QwMjQ0MTM0ZTE3YzU3YTVkNzdjNDk4OTAiLCJxdWFudGl0eSI6IkNsZWFySGVpZ2h0Iiwic2NoZW1hIjoiY2l3LmJpbS1zY2FsYXItb2JzZXJ2YXRpb24udjEiLCJ1bml0IjoibSIsInZhbHVlIjoyLjk5LCJ2YXJpYW5jZSI6Mi41ZS0wNX0=",
+        "schema": "ciw.bim-quantity-source.v1",
+        "target": {
+          "global_id": "CIWSTOREY00000000000015",
+          "ifc_class": "IfcBuildingStorey",
+          "quantity": "ClearHeight"
+        }
+      },
+      "request_sha256": "sha256:adaa69fc09ed45e6be405952320b614cec4f438eaa1151b02e89ad631feb1475",
+      "result": {
+        "authority": {
+          "physical_truth": "not_established",
+          "sensor_fusion": "not_performed",
+          "state_admission": "not_performed"
+        },
+        "data": {
+          "geometry_authority": "QUANTITY_ONLY",
+          "ifc_sha256": "sha256:7407d51c47daded8ac49e1ad0e26137b154aaacd0244134e17c57a5d77c49890",
+          "invariants": {
+            "passed": true,
+            "results": [
+              {
+                "detail": "1 edges",
+                "invariant_id": "STRUCT-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "module"
+              },
+              {
+                "detail": "2 nodes",
+                "invariant_id": "STRUCT-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "spatial-tree"
+              },
+              {
+                "detail": "",
+                "invariant_id": "STRUCT-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "openings"
+              },
+              {
+                "detail": "",
+                "invariant_id": "GAUSS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "belief"
+              },
+              {
+                "detail": "",
+                "invariant_id": "GAUSS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "full"
+              },
+              {
+                "detail": "jitter=0",
+                "invariant_id": "GAUSS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "belief"
+              },
+              {
+                "detail": "diag >= 0",
+                "invariant_id": "GAUSS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "full"
+              },
+              {
+                "detail": "3 vars",
+                "invariant_id": "GAUSS-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "derived"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "nonneg"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-02",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "bounds"
+              },
+              {
+                "detail": "",
+                "invariant_id": "CONS-03",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "restatements"
+              },
+              {
+                "detail": "",
+                "invariant_id": "QTY-01",
+                "residual": 0.0,
+                "status": "PASS",
+                "subject": "rollups"
+              }
+            ]
+          },
+          "ledger": {
+            "events": [
+              {
+                "error_digest": null,
+                "error_message": null,
+                "error_type": null,
+                "event_hash": "cafa1369e48118d1ece6fab9fd98d1891403151b3a9aa98bb820c128109a7b7e",
+                "kind": "genesis",
+                "operation": {
+                  "belief_digest": "48aca2408f9c7fa956fa68d949c06874603bb48a8097f2e5d986a3a7616b4d86",
+                  "configuration_digest": "df43caa94c08a9cc2b3ecca4c7d072c999ea4fae4bde264b5bef5656535cb230",
+                  "module_digest": "3c2685093dde1b4562207e7a802ded8387faf357b764923eb83faded2edd352f",
+                  "runtime_contract": "gat-world-v1"
+                },
+                "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "prior_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "provenance": {},
+                "result_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "seq": 0,
+                "verification": {
+                  "passed": true,
+                  "results": [
+                    {
+                      "detail": "1 edges",
+                      "invariant_id": "STRUCT-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "module"
+                    },
+                    {
+                      "detail": "2 nodes",
+                      "invariant_id": "STRUCT-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "spatial-tree"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "STRUCT-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "openings"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "jitter=0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "diag >= 0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "3 vars",
+                      "invariant_id": "GAUSS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "derived"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "nonneg"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "bounds"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "restatements"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "QTY-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "rollups"
+                    }
+                  ]
+                },
+                "verification_digest": "8e83a6e8b66cb179179dcf4eca170dadf1dd143db486b87df1f2722cf2db19dc"
+              },
+              {
+                "error_digest": null,
+                "error_message": null,
+                "error_type": null,
+                "event_hash": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe",
+                "kind": "transition",
+                "operation": {
+                  "measurements": [
+                    {
+                      "noise_sigma": 0.005,
+                      "value": 2.99,
+                      "var": {
+                        "entity": {
+                          "global_id": "CIWSTOREY00000000000015",
+                          "ifc_class": "IfcBuildingStorey"
+                        },
+                        "quantity": "ClearHeight"
+                      }
+                    }
+                  ],
+                  "op": "observe_quantity"
+                },
+                "previous_hash": "cafa1369e48118d1ece6fab9fd98d1891403151b3a9aa98bb820c128109a7b7e",
+                "prior_world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a",
+                "provenance": {
+                  "cross_covariance_policy": "independent",
+                  "frame_authority": "declared_not_surveyed",
+                  "ifc_sha256": "sha256:7407d51c47daded8ac49e1ad0e26137b154aaacd0244134e17c57a5d77c49890",
+                  "model_frame": "declared-room-survey-frame",
+                  "observation_sha256": "sha256:9dedbce4390057a3c5cb0334f30820eb74515d4a2e09e8e77822bafe8157f223"
+                },
+                "result_world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159",
+                "seq": 1,
+                "verification": {
+                  "passed": true,
+                  "results": [
+                    {
+                      "detail": "1 edges",
+                      "invariant_id": "STRUCT-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "module"
+                    },
+                    {
+                      "detail": "2 nodes",
+                      "invariant_id": "STRUCT-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "spatial-tree"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "STRUCT-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "openings"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "GAUSS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "jitter=0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "belief"
+                    },
+                    {
+                      "detail": "diag >= 0",
+                      "invariant_id": "GAUSS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "full"
+                    },
+                    {
+                      "detail": "3 vars",
+                      "invariant_id": "GAUSS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "derived"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "nonneg"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-02",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "bounds"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "CONS-03",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "restatements"
+                    },
+                    {
+                      "detail": "",
+                      "invariant_id": "QTY-01",
+                      "residual": 0.0,
+                      "status": "PASS",
+                      "subject": "rollups"
+                    }
+                  ]
+                },
+                "verification_digest": "8e83a6e8b66cb179179dcf4eca170dadf1dd143db486b87df1f2722cf2db19dc"
+              }
+            ],
+            "format": "gat-execution-ledger",
+            "integrity": {
+              "algorithm": "sha256",
+              "head": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe"
+            },
+            "runtime_contract": "gat-world-v1",
+            "schema_version": 1
+          },
+          "ledger_replay": {
+            "accepted": 1,
+            "events_replayed": 1,
+            "head": "72de0c469c2723119d88c78d3fad6292eee49037c3ace6db7586002f092a7abe",
+            "non_state": 0,
+            "rejected": 0,
+            "world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159"
+          },
+          "model_frame": "declared-room-survey-frame",
+          "native_error": null,
+          "observation_sha256": "sha256:9dedbce4390057a3c5cb0334f30820eb74515d4a2e09e8e77822bafe8157f223",
+          "posterior": {
+            "belief_digest": "5a097ccfa0faea6783cd663f612c93a8c9487da668ca9f57f5c21bfd0aa0d10b",
+            "covariance": [
+              [
+                1.9999999999999998e-05,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.00039999999999999996
+              ],
+              [
+                0.0,
+                2.5e-05,
+                0.0,
+                0.0001,
+                0.0001,
+                0.0002992
+              ],
+              [
+                0.0,
+                0.0,
+                2.5e-05,
+                0.000125,
+                0.000125,
+                0.00037400000000000004
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.0030668
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.0030668
+              ],
+              [
+                0.00039999999999999996,
+                0.0002992,
+                0.00037400000000000004,
+                0.0030668,
+                0.0030668,
+                0.017175865600000003
+              ]
+            ],
+            "mean": [
+              3.092,
+              5.0,
+              4.0,
+              20.0,
+              20.0,
+              59.84
+            ],
+            "quantities": [
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "ClearHeight",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Length",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Width",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "TotalFloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "FloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Volume",
+                "role": "derived",
+                "unit": "m3"
+              }
+            ],
+            "world_digest": "eeb4e384f72ec50c78869eadc0d454f29bc8995683833b807fd721b1a8967159"
+          },
+          "prior": {
+            "belief_digest": "48aca2408f9c7fa956fa68d949c06874603bb48a8097f2e5d986a3a7616b4d86",
+            "covariance": [
+              [
+                0.0001,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.002
+              ],
+              [
+                0.0,
+                2.5e-05,
+                0.0,
+                0.0001,
+                0.0001,
+                0.00030000000000000003
+              ],
+              [
+                0.0,
+                0.0,
+                2.5e-05,
+                0.000125,
+                0.000125,
+                0.000375
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.003075
+              ],
+              [
+                0.0,
+                0.0001,
+                0.000125,
+                0.001025,
+                0.001025,
+                0.003075
+              ],
+              [
+                0.002,
+                0.00030000000000000003,
+                0.000375,
+                0.003075,
+                0.003075,
+                0.049225
+              ]
+            ],
+            "mean": [
+              3.0,
+              5.0,
+              4.0,
+              20.0,
+              20.0,
+              60.0
+            ],
+            "quantities": [
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "ClearHeight",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Length",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Width",
+                "role": "raw",
+                "unit": "m"
+              },
+              {
+                "global_id": "CIWSTOREY00000000000015",
+                "ifc_class": "IfcBuildingStorey",
+                "quantity": "TotalFloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "FloorArea",
+                "role": "derived",
+                "unit": "m2"
+              },
+              {
+                "global_id": "CIWSPACE00000000000300",
+                "ifc_class": "IfcSpace",
+                "quantity": "Volume",
+                "role": "derived",
+                "unit": "m3"
+              }
+            ],
+            "world_digest": "4c6e12debe75e952072c789a2cff2f76d8ac15553ce4a69977e1a9e31317d60a"
+          },
+          "reason": "conditioned",
+          "status": "accepted",
+          "target": {
+            "global_id": "CIWSTOREY00000000000015",
+            "ifc_class": "IfcBuildingStorey",
+            "quantity": "ClearHeight"
+          },
+          "unit_context": {
+            "assumed": false,
+            "kind": "SI",
+            "name": "METRE",
+            "prefix": null,
+            "scale_to_metres": 1.0,
+            "source_step_id": 2
+          }
+        },
+        "execution_ref": "execution-a4c467f66493427cb47c2298e735226f",
+        "input_refs": [
+          "sha256:adaa69fc09ed45e6be405952320b614cec4f438eaa1151b02e89ad631feb1475"
+        ],
+        "operation_id": "ciw.bim-quantity.v1",
+        "result_id": "sha256:a53d186a87e0c9db863fa1a21df05a73dfaca759d72312060e36b0217237f194",
+        "schema": "ciw.declared-workload-result.v1"
+      },
+      "result_id": "sha256:a53d186a87e0c9db863fa1a21df05a73dfaca759d72312060e36b0217237f194",
+      "result_sha256": "sha256:f3f58dd9c94d685eaf7bc4fd30f1281786419dfc45486ce6f060477b7a7629ab",
+      "runtime_ref": "cse"
+    },
+    "runtime_digest": "sha256:d9cc8345ff6da9b8266a3e311a8651193d301d79f27235e18d7048d067e0662b",
+    "schema": "ciw.declared-workload-verification.v1",
+    "subject_ref": "sha256:043c0e40b0b42875e5ba7485ee8ba42dffacf66038980a55cf3955aa59932b93",
+    "verification_id": "sha256:513074029c726c13215c6695835e96711e7d7fc21abc64d0553ffd4b4b781053"
+  }
+}
