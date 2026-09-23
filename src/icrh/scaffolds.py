@@ -131,6 +131,8 @@ def workload_catalog() -> dict[str, Any]:
     profiles.extend(integrated_profiles())
     from .stream_profiles import profiles as stream_profiles
     profiles.extend(stream_profiles())
+    from .geodesic_profiles import profiles as geodesic_profiles
+    profiles.extend(geodesic_profiles())
     catalog = {
         "schema": CATALOG_SCHEMA,
         "claim_scope": "package-capability-metadata-only",

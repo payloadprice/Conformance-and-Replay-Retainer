@@ -118,11 +118,14 @@ def main(argv: list[str] | None = None) -> int:
             from .integrated_profiles import profiles as integrated_profiles
             from .stream import inspect_stream_session, compare_stream_replay
             from .stream_profiles import profiles as stream_profiles
+            from .geodesic import inspect_geodesic_session, compare_geodesic_replay
+            from .geodesic_profiles import profiles as geodesic_profiles
             _, profile = _json(args.profile)
             integrated = profile.get("profile_id") in integrated_profiles()
             stream = profile.get("profile_id") in stream_profiles()
-            inspect_session = inspect_stream_session if stream else inspect_integrated_session if integrated else inspect_declared_session
-            compare_session = compare_stream_replay if stream else compare_integrated_replay if integrated else compare_declared_replay
+            geodesic = profile.get("profile_id") in geodesic_profiles()
+            inspect_session = inspect_geodesic_session if geodesic else inspect_stream_session if stream else inspect_integrated_session if integrated else inspect_declared_session
+            compare_session = compare_geodesic_replay if geodesic else compare_stream_replay if stream else compare_integrated_replay if integrated else compare_declared_replay
             original_bytes, original = _json(args.session)
             if args.workbench_command == "inspect":
                 _emit(inspect_session(profile, original, subject_bytes=original_bytes))

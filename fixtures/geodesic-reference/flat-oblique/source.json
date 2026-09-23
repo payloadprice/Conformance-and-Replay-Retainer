@@ -1,0 +1,1 @@
+{"configuration":{"geometry_basis":"area_one_flat_quotient","length_unit":"normalized_length","physical_geometry":"not_established","uncertainty":"not_applicable"},"experiment_id":"flat-torus:square-diagonal","samples":33,"schema":"ciw.flat-torus-reference-source.v1","start":[-0.8,0.3],"tau":[0.4,1.7],"winding":[-2,3]}

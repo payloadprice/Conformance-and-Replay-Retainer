@@ -63,7 +63,7 @@ def test_cli_catalog_and_scaffold_make_no_conformance_claim():
     result = _run("catalog")
     assert result.returncode == 0, result.stderr
     catalog = json.loads(result.stdout)
-    assert len(catalog["profiles"]) == 12
+    assert len(catalog["profiles"]) == 14
     assert catalog["read_only_projections"][0]["provider_execution"] == "not_performed"
     assert all(item["status"] == "NOT_IMPLEMENTED" for item in catalog["scaffolds"])
     result = _run("scaffold", "--id", "icrh.circle-reconciliation.v1")

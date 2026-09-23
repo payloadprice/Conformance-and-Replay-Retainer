@@ -14,7 +14,7 @@ freshly replayed CIW session bytes. SET's retained record is checked as part of
 conformance, not treated as independent proof. ESM's separate candidate-evidence
 path consumes native CIW bundles; it does not currently consume ICRH reports.
 
-Twelve compiled profiles inspect CIW instrument sessions. The base
+Fourteen compiled profiles inspect CIW instrument sessions. The base
 `icrh.telemetry-to-state.v1` covers PPDA → STFE → GSIE; the separate
 `icrh.telemetry-reconciled.v1` adds CBSR `affine-exact.v1`. Both require the
 retained SET verification over the complete operation graph. They pin the
@@ -69,6 +69,13 @@ acquisition. Independent scalar and lineage checks supplement fresh native
 reproduction. A separate read-only geographic view check preserves source,
 frame, validity and explicit constant-state declarations for GSV; it invents
 no numerical execution or replay identity.
+
+The [geodesic reference profiles](docs/GEODESIC_REFERENCES.md) independently
+check native area-one flat-torus geometry and constant-curvature Jacobi transfer.
+They retain quotient crossings, coordinate/units declarations, assumed starting
+covariance and fresh reproduction identities. Closed-form scalar oracles check
+the numerical results; no physical geometry, measured uncertainty or new
+provider execution is asserted by inspecting the retained records.
 
 ## What v1 checks
 

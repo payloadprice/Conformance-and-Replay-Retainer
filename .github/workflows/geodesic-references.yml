@@ -1,0 +1,22 @@
+name: Retained geodesic reference conformance
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  retained-geodesic-references:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - name: Check retained native pairs using independent scalar oracles
+        run: python scripts/check_geodesic_fixtures.py --fixtures-dir fixtures/geodesic-reference
+      - run: python -m pytest tests/test_geodesic.py -q

@@ -1,0 +1,2 @@
+# Source artifacts bind exact bytes, including original line endings.
+fixtures/geodesic-reference/**/source.json -text

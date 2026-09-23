@@ -164,6 +164,8 @@ def validate_profile(profile: Any) -> dict[str, Any]:
     declared.update(integrated_profiles())
     from .stream_profiles import profiles as stream_profiles
     declared.update(stream_profiles())
+    from .geodesic_profiles import profiles as geodesic_profiles
+    declared.update(geodesic_profiles())
     if isinstance(profile["profile_id"], str) and profile["profile_id"] in declared:
         from .canonical import canonical
         if canonical(profile) != canonical(declared[profile["profile_id"]]):
