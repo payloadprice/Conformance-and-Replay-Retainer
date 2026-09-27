@@ -1,5 +1,9 @@
 # Instrument Conformance and Replay Harness
 
+Part of **Notation Systems' computational instrumentation and evidence infrastructure**.
+
+[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Evidence and State Management (ESM)](https://github.com/giasonpooni/Evidence-and-State-Management)
+
 The Instrument Conformance and Replay Harness (ICRH) checks whether a retained
 computational-instrument session is internally bound, conforms to a declared
 profile, and agrees with a separately produced fresh replay.
@@ -9,10 +13,12 @@ artifact-selected code, validate a physical model, authenticate a source,
 admit canonical state, release a result, or replace CIW, SET, PPDA, STFE, GSIE,
 CBSR, SCR, CSE or ESM.
 
-CIW owns provider execution and saved sessions. ICRH consumes original and
-freshly replayed CIW session bytes. SET's retained record is checked as part of
-conformance, not treated as independent proof. ESM's separate candidate-evidence
-path consumes native CIW bundles; it does not currently consume ICRH reports.
+Notations Engineering Terminal, the existing CIW workbench, owns provider
+execution and saved sessions. ICRH consumes original and freshly replayed CIW
+session bytes. SET's retained record is checked as part of conformance, not
+treated as independent proof. ESM's separate candidate-evidence path consumes
+native CIW bundles; it does not currently consume ICRH reports. The `ciw`
+namespace, session schemas and historical provider pins retain their identities.
 
 Fourteen compiled profiles inspect CIW instrument sessions. The base
 `icrh.telemetry-to-state.v1` covers PPDA → STFE → GSIE; the separate
