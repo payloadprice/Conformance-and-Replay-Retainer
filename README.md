@@ -1,8 +1,30 @@
-# Instrument Conformance and Replay Harness
+# Replay Test
+
+**Check retained-session conformance and compare a run with a separately produced fresh replay.**
+
+| NET micro-tool | Identity and scope |
+| --- | --- |
+| User-facing name | **Replay Test** |
+| Proposed NET operation | `test.replay` |
+| Implementation repository | `Instrument-Conformance-and-Replay-Harness` |
+| Existing provider and CLI | Instrument Conformance and Replay Harness / ICRH; `icrh` |
+| Current boundary | Profile-bound inspection and comparison of retained original/replayed sessions; provider execution stays in NET/CIW |
+
+`test.replay` is the friendly NET-facing operation target, **not a newly
+registered command or a promise of identical behavior for arbitrary simulations**.
+The current harness consumes session bytes; it does not launch code selected by
+an artifact. NET must produce the fresh replay through its existing execution
+boundary before ICRH compares it. Use the existing `icrh` commands below.
+
+The repository URL, CLI, profiles, versioned schemas and historical provider pins
+remain unchanged. Evidence, operation specifications, execution occurrences,
+results and verification records remain distinct. Passing replay establishes
+only the declared computational comparison, not physical validity or admission.
+Existing licensing and publication boundaries remain in force.
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure**.
 
-[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Evidence and State Management (ESM)](https://github.com/giasonpooni/Evidence-and-State-Management)
+[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [State Ledger / Evidence and State Management (ESM)](https://github.com/giasonpooni/Evidence-and-State-Management)
 
 The Instrument Conformance and Replay Harness (ICRH) checks whether a retained
 computational-instrument session is internally bound, conforms to a declared
