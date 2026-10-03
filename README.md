@@ -38,7 +38,7 @@ As the parent organization, it operates through three divisions:
 
 **Repository role:** **Notation Systems Inc**. Replay Test supplies shared retained-session conformance inspection and comparison with independently produced fresh computational replays. It supports repeatable scientific and simulation workflows while NET retains provider execution. Passing replay establishes the declared computational comparison; physical validity and state admission require their separate evidence and verification paths.
 
-[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [State Ledger / Evidence and State Management (ESM)](https://github.com/giasonpooni/Evidence-and-State-Management)
+[Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) · [State Ledger / Evidence and State Management (ESM)](https://github.com/atomtrapping/Notations-State-Ledger)
 
 The Instrument Conformance and Replay Harness (ICRH) checks whether a retained
 computational-instrument session is internally bound, conforms to a declared
