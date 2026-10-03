@@ -24,15 +24,19 @@ Existing licensing and publication boundaries remain in force.
 
 ## Organization
 
-**Notation Systems Inc** is the parent organization. Its operating divisions are:
+**Notation Systems Inc** is a scientific computing and systems engineering company developing computational instruments, software, and interactive environments for understanding and building physical and virtual systems.
+
+Its development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation, and execution, from materials and machines to interactive worlds.
+
+As the parent organization, it operates through three divisions:
 
 | Division | Focus |
 | --- | --- |
-| **Notations Gaming** | Games and interactive worlds |
-| **Notations Manufacturing** | Industrial design, materials, and manufacturing systems |
-| **Notations Laboratories** | Research, scientific computing, simulation, and experimental validation |
+| **Notations Gaming** | Games, graphics, world building, interactive environments, and gameplay simulation |
+| **Notations Manufacturing** | Design, machinery integration, process development, fabrication, and production systems |
+| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials, and simulation |
 
-**Repository role:** **Notation Systems Inc** supports shared computational conformance and replay infrastructure.
+**Repository role:** **Notation Systems Inc**. Replay Test supplies shared retained-session conformance inspection and comparison with independently produced fresh computational replays. It supports repeatable scientific and simulation workflows while NET retains provider execution. Passing replay establishes the declared computational comparison; physical validity and state admission require their separate evidence and verification paths.
 
 [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [State Ledger / Evidence and State Management (ESM)](https://github.com/giasonpooni/Evidence-and-State-Management)
 
