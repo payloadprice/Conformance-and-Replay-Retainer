@@ -22,7 +22,17 @@ results and verification records remain distinct. Passing replay establishes
 only the declared computational comparison, not physical validity or admission.
 Existing licensing and publication boundaries remain in force.
 
-Part of **Notation Systems' computational instrumentation and evidence infrastructure**.
+## Organization
+
+**Notation Systems Inc** is the parent organization. Its operating divisions are:
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games and interactive worlds |
+| **Notations Manufacturing** | Industrial design, materials, and manufacturing systems |
+| **Notations Laboratories** | Research, scientific computing, simulation, and experimental validation |
+
+**Repository role:** **Notation Systems Inc** supports shared computational conformance and replay infrastructure.
 
 [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [State Ledger / Evidence and State Management (ESM)](https://github.com/giasonpooni/Evidence-and-State-Management)
 
